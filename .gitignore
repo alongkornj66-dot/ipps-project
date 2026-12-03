@@ -7,6 +7,9 @@ fpps-template-vscode/ipps-website/
 *.sqlite-wal
 *.sqlite-shm
 
+# a copy of the website's git history that ended up inside one backup (the history is on GitHub already)
+.git-copy/
+
 # installed packages and build output (made again with npm install / npm run build)
 node_modules/
 dist/

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<!-- every address on this page starts from the site root (api/v1/…, assets/…, uploads/…) -->
+<base href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="same-origin">
+<title>หน้าเกี่ยวกับเรา | หลังบ้าน สถาบันนโยบายศึกษา</title>
+<link rel="icon" href="assets/img/ipps-emblem.gif">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&amp;family=Sarabun:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="admin/assets/admin.css">
+<script>
+  /* same colour scheme and font size as the visitor chose on the site */
+  (function () {
+    try {
+      var d = document.documentElement;
+      var t = JSON.parse(localStorage.getItem('ipps:theme') || 'null');
+      var f = JSON.parse(localStorage.getItem('ipps:fs') || 'null');
+      if (t === 'dark' || t === 'yellow') d.setAttribute('data-theme', t);
+      if (f === 'sm' || f === 'lg' || f === 'xl') d.setAttribute('data-fs', f);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<noscript><p style="padding:24px">ระบบหลังบ้านต้องเปิด JavaScript</p></noscript>
+<p class="a-empty" id="a-loading">กำลังโหลด…</p>
+<script type="module" src="admin/assets/pages/pages.js"></script>
+</body>
+</html>

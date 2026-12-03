@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 60" preserveAspectRatio="none">
+  <!-- Yellow-orange swoosh like the footer of www.fpps.or.th -->
+  <defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fbc06b"/><stop offset=".5" stop-color="#ffd23f"/><stop offset="1" stop-color="#f7941d"/></linearGradient></defs>
+  <path d="M0 18 C 360 54, 1080 54, 1440 18 L1440 60 L0 60 Z" fill="url(#g)"/>
+  <path d="M0 30 C 380 60, 1060 60, 1440 30 L1440 60 L0 60 Z" fill="#0b1330"/>
+</svg>

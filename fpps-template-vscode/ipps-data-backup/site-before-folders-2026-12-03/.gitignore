@@ -1,0 +1,17 @@
+# Never put these on GitHub:
+# the database (members' personal data, password hashes, sessions), the one-time setup code
+# and the e-mails kept on this computer while no mail server is set. Each server makes its own.
+server/data/
+# files uploaded in the back office belong with the database above
+uploads/cms/
+# a half-finished upload
+*.part
+
+# made by "npm run build", and packages (this project needs none)
+dist/
+node_modules/
+
+# system files
+.DS_Store
+Thumbs.db
+desktop.ini

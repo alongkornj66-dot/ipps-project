@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 900" preserveAspectRatio="xMinYMin meet">
+  <!-- Intro page, left edge: green wedge with the network pattern of the IPPS banner -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#1bb754"/><stop offset="1" stop-color="#0c7f3a"/></linearGradient>
+    <clipPath id="c"><path d="M0 0H176L438 610 0 812Z"/></clipPath>
+  </defs>
+  <path d="M176 0H300L460 560 438 610Z" fill="#1f6f8b" opacity=".38"/>
+  <path d="M0 0H176L438 610 0 812Z" fill="url(#g)"/>
+  <g clip-path="url(#c)">
+    <path d="M0 330 176 0 438 610 0 812Z" fill="#053d2a" opacity=".2"/>
+    <g fill="none" stroke="#fff" stroke-opacity=".13" stroke-width="13" stroke-linecap="round">
+      <path d="M-20 150 92 214 150 96M92 214 74 372 232 438M74 372-30 452M232 438 214 590 96 640M232 438 340 400M96 640-20 590"/>
+    </g>
+    <g fill="#fff" fill-opacity=".13">
+      <path d="M92 172 129 193 129 235 92 256 55 235 55 193Z"/>
+      <path d="M74 338 103 355 103 389 74 406 45 389 45 355Z"/>
+      <path d="M232 392 272 415 272 461 232 484 192 461 192 415Z"/>
+      <path d="M96 610 122 625 122 655 96 670 70 655 70 625Z"/>
+      <circle cx="150" cy="96" r="20"/><circle cx="214" cy="590" r="18"/>
+    </g>
+  </g>
+</svg>
