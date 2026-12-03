@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>สมัครสมาชิก | สถาบันนโยบายศึกษา</title>
+<meta name="robots" content="noindex">
+<!--#include file="partials/head.html" -->
+</head>
+<body data-page="register">
+<!--#include file="partials/header.html" -->
+<main id="main-content" class="auth">
+  <div class="auth-card auth-card--wide" data-register>
+    <h1>สมัครสมาชิก</h1>
+    <p class="lead">สมัครฟรี เพื่อดาวน์โหลดเอกสาร สิ่งพิมพ์ และสื่อการศึกษาของสถาบันนโยบายศึกษา</p>
+    <form class="form" data-register-form novalidate>
+      <div class="form-row">
+        <div class="field"><label class="field__label" for="r-first">ชื่อ <span class="req" aria-hidden="true">*</span></label><input class="field__input" id="r-first" name="firstName" autocomplete="given-name" required><span class="field__error">กรุณากรอกชื่อ</span></div>
+        <div class="field"><label class="field__label" for="r-last">นามสกุล <span class="req" aria-hidden="true">*</span></label><input class="field__input" id="r-last" name="lastName" autocomplete="family-name" required><span class="field__error">กรุณากรอกนามสกุล</span></div>
+      </div>
+      <div class="field"><label class="field__label" for="r-email">อีเมล <span class="req" aria-hidden="true">*</span></label><input class="field__input" id="r-email" name="email" type="email" autocomplete="email" required><span class="field__help">ใช้สำหรับเข้าสู่ระบบและรับอีเมลยืนยันตัวตน</span><span class="field__error">กรุณากรอกอีเมลให้ถูกต้อง</span></div>
+      <div class="form-row">
+        <div class="field"><label class="field__label" for="r-pw">รหัสผ่าน <span class="req" aria-hidden="true">*</span></label><div class="pw-wrap"><input class="field__input" id="r-pw" name="password" type="password" autocomplete="new-password" required></div><div class="pw-meter" data-pw-meter aria-hidden="true"><span></span><span></span><span></span><span></span></div><span class="field__help" data-pw-label>อย่างน้อย 8 ตัวอักษร มีตัวอักษรภาษาอังกฤษและตัวเลข</span><span class="field__error">รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร มีตัวอักษรภาษาอังกฤษและตัวเลข</span></div>
+        <div class="field"><label class="field__label" for="r-pw2">ยืนยันรหัสผ่าน <span class="req" aria-hidden="true">*</span></label><div class="pw-wrap"><input class="field__input" id="r-pw2" name="password2" type="password" autocomplete="new-password" required></div><span class="field__error">รหัสผ่านทั้งสองช่องไม่ตรงกัน</span></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label class="field__label" for="r-org">หน่วยงาน / สถานศึกษา <span class="req" aria-hidden="true">*</span></label><input class="field__input" id="r-org" name="org" autocomplete="organization" required><span class="field__error">กรุณากรอกหน่วยงานหรือสถานศึกษา</span></div>
+        <div class="field"><label class="field__label" for="r-occ">อาชีพ <span class="req" aria-hidden="true">*</span></label><select class="field__input" id="r-occ" name="occupation" required><option value="">เลือกอาชีพ</option><option>นักเรียน / นักศึกษา</option><option>ครู / อาจารย์</option><option>นักวิชาการ / นักวิจัย</option><option>ข้าราชการ / เจ้าหน้าที่รัฐ</option><option>พนักงานบริษัท</option><option>ภาคประชาสังคม / องค์กรพัฒนาเอกชน</option><option>สื่อมวลชน</option><option>อื่น ๆ</option></select><span class="field__error">กรุณาเลือกอาชีพ</span></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label class="field__label" for="r-phone">เบอร์โทรศัพท์</label><input class="field__input" id="r-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
+        <div class="field"><label class="field__label" for="r-prov">จังหวัด</label><input class="field__input" id="r-prov" name="province" autocomplete="address-level1"></div>
+      </div>
+      <label class="check"><input type="checkbox" name="news"> <span>รับข่าวสารจากสถาบันฯ ทางอีเมล (ไม่บังคับ)</span></label>
+      <button class="btn btn--primary btn--lg btn--block" type="submit"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-user-plus"></use></svg> สมัครสมาชิก</button>
+    </form>
+    <p class="auth-alt">เป็นสมาชิกอยู่แล้ว? <a href="login.html" data-login-link>เข้าสู่ระบบ</a></p>
+    <div class="notice" style="margin-top:22px"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-info"></use></svg><p>หน้านี้เป็น<strong>ต้นแบบ</strong>: ข้อมูลบัญชีเก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น ระบบจริงต้องทำฝั่งเซิร์ฟเวอร์</p></div>
+  </div>
+</main>
+<!--#include file="partials/footer.html" -->
+<script type="module" src="assets/js/pages/member.js"></script>
+</body>
+</html>

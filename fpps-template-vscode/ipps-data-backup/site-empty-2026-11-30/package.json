@@ -1,0 +1,12 @@
+{
+  "name": "ipps-website",
+  "version": "0.1.0",
+  "private": true,
+  "description": "เว็บไซต์ใหม่ของสถาบันนโยบายศึกษา (IPPS) — ต้นแบบหน้าเว็บ HTML/CSS/JS",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs 5176",
+    "build": "node build.mjs",
+    "preview": "node server.mjs 5180 --root dist"
+  }
+}

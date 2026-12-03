@@ -1,0 +1,50 @@
+/* Font */
+@font-face {
+    /* font-weight: 400; */
+    font-family: "Kanit_Regular";
+    src: url("https://www.parliament.go.th/assets/portals/1/images/House_of_Representatives/font/Kanit_Regular.ttf");
+}
+
+@font-face {
+    /* font-weight: 500; */
+    font-family: "Kanit_Medium";
+    src: url("https://www.parliament.go.th/assets/portals/1/images/House_of_Representatives/font/Kanit_Medium.ttf");
+}
+
+@font-face {
+    /* font-weight: 600; */
+    font-family: "Kanit_SemiBold";
+    src: url("https://www.parliament.go.th/assets/portals/1/images/House_of_Representatives/font/Kanit_SemiBold.ttf");
+}
+
+/* CSS Element Style */
+html {
+    min-width: 425px;
+}
+
+body {
+    min-width: 425px !important;
+    margin: 0;
+    padding: 0;
+    overflow: hidden !important;
+}
+
+body,
+a,
+div,
+span,
+input {
+    font-family: "Kanit_Regular";
+}
+
+.kanit-regular {
+    font-family: "Kanit_Regular" !important;
+}
+
+.kanit-medium {
+    font-family: "Kanit_Medium" !important;
+}
+
+.kanit-semibold {
+    font-family: "Kanit_SemiBold" !important;
+}

@@ -1,0 +1,64 @@
+<!--
+
+TD{
+font-family:Arial, Verdana;
+font-size:11pt;
+color:#000000;
+}
+
+
+/*.menu1 div { width:100%; height:100%; background-color: ; color: ; font-weight: ; padding-left:0px; padding-top:5px;}
+*/
+a.menu1, a:visited.menu1, a:link.menu1, a:active.menu1{
+font-family:arial;
+font-size:14pt;
+text-decoration: none;
+color:#535353; width:100%; height:100%; padding-top:5px;
+}
+a:hover.menu1{
+font-family:arial;
+font-size:14pt;
+text-decoration: none;
+color:#FF9900; width:100%; height:100%; padding-top:5px;
+}
+
+
+/*.menu2 div { width:100%; height:100%; background-color: ; color: ; font-weight: ; padding-left:0px; padding-top:7px;}
+*/
+a.menu2, a:visited.menu2, a:link.menu2, a:active.menu2{
+font-family:arial;
+font-size:14pt;
+text-decoration: none;
+color:#FFFFFF; width:100%; height:100%; padding-top:5px;
+}
+a:hover.menu2{
+font-family:arial;
+font-size:14pt;
+text-decoration: none;
+color:#FF9900; width:100%; height:100%; padding-top:5px;
+}
+
+
+
+}
+.texttitle{
+font-family:arial;
+font-size:18pt;
+color:blue;
+}
+.texthead{
+font-family:arial;
+font-size:17pt;
+color:blue;
+}
+
+.textmenuleft{
+font-family:Arial, Verdana;
+font-size:11pt;
+text-decoration: none;
+color:#FFFFFF;
+}
+
+
+
+-->

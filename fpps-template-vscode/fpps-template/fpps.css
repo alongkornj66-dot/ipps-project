@@ -1,0 +1,151 @@
+<!--
+DIV  {
+        font-size : 15px;
+        font-family : "Tahoma", "MS Sans Serif",  "Cordia New", "Cordia UPC" ;
+        color : #2D3851;
+        text-decoration : none;
+}
+TD  {
+        font-size : 15px;
+        font-family : "Tahoma", "MS Sans Serif",  "Cordia New", "Cordia UPC" ;
+        color : #2D3851;
+		text-decoration : none;
+        line-height : 14pt;
+}
+
+TR {
+        font-size : 15px;
+        font-family : "Tahoma", "MS Sans Serif",  "Cordia New", "Cordia UPC" ;
+        text-decoration : none;
+}
+
+
+A {
+        color : #FF0000;
+        text-decoration : none;
+}
+
+A:Visited  {
+        color : #FF0000;
+        text-decoration : none;
+}
+
+A:Active  {
+        color : #808080;
+        text-decoration : none;
+}
+
+A:Hover  {
+        color : #808080;
+        text-decoration : none;
+}
+
+
+BODY  {
+		OVERFLOW-Y:scroll;
+		OVERFLOW-X:hidden;
+		SCROLLBAR-ARROW-COLOR: #000000; SCROLLBAR-BASE-COLOR: #BDCEDE;
+        font-size : 16px;
+        font-family : "Tahoma", "MS Sans Serif",  "Cordia New", "Cordia UPC" ;
+        color : #0000FF;
+        line-height : 20pt;
+
+}
+
+FONT  {
+        font-size : 15px;
+        font-family : "Tahoma", "MS Sans Serif",  "Cordia New", "Cordia UPC" ;
+        line-height : 20pt;
+
+}
+.headnews  {
+        font-size : 16px;
+        font-family :"Tahoma", "MS Sans Serif",  "Cordia New", "Cordia UPC" ;
+        font-weight : bold;
+        color : #A80000;
+        line-height : 16pt;
+}
+.markfontred  {
+        font-size : 15px;
+        font-family :"Tahoma", "MS Sans Serif",  "Cordia New", "Cordia UPC" ;
+        color : #A80000;
+        line-height : 16pt;
+}
+.headfromipps  {
+        font-size : 15px;
+        font-family : "Tahoma", "MS Sans Serif",  "Cordia New", "Cordia UPC" ;
+        font-weight : light;
+        color : #2D3851;
+        line-height : 17pt;
+}
+
+.detailpicture  {
+        font-size : 14px;
+        font-family : "Tahoma", "MS Sans Serif",  "Cordia New", "Cordia UPC" ;
+        font-weight : light;
+        color : #A80000;
+        line-height : 14pt;
+}
+.vertical_line  {
+        font-size : 14px;
+        font-family : "MS Sans Serif",  "Cordia New", "Cordia UPC" ;
+        font-weight : light;
+        line-height : 14pt;
+}
+.head-1  {
+        font-size : 13px;
+        font-family : "Tahoma", "MS Sans Serif",  "Cordia New", "Cordia UPC" ;
+        font-weight : light;
+        line-height : 14pt;
+}
+
+.oldnews  {
+        font-size : 12px;
+        font-family : "Tahoma", "MS Sans Serif",  "Cordia New", "Cordia UPC" ;
+        color : #990000;
+        line-height : 14pt;
+}
+.orange-footer{
+        font-size : 12px;
+        font-family : "Tahoma", "MS Sans Serif",  "Cordia New", "Cordia UPC" ;
+        color : #FF9900;
+        line-height : 14pt;
+}
+
+.head0  {
+        font-size : 14px;
+        font-family : "Tahoma", "MS Sans Serif",  "Cordia New", "Cordia UPC" ;
+        color : #0000FF;
+        line-height : 14pt;
+}
+
+.head1  {
+        font-size : 16px;
+        font-family : "Tahoma", "MS Sans Serif",  "Cordia New", "Cordia UPC" ;
+        font-weight : bold;
+        color : #0000FF;
+        line-height : 20pt;
+}
+.head2  {
+        font-size : 20px;
+        font-family : "Tahoma", "MS Sans Serif",  "Cordia New", "Cordia UPC" ;
+        font-weight : bold;
+        color : #0000FF;
+        line-height : 20pt;
+}
+.head3  {
+        font-size : 26px;
+        font-family : "Tahoma", "MS Sans Serif",  "Cordia New", "Cordia UPC" ;
+        font-weight : bold;
+        color : #0000FF;
+        line-height : 20pt;
+}
+.head4  {
+        font-size : 28px;
+        font-family : "Tahoma", "MS Sans Serif",  "Cordia New", "Cordia UPC" ;
+        font-weight : bold;
+        color : #0000FF;
+        line-height : 20pt;
+}
+
+-->

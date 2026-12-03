@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<script>
+  /* หน้า Intro ก่อนเข้าเว็บ (แบบเว็บต้นแบบ) — แสดงครั้งแรกของการเข้าชมแต่ละรอบ
+     ปิดได้โดยเปลี่ยน INTRO = true เป็น false */
+  (function () { var INTRO = true;
+    try { if (INTRO && !sessionStorage.getItem('ipps:intro-seen') && !/[?&]nointro\b/.test(location.search)) location.replace('intro.html'); } catch (e) {} })();
+</script>
+<title>หน้าแรก | สถาบันนโยบายศึกษา</title>
+<meta name="description" content="สถาบันนโยบายศึกษา (IPPS) เผยแพร่บทความ สิ่งพิมพ์ กิจกรรม และสื่อการศึกษา">
+<!--#include file="partials/head.html" -->
+</head>
+<body data-page="home" data-nav="home">
+<!--#include file="partials/header.html" -->
+
+<main id="main-content">
+  <!-- Home page: the two-column layout of www.fpps.or.th — activities and publications, YouTube, e-Library, Link (assets/js/pages/home.js) -->
+  <h1 class="sr-only">สถาบันนโยบายศึกษา Institute of Public Policy Studies</h1>
+  <section class="section" aria-label="กิจกรรมและสิ่งพิมพ์">
+    <div class="container" data-home><div class="skeleton" style="height:640px"></div></div>
+  </section>
+</main>
+
+<!--#include file="partials/footer.html" -->
+<script type="module" src="assets/js/pages/home.js"></script>
+</body>
+</html>

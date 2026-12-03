@@ -1,0 +1,463 @@
+
+<script>
+  // Redirect ทันทีถ้าเข้ามาด้วยโดเมน ethics / mtcp (รันก่อนทุกอย่าง ไม่ให้ render เนื้อหาหน้านี้)
+  (function () {
+    var host = window.location.hostname;
+    if (host === "ethics.parliament.go.th") {
+      window.location.replace("https://ethics.parliament.go.th/view/52/ethics/TH-TH");
+      document.documentElement.style.display = "none";
+    } else if (host === "mtcp.parliament.go.th") {
+      window.location.replace("https://mtcp.parliament.go.th/view/58/moral/TH-TH");
+      document.documentElement.style.display = "none";
+    }
+  })();
+</script>
+<meta content="width=device-width, initial-scale=1.0" name="viewport" />
+<meta http-equiv="content-type" content="text/html;charset=utf-8">
+<meta name="description" content=" รัฐสภา เป็นองค์กรตามรัฐธรรมนูญ ที่มีหน้าที่และอำนาจโดยเฉพาะในอันที่มีผลต่อการปกครองบ้านเมืองและการบริหารประเทศในหลายด้าน เช่น การรับทราบหรือให้ความเห็นชอบในการสืบราชสมบัติ การตรากฎหมาย การให้ความเห็นชอบหนังสือสัญญา  การเปิดอภิปรายทั่วไปเพื่อรับฟังความคิด">
+<meta name="keywords" content="รัฐสภา, ระเบียบวาระการประชุม ,มติ, สรุปมติ, การประชุมสภา">
+<meta property="og:title" content="รัฐสภา">
+<meta property="og:description" content=" รัฐสภา เป็นองค์กรตามรัฐธรรมนูญ ที่มีหน้าที่และอำนาจโดยเฉพาะในอันที่มีผลต่อการปกครองบ้านเมืองและการบริหารประเทศในหลายด้าน เช่น การรับทราบหรือให้ความเห็นชอบในการสืบราชสมบัติ การตรากฎหมาย การให้ความเห็นชอบหนังสือสัญญา  การเปิดอภิปรายทั่วไปเพื่อรับฟังความคิด">
+<meta property="og:image" content="/assets/images/logo-icon.png?v=251217012316">
+<title>รัฐสภา</title> 
+<link href="https://fonts.gstatic.com" rel="preconnect" />
+<link href="https://fonts.googleapis.com/css2?family=Kanit&amp;display=swap" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet" />
+<style> 
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    background: #0b0b0b;
+  }
+
+  /* Skip-to-main link — ซ่อนจนกว่าจะ focus */
+  .skip-link {
+    position: absolute;
+    top: -9999px;
+    left: 0;
+    background: #000;
+    color: #fff;
+    padding: 10px 16px;
+    font-size: 16px;
+    font-family: 'Kanit', sans-serif;
+    z-index: 9999;
+    text-decoration: none;
+    border-radius: 0 0 4px 0;
+  }
+  .skip-link:focus {
+    top: 0;
+  }
+
+  .content {
+    width: 100%;
+    position: relative;
+  }
+
+  /* ============================================================
+     TICKER (แทน <marquee> ที่ถูก deprecated)
+  ============================================================ */
+  /* .ticker-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    color: #fff;
+    padding: 10px 0;
+    font-size: 24px;
+    font-family: 'Kanit', sans-serif;
+    background: rgba(0, 0, 0, 0.55); 
+    z-index: 10;
+    overflow: hidden;
+    white-space: nowrap;
+  } */
+
+  .ticker-bar a {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .ticker-bar a:focus-visible {
+    outline: 3px solid #ffe000;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* ข้อความเลื่อน — หยุดเมื่อ hover/focus หรือ prefers-reduced-motion */
+  .ticker-track {
+    display: inline-block;
+    animation: ticker-scroll 30s linear infinite;
+    padding-left: 100%;
+  }
+  .ticker-bar:hover .ticker-track,
+  .ticker-bar:focus-within .ticker-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes ticker-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-100%); }
+  }
+
+  /* ============================================================
+     DESKTOP LAYOUT (>= 992px)
+  ============================================================ */
+  #landing-page {
+    width: 100%;
+    position: relative;
+    display: block;
+  }
+
+  #background-desktop {
+    height: 90vh;
+    width: 100%;
+  }
+
+  #background-desktop .swiper-slide img {
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+    object-position: 50% 50%;
+    display: block;
+  }
+
+  #background-desktop .swiper-pagination-bullet {
+    background: #fff;
+    opacity: 0.6;
+  }
+
+  #background-desktop .swiper-pagination-bullet-active {
+    opacity: 1;
+    background: #ffe000;
+  }
+
+  /* ลิงก์คลุมพื้นที่รูปพื้นหลัง — คลิกรูปแล้วออกไปยังเว็บไซต์ได้เช่นเดียวกับปุ่ม
+     aria-hidden + tabindex="-1" กันไม่ให้ซ้ำซ้อนกับปุ่ม "เข้าสู่เว็บไซต์" ตอนใช้ keyboard/screen reader
+     (ปุ่มเดิมยังเป็นทางเข้าหลักสำหรับ AT ตาม WCAG 2.4.9 / 2.5.5) */
+  .bg-cover-link {
+    position: absolute;
+    inset: 0;
+    bottom: 60px;
+    z-index: 1;
+  }
+
+  #link-pos {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .new-web-link-desktop {
+    position: absolute;
+    bottom: -60px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    pointer-events: auto;
+  }
+
+  .new-web-link-desktop a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #454545;
+      padding: 0px 15px;
+      min-height: 40px;
+      min-width: 110px;
+      border-radius: 20px;
+      font-size: 18px;
+      color: #fff;
+      text-decoration: none;
+      font-family: 'Kanit', sans-serif;
+      transition: background 0.2s ease, transform 0.15s ease;
+  }
+  .new-web-link-desktop a:hover {
+    background: #696969;
+    transform: translateY(-2px);
+  }
+
+  .new-web-link-desktop a:focus-visible {
+    outline: 3px solid #ffe000;
+    outline-offset: 3px;
+    border-radius: 22px;
+  }
+
+  /* ============================================================
+     MOBILE LAYOUT (<= 991px)
+  ============================================================ */
+  #landing-page-mobile {
+    min-height: 100vh;
+    min-height: 100dvh;
+    position: relative;
+    display: none;
+  }
+
+  #background-mobile {
+    width: 100%;
+    height: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    position: relative;
+    background-color: #000;
+  }
+
+  #background-mobile .swiper-slide img {
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+    object-position: 50% 50%;
+    display: block;
+    background-color: #2c2c2c;
+  }
+
+  #background-mobile .swiper-pagination-bullet {
+    background: #fff;
+    opacity: 0.6;
+  }
+
+  #background-mobile .swiper-pagination-bullet-active {
+    opacity: 1;
+    background: #ffe000;
+  }
+
+  #link-pos-mobile {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .new-web-link-mobile {
+    position: absolute;
+    bottom: calc(60px + env(safe-area-inset-bottom, 0px));
+    left: 0;
+    right: 0;
+    text-align: center;
+    pointer-events: auto;
+    z-index: 10;
+
+  }
+
+  .new-web-link-mobile a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #7a0000;
+    padding: 10px 28px;
+    min-height: 44px;
+    min-width: 120px;
+    border-radius: 20px;
+    font-size: 20px;
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Kanit', sans-serif;
+    transition: background 0.2s ease;
+  }
+
+  .new-web-link-mobile a:focus-visible {
+    outline: 3px solid #ffe000;
+    outline-offset: 3px;
+    border-radius: 22px;
+  }
+
+  /* ============================================================
+     RESPONSIVE BREAKPOINTS
+  ============================================================ */
+  @media (max-width: 991px) {
+    .ticker-bar { font-size: 18px; }
+    #landing-page         { display: none !important; }
+    #landing-page-mobile  { display: block !important; }
+  }
+
+  @media (min-width: 768px) and (max-width: 991px) {
+    .new-web-link-mobile a { font-size: 22px; padding: 12px 36px; }
+  }
+
+  @media (min-width: 991px) and (max-width: 1199px) {
+    .new-web-link-desktop a { font-size: 20px; }
+  }
+
+  @media (min-width: 1200px) and (max-width: 1439px) {
+    .new-web-link-desktop a { font-size: 22px; }
+  }
+
+  /* หยุดแอนิเมชันทั้งหมดสำหรับผู้ที่ต้องการลดการเคลื่อนไหว */
+  @media (prefers-reduced-motion: reduce) {
+    .ticker-track {
+      animation: none;
+      padding-left: 1rem;
+      white-space: normal;
+    }
+    .new-web-link-desktop a,
+    .new-web-link-mobile a {
+      transition: none;
+    }
+    .new-web-link-desktop a:hover {
+      transform: none;
+    }
+  }
+
+  /* High-contrast mode support */
+  @media (forced-colors: active) {
+    .new-web-link-desktop a,
+    .new-web-link-mobile a {
+      border: 2px solid ButtonText;
+      forced-color-adjust: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Skip navigation — ให้ผู้ใช้ keyboard/screen reader ข้ามไปเนื้อหาหลักได้ทันที -->
+<a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>
+
+<!-- ข้อความวิ่ง — ใช้ role="marquee" + aria-label + aria-live="polite" แทน <marquee> deprecated -->
+<div
+  class="ticker-bar"
+  role="marquee"
+  aria-label="ประกาศและข่าวสารจากรัฐสภา"
+  aria-live="polite"
+  aria-atomic="false"
+>
+  <span class="ticker-track" aria-hidden="true">
+    <!-- เนื้อหา ticker ใส่ที่นี่ -->
+  </span>
+</div>
+
+<main id="main-content" class="content"> 
+  <!-- ==================== DESKTOP ==================== -->
+  <section
+    id="landing-page"
+    aria-label="หน้าหลัก — เดสก์ท็อป"
+  >
+    <div id="background-desktop" class="swiper" role="presentation">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <img alt="น้อมสำนึกในพระกรุณาธิคุณ
+สถิตในดวงใจตราบนิจนิรันดร์
+ข้าพระพุทธเจ้า
+ผู้บริหาร ข้าราชการ และเจ้าหน้าที่ สำนักงานเลยาธิการสภาผู้แทนราษฎร" src="https://www.parliament.go.th/assets/theme/Main_theme_2025/files/images/1408692.png" />
+        </div>
+        <div class="swiper-slide">
+          <img alt="น้อมสำนึกในพระกรุณาธิคุณ
+สถิตในดวงใจตราบนิจนิรันดร์
+ข้าพระพุทธเจ้า
+ผู้บริหาร ข้าราชการ และเจ้าหน้าที่ สำนักงานเลยาธิการสภาผู้แทนราษฎร" src="https://www.parliament.go.th/assets/theme/Main_theme_2025/files/images/1408693.png" />
+        </div>
+      </div>
+      <div class="swiper-pagination"></div>
+    </div>
+    <a
+      class="bg-cover-link"
+      href="https://www.parliament.go.th/view/7/nationalassembly/TH-TH"
+      target="_self"
+      aria-hidden="true"
+      tabindex="-1"
+    ></a>
+    <div id="link-pos" aria-hidden="true">
+      <!-- aria-hidden บน overlay div — ปุ่มข้างในเปิด aria เอง -->
+      <div class="new-web-link-desktop">
+        <a
+          href="https://www.parliament.go.th/view/7/nationalassembly/TH-TH"
+          target="_self"
+          aria-label="เข้าสู่เว็บไซต์รัฐสภาไทย"
+        >เข้าสู่เว็บไซต์</a>
+      </div>
+    </div>
+  </section>
+  <!-- ==================== MOBILE ==================== -->
+  <section
+    id="landing-page-mobile"
+    aria-label="หน้าหลัก — มือถือ"
+  >
+    <div id="background-mobile" class="swiper" role="presentation">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <img alt="น้อมสำนึกในพระกรุณาธิคุณ
+สถิตในดวงใจตราบนิจนิรันดร์
+ข้าพระพุทธเจ้า
+ผู้บริหาร ข้าราชการ และเจ้าหน้าที่ สำนักงานเลยาธิการสภาผู้แทนราษฎร" src="https://www.parliament.go.th/assets/theme/Main_theme_2025/files/images/1408691.png" />
+        </div>
+        <div class="swiper-slide">
+          <img alt="น้อมสำนึกในพระกรุณาธิคุณ
+สถิตในดวงใจตราบนิจนิรันดร์
+ข้าพระพุทธเจ้า
+ผู้บริหาร ข้าราชการ และเจ้าหน้าที่ สำนักงานเลยาธิการสภาผู้แทนราษฎร" src="https://www.parliament.go.th/assets/theme/Main_theme_2025/files/images/1408694.png" />
+        </div>
+      </div>
+      <div class="swiper-pagination"></div>
+    </div>
+    <a
+      class="bg-cover-link"
+      href="https://www.parliament.go.th/view/7/nationalassembly/TH-TH"
+      target="_self"
+      aria-hidden="true"
+      tabindex="-1"
+    ></a>
+    <div id="link-pos-mobile" aria-hidden="true">
+      <div class="new-web-link-mobile">
+        <a
+          href="https://www.parliament.go.th/view/7/nationalassembly/TH-TH"
+          target="_self"
+          aria-label="เข้าสู่เว็บไซต์รัฐสภาไทย"
+        >เข้าสู่เว็บไซต์</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  // Swiper สไลด์รูปภาพ — ทำงานแยกกันสำหรับ desktop และ mobile
+  (function () {
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    var swiperOptions = {
+      effect: "fade",
+      fadeEffect: { crossFade: true },
+      loop: true,
+      pagination: { clickable: true },
+      autoplay: reduceMotion ? false : { delay: 5000, disableOnInteraction: false }
+    };
+
+    new Swiper("#background-desktop", Object.assign({}, swiperOptions, {
+      pagination: Object.assign({}, swiperOptions.pagination, { el: "#background-desktop .swiper-pagination" })
+    }));
+
+    new Swiper("#background-mobile", Object.assign({}, swiperOptions, {
+      pagination: Object.assign({}, swiperOptions.pagination, { el: "#background-mobile .swiper-pagination" })
+    }));
+  })();
+
+  document.documentElement.style.filter = "grayscale(100%)";
+  window.onload = function () {
+    const currentHost = window.location.hostname;
+
+    // URLs ใช้ relative path เพื่อรองรับทุกโดเมน (www, webtemp, web, etc.)
+    const urlMain = "/view/7/nationalassembly/TH-TH";
+    const urlEthics = "/view/52/ethics/TH-TH";
+    const urlMtcp = "/view/58/moral/TH-TH";
+
+    // เลือกทุก <a> ที่อยู่ภายใต้ class ชื่อ new-web-link, new-web-link-mobile หรือ bg-cover-link
+    const linkElements = document.querySelectorAll(".new-web-link a, .new-web-link-mobile a, .bg-cover-link");
+
+    // เปลี่ยน href ของแต่ละลิงก์ตามโดเมนปลายทาง (relative -> auto-ใช้โฮสต์ปัจจุบัน)
+    linkElements.forEach(function (element) {
+      if (currentHost === "ethics.parliament.go.th") {
+        element.href = urlEthics;
+      } else if (currentHost === "mtcp.parliament.go.th") {
+        element.href = urlMtcp;
+      } else {
+        // default: www.parliament.go.th / webtemp.parliament.go.th / web.parliament.go.th
+        element.href = urlMain;
+      }
+    });
+  };
+</script>
+
+</body>
+</html>

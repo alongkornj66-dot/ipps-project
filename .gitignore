@@ -1,0 +1,18 @@
+# The website has its own repository: https://github.com/alongkornj66-dot/ipps-website
+fpps-template-vscode/ipps-website/
+
+# never online: databases (members' data, password hashes), one-time setup codes, saved e-mails
+**/server/data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# installed packages and build output (made again with npm install / npm run build)
+node_modules/
+dist/
+
+# editor and system files
+.vscode/
+Thumbs.db
+desktop.ini
+.DS_Store

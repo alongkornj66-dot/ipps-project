@@ -1,0 +1,39 @@
+body {
+    min-width: 425px !important;
+  }
+  #news_parliament_2 .card-news {
+    overflow: hidden;
+    border-radius: 5px;
+    background: #fff;
+    box-shadow: 0px 2px 15px rgba(0, 0, 0, 0.1);
+  }
+  #news_parliament_2 .news_link {
+    text-decoration: none;
+  }
+  #news_parliament_2 .news_link:hover .news_title {
+    color: #d43042;
+  }
+  #news_parliament_2 .news_img_link {
+    height: 270px;
+    width: 100%;
+    object-fit: cover;
+    object-position: top;
+    background: #eaeaea;
+  }
+  #news_parliament_2 .news_title {
+    font-family: 'Kanit_Regular';
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    max-height: 50px;
+    height: 50px;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    margin: 0;
+    font-size: 16px;
+  }
+  #news_parliament_2 .news_date {
+    color: #acaaaa;
+    padding: 0 15px 15px 15px;
+    font-size: 15px;
+  }

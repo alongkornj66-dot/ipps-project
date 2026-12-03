@@ -1,0 +1,16 @@
+{
+  "name": "ipps-website",
+  "version": "0.2.0",
+  "private": true,
+  "description": "เว็บไซต์ใหม่ของสถาบันนโยบายศึกษา (IPPS) — หน้าเว็บ HTML/CSS/JS พร้อมระบบหลังบ้าน (Node 22.13 ขึ้นไป ไม่ต้องติดตั้งแพ็กเกจ)",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "node --disable-warning=ExperimentalWarning server.mjs 5176",
+    "start": "node --disable-warning=ExperimentalWarning server.mjs --prod",
+    "build": "node build.mjs",
+    "preview": "node server.mjs 5180 --root dist"
+  }
+}

@@ -1,0 +1,27 @@
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2d378c">
+<meta property="og:site_name" content="สถาบันนโยบายศึกษา (IPPS)">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/img/ipps-emblem.gif">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/img/ipps-emblem.gif">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Web fonts load without blocking the page (if Google Fonts is slow or offline, scripts still run and system Thai fonts are used) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&amp;family=Sarabun:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&amp;family=Sarabun:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap"></noscript>
+<link rel="stylesheet" href="assets/vendor/swiper/swiper-bundle.min.css">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/main.css">
+<script>
+  /* Apply the visitor's saved colour scheme and font size before the first paint */
+  (function () {
+    try {
+      var d = document.documentElement;
+      var t = JSON.parse(localStorage.getItem('ipps:theme') || 'null');
+      var f = JSON.parse(localStorage.getItem('ipps:fs') || 'null');
+      if (t === 'dark' || t === 'yellow') d.setAttribute('data-theme', t);
+      if (f === 'sm' || f === 'lg' || f === 'xl') d.setAttribute('data-fs', f);
+    } catch (e) {}
+  })();
+</script>

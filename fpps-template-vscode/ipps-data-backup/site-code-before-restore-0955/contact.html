@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ติดต่อเรา | สถาบันนโยบายศึกษา</title>
+<meta name="description" content="ที่อยู่ เบอร์โทรศัพท์ อีเมล แผนที่ และแบบฟอร์มติดต่อสถาบันนโยบายศึกษา">
+<!--#include file="partials/head.html" -->
+</head>
+<body data-page="contact" data-nav="contact">
+<!--#include file="partials/header.html" -->
+<main id="main-content">
+  <section class="page-hero">
+    <div class="container"><div class="page-hero__inner">
+      <span class="page-hero__eyebrow"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-phone"></use></svg> Contact us</span>
+      <h1 class="page-hero__title">ติดต่อเรา</h1>
+      <p class="page-hero__lead">สถาบันนโยบายศึกษา มูลนิธิส่งเสริมนโยบายศึกษา เลขที่ 17 ซอยลาดปลาเค้า 89 ถนนลาดปลาเค้า แขวงอนุสาวรีย์ เขตบางเขน กรุงเทพฯ 10220</p>
+    </div></div>
+    <nav class="crumbs" aria-label="เส้นทางนำทาง"><div class="container"><ol><li><a href="index.html">หน้าแรก</a></li><li aria-current="page">ติดต่อเรา</li></ol></div></nav>
+  </section>
+
+  <section class="section">
+    <div class="container page-oldhead"><img src="uploads/images/contact.gif" alt="Contact: ติดต่อเรา"></div>
+    <div class="container contact-grid">
+      <div>
+        <div class="contact-card" data-reveal>
+          <div class="contact-card__inner">
+            <div class="contact-card__head"><span><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-map-pin"></use></svg></span>สถานที่ติดต่อ</div>
+            <ul class="contact-list" data-contact-list></ul>
+          </div>
+        </div>
+        <div class="map-box" data-contact-map></div>
+      </div>
+
+      <div data-reveal>
+        <h2 style="font-size:1.6rem">ส่งข้อความถึงสถาบันฯ</h2>
+        <p class="muted">กรอกข้อมูลให้ครบถ้วน เจ้าหน้าที่จะติดต่อกลับทางอีเมลโดยเร็ว</p>
+        <form class="form" data-contact-form novalidate>
+          <div class="form-row">
+            <div class="field"><label class="field__label" for="c-name">ชื่อ-นามสกุล <span class="req" aria-hidden="true">*</span></label><input class="field__input" id="c-name" name="name" autocomplete="name" required><span class="field__error" id="c-name-err">กรุณากรอกชื่อ-นามสกุล</span></div>
+            <div class="field"><label class="field__label" for="c-email">อีเมล <span class="req" aria-hidden="true">*</span></label><input class="field__input" id="c-email" name="email" type="email" autocomplete="email" required><span class="field__error" id="c-email-err">กรุณากรอกอีเมลให้ถูกต้อง</span></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label class="field__label" for="c-phone">เบอร์โทรศัพท์</label><input class="field__input" id="c-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
+            <div class="field"><label class="field__label" for="c-topic">เรื่องที่ติดต่อ <span class="req" aria-hidden="true">*</span></label>
+              <select class="field__input" id="c-topic" name="topic" required><option value="">เลือกเรื่อง</option><option>สอบถามข้อมูลทั่วไป</option><option>ขอรับเอกสาร / สิ่งพิมพ์</option><option>ความร่วมมือ / เชิญเป็นวิทยากร</option><option>ปัญหาการใช้งานเว็บไซต์ / บัญชีสมาชิก</option><option>ข้อเสนอแนะ</option></select>
+              <span class="field__error" id="c-topic-err">กรุณาเลือกเรื่องที่ติดต่อ</span></div>
+          </div>
+          <div class="field"><label class="field__label" for="c-msg">ข้อความ <span class="req" aria-hidden="true">*</span></label><textarea class="field__input" id="c-msg" name="message" required maxlength="2000"></textarea><span class="field__help"><span data-msg-count>0</span>/2000 ตัวอักษร</span><span class="field__error" id="c-msg-err">กรุณากรอกข้อความอย่างน้อย 10 ตัวอักษร</span></div>
+          <div data-captcha></div>
+          <div><button class="btn btn--primary btn--lg" type="submit"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-mail"></use></svg> ส่งข้อความ</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<!--#include file="partials/footer.html" -->
+<script type="module" src="assets/js/pages/contact.js"></script>
+</body>
+</html>

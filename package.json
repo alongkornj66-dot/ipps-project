@@ -1,0 +1,12 @@
+{
+  "name": "ipps-project",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "npm --prefix fpps-template-vscode/ipps-website run dev",
+    "build": "npm --prefix fpps-template-vscode/ipps-website run build",
+    "dev:examples": "npm --prefix ลูกเล่น/ตัวอย่างลูกเล่น run dev",
+    "dev:fpps": "npm --prefix fpps-template-vscode/fpps-template run dev",
+    "dev:ipps": "npm --prefix fpps-template-vscode/ipps-website run dev",
+    "build:ipps": "npm --prefix fpps-template-vscode/ipps-website run build"
+  }
+}

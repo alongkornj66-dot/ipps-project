@@ -1,0 +1,52 @@
+  @media (min-width: 1200px) {
+    #news_style_81 { padding: 0 6em; }
+    #row-three_col-12 input[type="button"], #row-ten_col-12 input[type="button"] { position: absolute; right: 8em; bottom: 1em; }
+    #row-three_col-12 #paging_button, #row-ten_col-12 #paging_button { right: 7em; }
+  }
+  @media (min-width: 992px) and (max-width: 1199px) {
+    #news_style_81 { padding: 0 4.75em; }
+    #row-three_col-12 input[type="button"], #row-ten_col-12 input[type="button"] { position: absolute; right: 6.5em; bottom: 1em; }
+    #row-three_col-12 #paging_button, #row-ten_col-12 #paging_button { right: 5.5em; }
+  }
+  @media (min-width: 768px) and (max-width: 991px) {
+    #news_style_81 { padding: 0 3.5em; }
+    .hide-on-991 { display: none; }
+    #row-three_col-12 input[type="button"], #row-ten_col-12 input[type="button"] { position: absolute; right: 5em; bottom: 1em; }
+    #row-three_col-12 #paging_button, #row-ten_col-12 #paging_button { right: 4.25em; }
+  }
+  @media screen and (max-width: 767px) {
+    #news_style_81 { padding: 0 1em; }
+    .hide-on-991 { display: none; }
+    #row-three_col-12 input[type="button"], #row-ten_col-12 input[type="button"] { position: absolute; right: 2em; bottom: 1em; }
+    #row-three_col-12 #paging_button, #row-ten_col-12 #paging_button { right: 2em; }
+  }
+  #row-three_col-12 #paging_button, #row-ten_col-12 #paging_button {
+    font-size: 14px;
+    position: absolute;
+    bottom: -0.5em;
+  }
+  #news_style_81 .news_link {
+    text-decoration: none;
+  }
+  #news_style_81 .news_title {
+    padding: 0.5em 0;
+  }
+  #news_style_81 .news_date {
+    color: #aaaaaa;
+    font-size: 15px;
+  }
+  #news_style_81 .news_link:hover img {
+    filter: invert(50%) sepia(100%) saturate(5500%) hue-rotate(335deg) brightness(85%) contrast(95%);
+  }
+  #news_style_81 .news_link .news_title {
+    color: #000000;
+  }
+  #news_style_81 .news_link:hover .news_title {
+    color: #d43042;
+  }
+  #news_style_81 .row-divider {
+    border-bottom: 1px solid #c5c5c5;
+  }
+  #news_style_81 .row-divider:after {
+    display: none;
+  }

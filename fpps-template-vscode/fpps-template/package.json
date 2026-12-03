@@ -1,0 +1,10 @@
+{
+  "name": "fpps-template",
+  "version": "1.0.0",
+  "private": true,
+  "description": "สำเนาหน้าเว็บ www.fpps.or.th (ดึงเมื่อ 2026-11-25)",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs"
+  }
+}

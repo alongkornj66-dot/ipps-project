@@ -1,0 +1,458 @@
+.book {
+  background: #300;
+  width: auto;
+  height: 100%;
+}
+
+.book p {
+  font-size: 20px;
+  color: #fc3;
+  text-align: center;
+  font-weight: 700;
+  padding: 12px 0 8px;
+}
+
+.network {
+  text-align: center;
+  margin-top: 40px;
+  margin-left: auto;
+  margin-right: auto;
+  width: 80%;
+  color: #666
+}
+
+.iconic li {
+  list-style: none;
+  display: inline-block;
+  padding: 2px
+}
+
+.row .book {
+  margin-top: 35px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, .35);
+}
+
+.row a:before {
+  content: '';
+  display: block;
+  width: 80%;
+  height: 1em;
+  position: absolute;
+  bottom: 0;
+  z-index: -5;
+}
+
+.col-xs-3.col-md-3 {
+  z-index: 1;
+}
+
+.shelf {
+  border-bottom: 30px solid #b7b7b7;
+  border-left: 20px solid transparent;
+  border-right: 20px solid transparent;
+  top: -15px;
+  z-index: 0;
+}
+
+.row .top-shelf {
+  background-image: url(https://www.parliament.go.th/assets/images/shelf-top-1200-360.jpg);
+  background-repeat: no-repeat;
+  height: 360px;
+  width: 1200px;
+}
+
+.row .row-shelf {
+  background-image: url(https://www.parliament.go.th/assets/images/shelf-row-1200-360.jpg);
+  background-repeat: no-repeat;
+  height: 360px;
+  width: 1200px;
+}
+
+.row .shelf:after {
+  content: '';
+  background-image: url(https://www.parliament.go.th/assets/images/shelfbook06.jpg);
+  height: 20px;
+  width: calc(100% + 40px);
+  position: absolute;
+  top: 30px;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  margin: 0 -20px;
+}
+
+@media (min-width: 670px) and (max-width: 991px) {
+  .top-shelf > .col-xs-6.col-md-3.col-lg-3, .row-shelf > .col-xs-6.col-md-3.col-lg-3{
+    height: 360px !important;
+  }
+  .row .top-shelf {
+    background-repeat: no-repeat;
+    width: 641px;
+    height: 715px;
+    background: url(https://www.parliament.go.th/assets/portals/1/images/643book1.png);
+    background-size: auto, 10px 300px;
+    text-align: center;
+    margin: 0px auto;
+  }
+  .row .row-shelf {
+    background-repeat: no-repeat;
+    width: 641px;
+    height: 718px;
+    background: url(https://www.parliament.go.th/assets/portals/1/images/643book.png);
+    background-size: auto, 10px 300px;
+    text-align: center;
+    margin: 0 auto;
+  }
+}
+@media (min-width: 770px) and (max-width: 998px) {
+  .content {
+    display: inline-block !important;
+    width: 200px !important;
+    height: 280px !important;
+    margin: 45px 0 !important;
+    box-shadow: none !important;
+  }
+
+  .row .book {
+    margin-top: 0px !important;
+    box-shadow: 0 0 15px rgb(0 0 0 / 35%);
+  }
+}
+
+.row .shelf_digital {
+  border-bottom: 30px solid #900;
+  border-left: 20px solid transparent;
+  border-right: 20px solid transparent;
+  top: -15px;
+  z-index: -10;
+}
+
+.row .shelf_digital:after {
+  content: '';
+  background: linear-gradient(#900, #eee);
+  height: 20px;
+  width: calc(100% + 40px);
+  position: absolute;
+  top: 30px;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  margin: 0 -20px
+}
+
+.content {
+  display: block;
+  box-shadow: 0px 3px 5px 2px rgb(0 0 0 / 20%);
+  object-fit: cover;
+  width: 77%;
+  vertical-align: bottom !important;
+  height: 300px;
+  position: relative !important;
+  max-width: 100% !important;
+}
+
+.content .content-overlay {
+  background: rgba(0, 0, 0, .7);
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  margin: auto;
+  opacity: 0;
+  -webkit-transition: all .4s ease-in-out 0s;
+  -moz-transition: all .4s ease-in-out 0s;
+  transition: all .4s ease-in-out 0s;
+}
+
+.content:hover .content-overlay {
+  opacity: .75;
+  position: absolute;
+  margin: auto;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+}
+
+.content-image {
+  width: 100%
+}
+
+.content-details {
+  position: absolute;
+  text-align: center;
+  padding-left: 1em;
+  padding-right: 1em;
+  width: 118%;
+  top: 50%;
+  left: 50%;
+  opacity: 0;
+  -webkit-transform: translate(-50%, -50%);
+  -moz-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+  -webkit-transition: all .3s ease-in-out 0s;
+  -moz-transition: all .3s ease-in-out 0s;
+  transition: all .3s ease-in-out 0s;
+}
+
+.content:hover .content-details {
+  top: 52%;
+  left: 50%;
+  opacity: 1;
+}
+
+.content-details h3 {
+  color: rgb(255, 255, 255);
+  font-weight: 700;
+  margin-bottom: .5em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.content-details h4 {
+  color: rgb(255, 255, 255);
+  font-weight: 700;
+  margin-bottom: -.05em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.content-details .hoverlink {
+  color: rgb(255, 255, 255);
+  font-size: 1em;
+  text-decoration: none;
+}
+
+.content-details .hoverlink:hover {
+  text-shadow: 0 0 15px rgb(255, 255, 255);
+}
+
+.fadeIn-bottom {
+  top: 80%;
+}
+
+@media (max-width: 480px) {
+  .row .top-shelf {
+    background-repeat: no-repeat;
+    width: 354px;
+    height: 442px !important;
+    background: url(https://www.parliament.go.th/assets/portals/1/images/shelf-top-1200-2022_1.png);
+    background-size: auto, 10px 300px;
+    text-align: center;
+    margin: 0px auto !important;
+  }
+  #row-three_col-12 > div:nth-child(6) > div.row-shelf{
+    background-repeat: no-repeat;
+    width: 354px;
+    height: 436px !important;
+    background: url(https://www.parliament.go.th/assets/portals/1/images/book2022.png);
+    background-size: auto, 10px 300px;
+    text-align: center;
+    margin: 0 auto;
+  }
+  .row .row-shelf {
+    background-repeat: no-repeat;
+    width: 354px;
+    height: 436px !important;
+    background: url(https://www.parliament.go.th/assets/portals/1/images/book2022.png);
+    background-size: auto, 10px 300px;
+    text-align: center;
+    margin: 0 auto;
+  }
+  .top-shelf > .col-xs-6.col-md-3.col-lg-3, .row-shelf > .col-xs-6.col-md-3.col-lg-3 {
+    height: 219px !important;
+  }
+  .row .shelf:after {
+    content: '';
+    background-image: url(https://www.parliament.go.th/assets/images/shelfbook06.jpg);
+    height: 20px;
+    width: calc(100% + 40px);
+    position: absolute;
+    top: 30px;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    margin: 0 -20px;
+  }
+
+  .content {
+    display: inline-block;
+    width: 125px !important;
+    vertical-align: bottom;
+    height: 175px !important;
+    object-fit: cover;
+    position: relative;
+    margin: 28px 0 !important;
+    max-width: 100%;
+  }
+
+  .row .book {
+    margin-top: 0px !important;
+    box-shadow: 0 0 15px rgba(0, 0, 0, .35);
+  }
+
+  div#container2 {
+    margin-top: 0px !important;
+  }
+  .title-defaultrowone.pt-40.ribonRgt {
+    border-bottom: 3px solid rgb(131 17 18);
+    margin: 20px auto !important;
+    padding: 20px 0px;
+    width: fit-content;
+    line-height: 10px;
+    text-align: center;
+    font-size: 20px;
+  }
+  .title-defaultrowone > a {
+    color: #820f0f;
+    font-size: 20px !important;
+  }
+  .title-default.pt-40.ribonRgt {
+    border-bottom: 3px solid rgb(131 17 18);
+    margin: 20px auto !important;
+    padding: 20px 0px;
+    width: fit-content;
+    line-height: 10px;
+    text-align: center;
+    font-size: 20px;
+  }
+}
+
+div.btn-sm4 {
+  padding: 15px 10px;
+}
+
+div#container2 {
+  margin-top: -20px;
+}
+
+.page-banner {
+  padding: 0px !important;
+  overflow: hidden;
+  margin-bottom: 0px !important;
+  background: #ffffff !important;
+}
+@media (max-width: 768px) {
+  .top-shelf > .col-xs-6.col-md-3.col-lg-3,
+  .row-shelf > .col-xs-6.col-md-3.col-lg-3 {
+    height: 358px;
+  }
+}
+@media (max-width: 768px) {
+  div.btn-sm4 {
+    padding: 20px 25px !important;
+    display: flex !important;
+    justify-content: right !important;
+  }
+  .title-defaultrowone {
+    margin: 70px 7% 15px !important;
+    }
+    
+}
+
+@media screen and (min-device-width: 1340px) and (max-device-width: 1420px) {
+  .content {
+                  width: 67% !important;
+                  height: 260px !important;
+                  margin: 70px 50px !important;
+              }
+}
+@media only screen and (min-width: 1420px) {
+  .row .shelf:after {
+    content: '';
+    background-image: url(https://www.parliament.go.th/assets/images/shelfbook06.jpg);
+    height: 20px;
+    width: calc(100% + 40px);
+    position: absolute;
+    top: 30px;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    margin: 0 -20px;
+  }
+
+  .content {
+    position: relative;
+    width: 70%;
+    margin: auto;
+    box-shadow: 4px 15px 30px rgb(0 0 0 / 35%);
+    display: block;
+    box-shadow: 0px 3px 5px 2px rgb(0 0 0 / 20%);
+    -o-object-fit: cover;
+    object-fit: cover;
+  }
+}
+
+@media only screen and (min-width: 600px) and (max-width: 1023px) {
+  .row .shelf:after {
+    content: '';
+    background-image: url(https://www.parliament.go.th/assets/images/shelfbook06.jpg);
+    height: 20px;
+    width: calc(100% + 40px);
+    position: absolute;
+    top: 30px;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    margin: 0 -20px;
+  }
+
+  /* .content{
+position: relative;
+width: 70%;
+margin: auto;
+box-shadow: 4px 15px 30px rgb(0 0 0 / 35%);
+display: block;
+box-shadow: 0px 3px 5px 2px rgb(0 0 0 / 20%);
+-o-object-fit: cover;
+object-fit: cover;
+} */
+}
+
+@media only screen and (min-width: 1024px) and (max-width: 1339px) {
+  .row .top-shelf {
+    background-image: url(https://www.parliament.go.th/assets/images/shelf-top-1200-360.jpg);
+    background-repeat: no-repeat;
+    height: 280px;
+    background-size: 100% !important;
+    width: 939px !important;
+  }
+  .row .book {
+    margin-top: 66px !important;
+    box-shadow: 0 0 15px rgba(0, 0, 0, .35);
+  }
+  .row .row-shelf {
+    background-image: url(https://www.parliament.go.th/assets/images/shelf-row-1200-360.jpg);
+    background-repeat: no-repeat;
+    height: 280px;
+    background-size: 100% !important;
+    width: 939px !important;
+  }
+
+  .content {
+    display: block;
+    width: 66% !important;
+    height: 192px !important;
+    margin: 0px auto;
+  }
+}
+
+
+@media only screen and (min-width: 760px) and (max-width: 998px) {
+  .content {
+    display: inline-block;
+    width: 200px !important;
+    vertical-align: bottom;
+    height: 282px !important;
+    position: relative;
+    margin: 41px 0;
+    max-width: 100%;
+  }
+
+  .row .book {
+    margin-top: 0px !important;
+    box-shadow: 0 0 15px rgba(0, 0, 0, .35);
+  }
+
+  div#container2 {
+    margin-top: 0px !important;
+  }
+}

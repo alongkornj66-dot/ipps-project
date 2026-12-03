@@ -1,0 +1,59 @@
+.hover-news-link .c-black {
+  color: #333;
+  font-weight: 400;
+  font-size: 20px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  margin-top: 0 !important;
+  font-family: "Kanit_Regular" !important;
+}
+.hover-news-link .text-gray {
+    color: #aaaaaa;
+    font-size: 18px;
+}
+  .hover-news-link .icon-file {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border: 2px solid #ffcac8;
+    border-radius: 50px;
+    font-size: 23px;
+    color: #000;
+    transition: 0.3s;
+  }
+  .hover-news-link:hover .icon-file {
+    background-color: #800000;
+    border: 2px solid #800000;
+  }
+  .hover-news-link .fa-file-text-o:before {
+    padding-left: 2.5px;
+  }
+  .hover-news-link:hover .fa-file-text-o {
+    color: white;
+  }
+  .bdrow {
+    border-bottom: 1px solid #c5c5c5;
+  }
+  .hover-news-link .a-hover:hover {
+    color: #820f0f;
+  }
+  @media (max-width: 767px) {
+    .none-icon {
+      display: none;
+      /* margin-right: 0; */
+      /* width: 0%; */
+    }
+  }
+  @media (min-width: 768px) and (max-width: 991px) {
+    #news_parliament_3 { padding: 0 3.5em; }
+    .none-icon { display: none; }
+  }
+  @media screen and (max-width: 767px) {
+    #news_parliament_3 { padding: 0 1em; }
+    .none-icon { display: none; }
+  }

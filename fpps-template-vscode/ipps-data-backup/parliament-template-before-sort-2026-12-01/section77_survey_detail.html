@@ -1,0 +1,482 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="https://www.parliament.go.th/assets/portals/1/images/LOGO.png">
+    <title>ระบบรับฟังความคิดเห็นต่อร่าง พ.ร.บ. ตามมาตรา 77 ของรัฐธรรมนูญ</title>
+
+    <link rel="stylesheet" href="section77/css/style.css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css?family=Kanit&display=swap" rel="stylesheet">
+
+
+    <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n" crossorigin="anonymous">
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous">
+    </script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous">
+    </script>
+    <script src="https://use.fontawesome.com/af939fa17a.js"></script>
+    <script src="https://unpkg.com/@popperjs/core@2/dist/umd/popper.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@9"></script>
+
+    <script src="https://www.google.com/recaptcha/api.js?render=6Lc05vgUAAAAAK9bS0D1NgPIO0CMlKSxWpQIgoh2"></script>
+    <script>
+        grecaptcha.ready(function() {
+            grecaptcha.execute('6Lc05vgUAAAAAK9bS0D1NgPIO0CMlKSxWpQIgoh2', {
+                action: 'hompage'
+            }).then(function(token) {
+                document.getElementById("token").value = token;
+            });
+        });
+    </script>
+    <style>
+        .dropdown:hover .dropdown-menu {
+            display: block;
+            background-color: #762627;
+        }
+        .dropdown-menu a:hover{
+            background-color: #762627;
+        }
+        #tooltip-icon {
+            margin: 0;
+            position: fixed;
+            top: 0px !important;
+            right: 0;
+            border-radius: 0px 0px 0px 30px;
+            width: fit-content;
+            z-index: 99;
+            background: #d9d9d9;
+            padding: 0.5rem 0;
+            height: auto;
+        }
+        .icon-fb-yt {
+            display: flex;
+            flex-direction: row;
+            padding: 0px;
+            align-items: center;
+        }
+        @media screen and (max-width: 940px) {
+            #tooltip-icon {
+                margin: 0;
+                position: fixed;
+                top: 25% !important;
+                right: 0;
+                border-radius: 30px 0px 0px 30px;
+                width: 50px;
+                z-index: 99;
+                background: #8585854d !important;
+                padding: 0.5rem 0;
+                height: auto;
+            }
+            .icon-fb-yt {
+                display: flex;
+                flex-direction: column !important;
+                padding: 0px;
+                align-items: center;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+    <div class="container-fluid">
+        <div class="fixed-top">
+            <div class="row" style="background-color:white;">
+                <div class="col-md-7 col-lg-7 col-10">
+                    <img src="https://www.parliament.go.th/section77/images/logo_0.png" class="banner img-fluid">
+                </div>
+
+                <div class="col-2 d-lg-none d-block d-md-none text-center mt-2 bergerman">
+                    <div class="parent-berger bg-menu">
+                        <div class="container-bergurman mt-1 " onclick="myFunction(this)">
+                            <div class="bar1 bg-white"></div>
+                            <div class="bar2 bg-white"></div>
+                            <div class="bar3 bg-white"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-lg-3 col-12 search mb-2">
+                    <form action="https://www.parliament.go.th/section77/survey_search.php" method="post">
+                        <div class="form-inline">
+                            <input class="btn-serach" type="text" name="search" id="" placeholder="  ค้นหา">
+                            <button tpye="submit"><i class="fa fa-search" aria-hidden="true"></i></button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="col-md-2 col-lg-2 col-12 search mb-2">
+                    <div id="tooltip-icon">
+                        <div class="icon-fb-yt">
+                            <a href="https://www.facebook.com/section77p" title="Facebook" target="_blank"><img alt="Facebook" src="https://www.parliament.go.th/section77/images/facebook-red.png" style="width: 60px;margin: 9px 0px;padding: 0px;width: 50px;margin: 0px 0px 0px 5px;padding: 5px;"/></a>
+                            <a href="https://youtube.com/@section77p?si=pOzFVi-lXVcQlXCR" title="Youtube" target="_blank"><img alt="Youtube" src="https://www.parliament.go.th/section77/images/youtube-red.png" style="width: 60px;margin: 9px 0px;padding: 0px;width: 50px;margin: 0px 0px 0px 5px;padding: 5px;" /></a>
+                            <a href="https://line.me/ti/g2/72v3hIYaJgZdgAV33MOKNcelBYDi6N39yr3vHQ?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" title="line" target="_blank"><img alt="line" src="https://www.parliament.go.th/section77/images/line_icon77.png" style="width: 60px;margin: 9px 0px;padding: 0px;width: 50px;margin: 0px 0px 0px 5px;padding: 5px;" /></a>
+                            <a href="https://www.tiktok.com/@section77p" title="tiktok" target="_blank"><img alt="tiktok" src="https://www.parliament.go.th/section77/images/tiktok_icon77.png" style="width: 60px;margin: 9px 0px;padding: 0px;width: 50px;margin: 0px 0px 0px 5px;padding: 5px;" /></a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row bg-menu">
+                <div class="col-md-12 menubar">
+                    <nav class="navbar navbar-expand-lg menu-77 justify-content-center">
+                        <a href="https://www.parliament.go.th/section77/index.php">หน้าแรก</a>
+                        <a href="https://www.parliament.go.th/section77/survey_list77.php">ร่างพระราชบัญญัติ</a>
+                        <a href="https://www.parliament.go.th/section77/survey_more_news.php?type=reportwsu">รายงานผลการรับฟัง</a>
+                        <!-- <a href="survey_about.php">เกี่ยวกับเรา</a> -->
+                         <!-- Add submenus under "เกี่ยวกับเรา" link -->
+                        <div class="dropdown">
+                            <a class="dropdown-toggle" href="#" role="button" id="aboutDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                เกี่ยวกับเรา
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="aboutDropdown">
+                                <a class="dropdown-item" href="https://www.parliament.go.th/section77/survey_about.php">มาตรา 77 คืออะไร</a>
+                                <a class="dropdown-item" href="https://www.parliament.go.th/ebook/flipbook/1916/1/101#committee/1" target="_blank">คณะกรรมการ</a>
+                                <a class="dropdown-item" href="https://www.parliament.go.th/view/101/Ebook/TH-TH" target="_blank">คลังความรู้ ม.77</a>
+                                <!-- <a class="dropdown-item" href="https://www.parliament.go.th/ebook/flipbook/887/1/101#work_standards77/1" target="_blank">มาตรฐานการปฏิบัติงาน</a>
+                                <a class="dropdown-item" href="https://www.parliament.go.th/assets/portals/101/files/รายงานผลการดำเนินการตามมาตรา_77_งบ_2567.pdf" target="_blank">รายงานผลการดำเนินการ</a> -->
+                            </div>
+                        </div>
+                        <a href="https://www.parliament.go.th/section77/survey_register.php">สมัครเป็นผู้ให้ความเห็นร่างกฎหมาย</a>
+                        <a href="https://www.parliament.go.th/section77/survey_contact.php">ติดต่อเรา</a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+
+        <div class="space-pd">
+        </div><div class="row">
+    <div class="col-md-12 slidebar">
+        <div class="banner-detail">
+            <!-- <img class="d-block img-slide" alt="" src="images/Slice_banner.png"> -->
+            <div class="thumbnail">
+                <img class="d-block img-slide" alt="" src="https://www.parliament.go.th/section77/images/bg_header_content.png">
+            </div>
+
+
+
+            <div class="banner-detail-caption d-block d-md-block">
+
+                <blockquote class="blockquote">
+                    <p class="mb-0">ร่างพระราชบัญญัติกัญชา กัญชง พ.ศ. .......</p>
+                    <p>นายวัชรพงศ์ พุ่มชื่น กับผู้มีสิทธิเลือกตั้งจำนวน 17,343 คน </p>
+                    <hr>
+                    <p>รับฟังตั้งแต่วันที่ 7 กรกฎาคม 2568 ถึงวันที่ 6 สิงหาคม 2568</p>
+                </blockquote>
+
+
+                <!-- <h1>ร่างพระราชบัญญัติกัญชา กัญชง พ.ศ. .......</h1>s
+                <h3>นายวัชรพงศ์ พุ่มชื่น กับผู้มีสิทธิเลือกตั้งจำนวน 17,343 คน </h3>
+                <hr>
+                <h3>รับฟังตั้งแต่ วันที่ 7 กรกฎาคม 2568เป็นต้นไป</h3> -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row bg-status">
+    <div class="container">
+        <div class="col-md-12 ">
+            <div class="row">
+                <div class="form-inline p-1 pt-3 w-100">
+                    <div class="col-md-8 p-0">
+                                                <h5 class="d-sm-flex-h5"><b>สถานะ : </b><span style="color:#ffffff; background-color: #362c20;padding: 5px 20px;margin: 0px 5px;border-radius: 20px;">ปิดรับฟังความคิดเห็น</span> <a href="https://www.parliament.go.th/section77/manage/files/file_20250929024732_2_474.pdf" target="_blank" style="color:#ffffff; background-color: #6e3596;padding: 5px 21px;margin: 0px 5px;border-radius: 20px; ">รายงานผลการรับฟังความคิดเห็น</a> <span style="color:#ffffff; background-color: #e4c362;padding: 5px 21px;margin: 0px 5px;border-radius: 20px;">รอคำรับรองจากนายกรัฐมนตรี</span></h5>
+                    </div>
+                    <div class="col-md-4 p-0 text-right">
+                                                <h5 style="color:#fff; display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:4px 8px; margin-bottom:0; font-size:14px;">
+                            <b style="display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:4px 8px;">
+                                <!-- ผู้แสดงความคิดเห็น  -->
+
+                                <span style="white-space:nowrap;"><i class='fa fa-eye' aria-hidden='true' style="font-size: 18px;color: #1e5abd;"></i><span style="color: #000;">&nbsp;11,275 คน</span></span>
+                                <span style="white-space:nowrap;"><i class="fa fa-user" aria-hidden='true' title='user' style='font-size: 18px; color: #762627;'></i><span style="color: #000;">&nbsp;324 คน</span></span>
+                                <span style="white-space:nowrap;"><i class='fa fa-thumbs-up' aria-hidden='true' title='เห็นด้วย' style='font-size: 18px; color: #256a35;'></i><span style="color: #000;">&nbsp;91.36%</span></span>
+                                <span style="white-space:nowrap;"><i class='fa fa-thumbs-down' aria-hidden='true' title='ไม่เห็นด้วย' style='font-size: 18px; color: #762627;'></i><span style="color: #000;">&nbsp;6.79%</span></span>
+                                <span style="white-space:nowrap;"><i class='fa fa-ban' aria-hidden='true' title='งดออกเสียง' style='font-size: 18px; color: #dc3545;'></i><span style="color: #000;">&nbsp;1.85%</span></span>
+                            </b>
+                        </h5>
+                                            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</div>
+<!-- close container-fluid  -->
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="title my-4">
+                <h5><b>ร่างพระราชบัญญัติกัญชา กัญชง พ.ศ. .......</b></h5>
+            </div>
+
+            <div class="type77 mt-4">
+                <h5><b>ประเภทร่าง </b>เสนอโดยประชาชน <span style='color: #f9b000;'>เป็นร่างการเงิน</span></h5>
+            </div>
+            <div class="present-by mb-4">
+                <h5><b>เสนอโดย </b> นายวัชรพงศ์ พุ่มชื่น กับผู้มีสิทธิเลือกตั้งจำนวน 17,343 คน </h5>
+            </div>
+
+            <div class="des my-4">
+                <h5><b>ข้อมูลประกอบการพิจารณา</b></h5>
+                <p><p>ร่างพระราชบัญญัตินี้เสนอเพื่อให้มีกฎหมายว่าด้วยกัญชา กัญชง เนื่องจากปัจจุบันประมวลกฎหมายยาเสพติดกำหนดให้สามารถนำกัญชามาใช้ในทางการแพทย์ได้ แต่พบการจำหน่ายกัญชาเชิงนันทนาการอย่างแพร่หลาย โดยที่กัญชามีสารออกฤทธิ์ต่อจิตและประสาท อาจส่งผลเสียต่อสุขภาพของผู้บริโภค ส่งผลกระทบต่อระบบสาธารณสุข ครอบครัว ชุมชน และสังคม โดยเฉพาะปัญหาการใช้กัญชาเพื่อนันทนาการในกลุ่มเด็กเยาวชนและประชาชนทั่วไปที่มีแนวโน้มเพิ่มสูงขึ้น ซึ่งจะส่งผลเสียต่อพัฒนาการทางสมองในเด็ก เยาวชน ทั้งระดับสติปัญญาและการควบคุมอารมณ์ ผู้บริโภคกัญชาเพื่อนันทนาการบางรายใช้กัญชาร่วมกับยาเสพติดอื่น ทำให้เกิดปัญหาความปลอดภัยในชุมชนและสังคม พบผู้ป่วยมีอาการทางจิตจากการบริโภคกัญชา จึงควรกำหนดมาตรการการป้องกันและควบคุมการใช้กัญชาที่ไม่เหมาะสม กำหนดหลักเกณฑ์เงื่อนไขการขอใบอนุญาตเกี่ยวกับกัญชาแยกออกจากใบอนุญาตเกี่ยวกับกัญชง มีคณะกรรมการกัญชาเพื่อกำหนดนโยบายและมาตรการควบคุมช่อดอกและสารสกัดจากกัญชา รวมทั้งมีการส่งเสริมการศึกษาวิจัยทางวิทยาศาสตร์เกี่ยวกับกัญชา ผลิตภัณฑ์สมุนไพรหรือผลิตภัณฑ์ยาที่มีกัญชาเป็นส่วนผสม ส่งเสริมการปรับปรุงพันธุ์กัญชา มีการส่งเสริมการวิจัยและพัฒนากัญชงเพื่อประโยชน์ทางอุตสาหกรรมหรือพาณิชยกรรม</p>
+
+<p>ร่างพระราชบัญญัตินี้กำหนดให้การนำกัญชา กัญชง หรือสารสกัดมาใช้เป็นวัตถุดิบหรือส่วนประกอบของผลิตภัณฑ์สมุนไพรตามกฎหมายว่าด้วยผลิตภัณฑ์สมุนไพร ยาตามกฎหมายว่าด้วยยา อาหารตามกฎหมายว่าด้วยอาหาร เครื่องสำอางตามกฎหมายว่าด้วยเครื่องสำอางหรือผลิตภัณฑ์อื่นใดตามที่มีกฎหมายเฉพาะที่บัญญัติไว้ รวมถึงการนำเข้า การส่งออก การจำหน่ายและการโฆษณาซึ่งผลิตภัณฑ์ดังกล่าวให้เป็นไปตามกฎหมายว่าด้วยการนั้นและต้องปฏิบัติตามประมวลกฎหมายยาเสพติดและพระราชบัญญัตินี้ กำหนดบทนิยามกัญชา กัญชง และส่วนสำคัญของกัญชา เช่น ช่อดอก สารสกัด ผลิต จำหน่าย นำเข้า ส่งออก แปรรูป บริโภค โฆษณา การสื่อสารการตลาด เพื่อให้การกำหนดมาตรการควบคุมที่ชัดเจน เพื่อให้นำมาใช้ประโยชน์ทางการแพทย์เป็นสำคัญ เพื่อป้องกันการใช้กัญชาเสรีเพื่อนันทนาการ กำหนดให้เลขาธิการคณะกรรมการอาหารและยาหรือผู้ซึ่งได้รับมอบหมายจากเลขาธิการ อย. เป็นผู้อนุญาตมีอำนาจออกใบอนุญาตเกี่ยวกับกัญชาตามกฎกระทรวง และมีอำนาจออกใบอนุญาตเกี่ยวกับกัญชง ยกเว้นการเพาะ ปลูก เก็บเกี่ยวกัญชงของกลุ่มชาติพันธุ์ที่เพาะปลูกในพื้นที่มาแต่ตั้งเดิม เพื่อผลิตเส้นใยกัญชงตามประเพณี วัฒนธรรมหรือภูมิปัญญาซึ่งได้มีการดำเนินการมาก่อนวันที่ร่างพระราชบัญญัตินี้ใช้บังคับ กำหนดคุณสมบัติของผู้ขอรับใบอนุญาต กำหนดให้มีการพักใช้ใบอนุญาตและการเพิกถอนใบอนุญาต กำหนดเงื่อนไขหรือเหตุที่ทำให้ผู้อนุญาตสั่งพักใช้ใบอนุญาต หรือเพิกถอนใบอนุญาต กำหนดให้มีคณะกรรมการกัญชาเพื่อประโยชน์ทางการแพทย์ กำหนดมาตรการป้องกันและควบคุมการใช้กัญชาไม่เหมาะสม กำหนดมาตรการควบคุมการโฆษณาและการสื่อสารตลาด กำหนดหน้าที่และอำนาจของพนักงานเจ้าหน้าที่ซึ่งรัฐมนตรีว่าการกระทรวงสาธารณสุขแต่งตั้งให้ปฎิบัติการตามพระราชบัญญัตินี้ กำหนดโทษทางอาญา โทษปรับเป็นพินัยแก่ผู้กระทำการฝ่าฝืนพระราชบัญญัตินี้ รวมทั้งกำหนดให้ศาลมีอำนาจสั่งเพิกถอนใบอนุญาตขับขี่สำหรับกรณีผู้ขับขี่ยานพาหนะบริโภคช่อดอกกัญชาหรืออาหารที่มีส่วนประกอบของช่อดอกกัญชาจนเป็นเหตุให้ผู้อื่นถึงแก่ความตาย</p>
+</p>
+            </div>
+
+            <div class="rela my-4">
+                <h5><b>ผู้ที่เกี่ยวข้อง</b></h5>
+                <p><p><strong>1. ผู้ที่เกี่ยวข้องโดยตรง</strong></p>
+
+<p>&nbsp;&nbsp;&nbsp; 1.1 สำนักปลัดกระทรวงสาธารณสุข</p>
+
+<p>&nbsp;&nbsp;&nbsp; 1.2 สำนักงานคณะกรรมการป้องกันและปราบปรามยาเสพติด</p>
+
+<p>&nbsp;&nbsp;&nbsp; 1.3 สำนักงานคณะกรรมการอาหารและยา</p>
+
+<p>&nbsp;</p>
+
+<p><strong>2. ผู้ที่เกี่ยวข้องโดยอ้อม</strong></p>
+
+<p>2.1 กรมการแพทย์</p>
+
+<p>2.2 กรมสุขภาพจิต</p>
+
+<p>2.3 กรมแพทย์แผนไทยและการแพทย์ทางเลือก</p>
+
+<p>2.4 สำนักปลัดกระทรวงการพัฒนาสังคมและความมั่นคงของมนุษย์</p>
+
+<p>2.5 สำนักปลัดกระทรวงเกษตรและสหกรณ์</p>
+
+<p>2.6 สำนักปลัดกระทรวงพาณิชย์</p>
+
+<p>2.7 สำนักงานอัยการสูงสุด</p>
+
+<p>2.8 แพทยสภา</p>
+
+<p>2.9 สภาเภสัชกรรม</p>
+
+<p>2.10 สภาการแพทย์แผนไทย</p>
+
+<p>2.11 สภาองค์กรผู้บริโภค</p>
+
+<p>2.12 สมาคมจิตแพทย์แห่งประเทศไทย</p>
+
+<p>2.13 สมาคมกุมารแพทย์แห่งประเทศไทย</p>
+
+<p>2.14 สมาคมสร้างสรรค์เกษตรกรไทย (สสกท.)</p>
+
+<p>2.15 ผู้ประกอบการกัญชา กัญชง อาทิ</p>
+
+<p>(1) สมาคมอุตสาหกรรมพืชกัญชงและกัญชา&nbsp;</p>
+
+<p>(2) สมาคมการค้าอุตสาหกรรมกัญชงแห่งประเทศไทย&nbsp;&nbsp;</p>
+
+<p>(3) &nbsp;สมาคมสหอุตสาหกรรมพืชกัญชงและกัญชา เป็นต้น</p>
+
+<p>2.16 วิสาหกิจชุมชน เครือข่ายวิสาหกิจชุมชนที่ได้จดทะเบียนวิสาหกิจชุมชน และเครือข่ายวิสาหกิจชุมชน กองส่งเสริมวิสาหกิจชุมชน กรมส่งเสริมการเกษตร</p>
+
+<p>2.17 สภาเกษตรกร</p>
+
+<p>2.18 กลุ่มชาติพันธุ์ม้ง</p>
+
+<p>&nbsp;(1) สมาคมม้งแห่งประเทศไทย</p>
+
+<p>&nbsp;(2) ชมรมม้งแห่งประเทศไทย</p>
+
+<p>&nbsp;(3) สมาคมม้งกรุงเทพและเครือข่าย เป็นต้น</p>
+
+<p>&nbsp;2.16 สมาคมโฆษณาแห่งประเทศไทย</p>
+
+<p>&nbsp;</p>
+
+<p><strong>3. ผู้ที่เกี่ยวข้องโดยทั่วไป</strong></p>
+
+<p>&nbsp;&nbsp; ประชาชน</p>
+</p>
+            </div>
+
+            <div class="point my-4">
+                <h5><b>ประเด็นเพื่อรับฟังความคิดเห็น</b></h5>
+                <p><p>1. ท่านเห็นด้วยหรือไม่ อย่างไร กับการกำหนดให้นำกัญชา กัญชง หรือสารสกัดมาใช้เป็นวัตถุดิบหรือส่วนประกอบของผลิตภัณฑ์สมุนไพร ยา อาหาร เครื่องสำอางหรือผลิตภัณฑ์อื่นใด รวมถึงการนำเข้า การส่งออก การจำหน่ายและการโฆษณาซึ่งผลิตภัณฑ์ดังกล่าวตามกฎหมายว่าด้วยการนั้นและต้องปฏิบัติตามประมวลกฎหมายยาเสพติดและพระราชบัญญัตินี้ (ร่างมาตรา 3)</p>
+
+<p>2. ท่านเห็นด้วยหรือไม่ อย่างไร กับการกำหนดบทนิยามในร่างพระราชบัญญัตินี้การกำหนดให้รัฐมนตรีว่าการกระทรวงสาธารณสุขเป็นผู้รักษาการตามพระราชบัญญัตินี้ และการกำหนดค่าธรรมเนียมท้ายพระราชบัญญัตินี้ (ร่างมาตรา 4 ถึงร่างมาตรา 5)</p>
+
+<p>3. ท่านเห็นด้วยหรือไม่ อย่างไร กับการกำหนดให้มีระบบการอนุญาตโดยให้เลขาธิการ อย. หรือผู้ซึ่งได้รับมอบหมายมีอำนาจออกใบอนุญาตเกี่ยวกับกัญชา กัญชง ตามกรณีที่กำหนดไว้<br />
+ในพระราชบัญญัตินี้ การกำหนดคุณสมบัติและลักษณะต้องห้ามของผู้ขอรับใบอนุญาต อายุใบอนุญาต และกรณีข้อยกเว้นที่ไม่ต้องขอใบอนุญาต (ร่างมาตรา 6 ถึงมาตรา 11)</p>
+
+<p>4. ท่านเห็นด้วยหรือไม่ อย่างไร กับการกำหนดให้มีการพักใช้ใบอนุญาตและการเพิกถอนใบอนุญาต เงื่อนไขหรือเหตุที่ทำให้มีการสั่งพักใช้ใบอนุญาต หรือเพิกถอนใบอนุญาต รวมถึงกรณีที่ไม่ต้องขอใบอนุญาต ดังนี้</p>
+
+<p>&nbsp;(1) การกำหนดให้การเพาะปลูกกัญชาของสถานพยาบาล ตามกฎหมายว่าด้วยสถานพยาบาลที่ให้บริการกัญชาทางการแพทย์สำหรับผู้ป่วยที่เข้ารับบริการในสถานพยาบาล แต่จะยื่นคำขอขึ้นทะเบียนต่อเลขาธิการ อย.ก่อนดำเนินการ</p>
+
+<p>&nbsp;(2) การกำหนดให้การเพาะปลูกกัญชาของผู้ป่วยหรือผู้ดูแลผู้ป่วยเพื่อใช้ในการบำบัดโรคผู้ป่วยเฉพาะราย และมิใช่การเพาะปลูกเพื่อประโยชน์ทางการค้า แต่จะต้องปฏิบัติตามหลักเกณฑ์ เงื่อนไขและวิธีการที่รัฐมนตรีว่าการกระทรวงสาธารณสุขประกาศกำหนดโดยความเห็นชอบของคณะกรรมการกัญชาเพื่อประโยชน์ทางการแพทย์ (ร่างมาตรา 12 ถึงร่างมาตรา 15)</p>
+
+<p>5. ท่านเห็นด้วยหรือไม่ อย่างไร กับการกำหนดให้มีคณะกรรมการกัญชาเพื่อประโยชน์ทางการแพทย์ โดยมีองค์ประกอบและที่มา คุณสมบัติและลักษณะต้องห้าม วาระการดำรงตำแหน่ง<br />
+ของกรรมการผู้ทรงคุณวุฒิ และหน้าที่และอำนาจตามพระราชบัญญัตินี้ (ร่างมาตรา 16 ถึงร่างมาตรา 22)</p>
+
+<p>6. ท่านเห็นด้วยหรือไม่ อย่างไร กับการกำหนดมาตรการป้องกันและควบคุมการใช้กัญชาไม่เหมาะสม (ร่างมาตรา 23 ถึงร่างมาตรา 37) ดังนี้</p>
+
+<p>(1) ห้ามผู้ใดจำหน่ายหรือมีไว้ในครอบครองเพื่อจำหน่ายช่อดอกหรือสารสกัดจากกัญชาแก่ประชาชน ไม่ว่าจะเป็นไปเพื่อประโยชน์ในทางการค้าหรือให้โดยมีสิ่งตอบแทนหรือผลประโยชน์อื่นหรือไม่ก็ตาม ยกเว้นเป็นผู้รับอนุญาตจำหน่ายยาที่มีกัญชาปรุงผสมอยู่เพื่อใช้ทางการแพทย์</p>
+
+<p>(2) ห้ามผู้ใดจำหน่ายหรือแจกจ่ายอาหารที่มีช่อดอกกัญชา ใบกัญชา สารสกัดจากกัญชาหรือกัญชง ไม่ว่าจะเป็นไปเพื่อประโยชน์ในทางการค้าหรือให้โดยมีสิ่งตอบแทนหรือผลประโยชน์อื่นหรือไม่ก็ตาม</p>
+
+<p>(3) ห้ามผู้ใดจำหน่ายช่อดอกกัญชาหรือสารสกัดจากกัญชาเพื่อการบริโภคการจำหน่ายอาหารที่มีส่วนประกอบของช่อดอกกัญชา ใบกัญชา สารสกัดจากกัญชาหรือกัญชงโดยวิธีการตามที่กฎหมายกำหนด</p>
+
+<p>(4) ห้ามผู้ใดมีไว้ในครอบครองช่อดอก สารสกัดจากกัญชาเพื่อบริโภค และกำหนดการสันนิษฐานไว้ก่อนว่ามีไว้ในครอบครองเพื่อบริโภค</p>
+
+<p>(5) ห้ามผู้ใดจำหน่ายเครื่องมือหรืออุปกรณ์เกี่ยวกับการสูบกัญชา หรือการใช้หรือบริโภคกัญชาที่มีใช่เพื่อการบำบัดรักษาทางการแพทย์</p>
+
+<p>(6) ห้ามผู้ใดจำหน่ายกัญชา กัญชง หรือสารสกัดเพื่อการบริโภค โดยเฉพาะกลุ่มประชากรที่จะได้รับผลกระทบต่อสุขภาพ เว้นแต่จะเป็นกรณีการใช้ในทางการแพทย์</p>
+
+<p>(7) ห้ามผู้ใดผลิต นำเข้า ส่งออก จำหน่าย หรือมีไว้ในครอบครองกัญชา กัญชงโดยฝ่าฝืนหลักเกณฑ์ที่กำหนดให้ต้องขออนุญาตก่อนดำเนินการ&nbsp;</p>
+
+<p>(8) ห้ามผู้ใดจงใจ ชักนำ ยุยงส่งเสริม ใช้อุบายหลอกลวง ขู่เข็ญ ใช้กำลังบังคับใช้อำนาจครอบงำผิดคลองธรรม หรือใช้วิธีข่มขืนใจด้วยประการอื่นใด ให้ผู้อื่นบริโภคช่อดอกกัญชา สารสกัดจากกัญชาหรืออาหารที่มีส่วนประกอบของกัญชาหรือกัญชง</p>
+
+<p>(9) ห้ามผู้ใดขับขี่ยานพาหนะอันเดินด้วยกำลังเครื่องจักรกลหรือกำลังไฟฟ้าบริโภคช่อดอกกัญชาหรืออาหารที่มีส่วนประกอบของช่อดอกกัญชา และหากผู้กระทำผิดขับขี่ยานพาหนะสาธารณะให้ต้องรับผิดเพิ่มขึ้นอีกกึ่งหนึ่ง</p>
+
+<p>(10) ห้ามผู้ใดสูบช่อดอกกัญชาหรือช่อดอกกัญชง หรือบริโภคสารสกัดที่มิใช่เพื่อประโยชน์ทางการแพทย์ รวมถึงในสถานที่สาธารณะ</p>
+
+<p>(11) ห้ามผู้ใดสูบช่อดอกกัญชาหรือช่อดอกกัญชง หรือบริโภคสารสกัดกัดที่มิใช่เพื่อประโยชน์ทางการแพทย์ต่อหน้าผู้มีอายุต่ำกว่า 18 ปี</p>
+
+<p>(12) ห้ามผู้ใดเพาะ ปลูก เก็บเกี่ยวและจำหน่ายกัญชาที่มิใช่เพื่อประโยชน์ทางการค้า</p>
+
+<p>&nbsp;</p>
+
+<p>7. ท่านเห็นด้วยหรือไม่ อย่างไร กับการกำหนดมาตรการควบคุมการโฆษณาและการสื่อสารตลาด โดยห้ามผู้ใดโฆษณาหรือทำการสื่อสารการตลาดทางสื่อทุกประเภท เว้นแต่การโฆษณายา<br />
+หรือผลิตภัณฑ์สมุนไพรซึ่งได้รับอนุญาต หรือการโฆษณาที่ต้องขออนุญาตและปฏิบัติตามหลักเกณฑ์และเงื่อนไขในการโฆษณาตามประมวลกฎหมายยาเสพติด (ร่างมาตรา 38)</p>
+
+<p>8. ท่านเห็นด้วยหรือไม่ อย่างไร กับการกำหนดหน้าที่และอำนาจของพนักงานเจ้าหน้าที่ซึ่งรัฐมนตรีว่าการกระทรวงสาธารณสุขแต่งตั้งให้ปฏิบัติการตามพระราชบัญญัตินี้ (ร่างมาตรา 39<br />
+ถึงร่างมาตรา 40)</p>
+
+<p>9. ปัจจุบัน ท่านคิดว่าการควบคุม จัดระบบ ระเบียบการเพาะปลูกกัญชา กัญชงการนำไปใช้ประโยชน์ในรูปแบบต่าง ๆ มีปัญหาหรือไม่อย่างไร และการเสนอร่างพระราชบัญญัตินี้<br />
+จะช่วยแก้ปัญหาที่เกิดขึ้นได้หรือไม่ เพียงใด</p>
+
+<p>10. ข้อคิดเห็นหรือข้อเสนอแนะอื่น ๆ (ถ้ามี)</p>
+</p>
+            </div>
+
+            <hr class="hr-detail">
+
+            <div class="dowload pdf-detail my-3">
+                <a href="https://www.parliament.go.th/section77/manage/files/file_20250707022150_1_474.pdf" style="" target="_blank" role="button" aria-disabled="true">
+                    <i class="fa fa-file-pdf-o" aria-hidden="true"></i>
+                    <span>ดาวโหลดร่างพระราชบัญญัติ</span>
+                </a>
+            </div>
+
+            <div class="dowload pdf-detail my-3">
+                <a href="https://www.parliament.go.th/section77/manage/files/file_20250707022150_3_474.pdf" style="" target="_blank" role="button" aria-disabled="true">
+                    <i class="fa fa-file-text" aria-hidden="true"></i>
+                    <span>ดาวโหลดเอกสารประกอบ</span>
+                </a>
+            </div>
+
+            <div class="dowload graph-detail my-3">
+                <a href="https://www.parliament.go.th/section77/manage/files/file_20250929024732_2_474.pdf" style="" target="_blank" role="button" aria-disabled="true">
+                    <i class="fa fa-pie-chart" aria-hidden="true"></i>
+                    <span>รายงานสรุปความคิดเห็น</span>
+                    <!-- <a href="#" class="btn btn-primary btn-lg disabled" role="button" aria-disabled="true">Primary link</a> -->
+                </a>
+            </div>
+
+            <div class="dowload graph-detail my-3">
+                <a href="https://www.parliament.go.th/section77/manage/files/" style=" display:none;" target="_blank" role="button" aria-disabled="true">
+                    <i class="fa fa-pie-chart" aria-hidden="true"></i>
+                    <span>ใบแทรกรายงานฯ</span>
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12 text-center mb-5 mt-3">
+                        <!-- <a href="https://www.parliament.go.th/view/101/comment/TH-TH?fid=65&sid=474" class="btn disabled" style="background-color:#9c9d9e; color:#d90c0c;" target="_blank" role="button" aria-disabled="true"> -->
+            <a href="https://www.parliament.go.th/view/101/comment/TH-TH?fid=65&sid=474" class="btn" style="background-color:#9c9d9e; color:#d90c0c;display:none;" target="_blank" role="button" aria-disabled="true">
+                <h4 class="pt-2">แสดงความคิดเห็น</h4>
+            </a>
+        </div>
+    </div>
+</div>
+   <!-- Footer -->
+   <footer class="page-footer font-small blue pt-4 pb-3">
+       <div class="container-fluid text-center text-md-left">
+           <div class="row">
+               <div class="col-md-12 mb-4 text-center">
+                   <h5 class="copy-right"> สงวนลิขสิทธิ์ <span class="icon-copy-right">&copy;</span>
+                       สำนักงานเลขาธิการสภาผู้แทนราษฎร</h5>
+               </div>
+           </div>
+
+           <div class="row justify-content-md-center">
+               <div class="col-md-auto md-pr-5 text-center text-footer ">
+                   <p>
+                       สำนักงานเลขาธิการสภาผู้แทนราษฎร<br>
+                       อาคารรัฐสภา (เกียกกาย)<br>
+                       ถนนสามเสน เขตดุสิต กรุงเทพ<br>
+                       โทร 02 2425900 ต่อ 1773 section77@parliament.go.th
+                   </p>
+               </div>
+
+               <div class="px-5">
+                   <div class="vl"></div>
+               </div>
+
+               <div class="col-md-auto md-pr-5 mt-3 mb-3">
+                   <a href="https://www.facebook.com/section77p" target="_blank" title="Facebook"><i class="fa fa-facebook" aria-hidden="true"></i></a>
+                   <a href="https://youtube.com/@section77p?si=pOzFVi-lXVcQlXCR" title="Youtube" target="_blank"><i class="fa fa-youtube" aria-hidden="true"></i></a>
+                   <a href="https://www.tiktok.com/@section77p?_t=8gdSFaNYfNi&_r=1" title="Tiktok" target="_blank"><i class="fa" aria-hidden="true"><img alt="Tiktok" src="https://www.parliament.go.th/section77/images/tiktok-white.png"></i></a>
+               </div>
+
+               <div class="px-5">
+                   <div class="vl"></div>
+               </div>
+
+               <div class="col-md-auto text-center text-footer md-pl-4">
+                   <p>
+                       สถิติผู้เข้าชม <br>
+                       4233211 คน <br>
+                       ตั้งแต่ 10 ตุลาคม 2562
+                   </p>
+               </div>
+           </div>
+
+       </div>
+   </footer>
+
+   <script>
+       $(document).ready(function() {
+           $('.container-bergurman').on("click", function() {
+               $('.menubar').slideToggle();
+           });
+
+           $('.tablinks').on("click", function() {
+               if ($('#all').css('display') == 'block') {
+                   var type = 1;
+               } else if ($('#mp').css('display') == 'block') {
+                   var type = 2;
+               } else if ($('#people').css('display') == 'block') {
+                   var type = 3;
+               }
+
+               console.log(type);
+           })
+       });
+   </script>
+   <script src="section77/js/script.js"></script>
+
+
+   </body>
+
+   </html><edit>

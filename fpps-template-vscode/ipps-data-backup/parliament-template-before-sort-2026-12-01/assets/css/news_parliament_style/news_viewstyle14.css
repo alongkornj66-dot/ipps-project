@@ -1,0 +1,145 @@
+ /* thai */
+@font-face {
+  font-family: 'Kanit';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/kanit/v15/nKKU-Go6G5tXcr4-ORWzVaFrNlJzIu4.woff2) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+
+@font-face {
+  font-family: 'Kanit';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/kanit/v15/nKKZ-Go6G5tXcraBGwCKd6xBDFs.woff2) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+
+@font-face {
+  font-family: 'Kanit';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/kanit/v15/nKKU-Go6G5tXcr5mOBWzVaFrNlJzIu4.woff2) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+
+@font-face {
+  font-family: 'Kanit';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/kanit/v15/nKKU-Go6G5tXcr5KPxWzVaFrNlJzIu4.woff2) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+
+@font-face {
+  font-family: 'Kanit';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/kanit/v15/nKKU-Go6G5tXcr4uPhWzVaFrNlJzIu4.woff2) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+
+@font-face {
+  font-family: 'Kanit';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/kanit/v15/nKKU-Go6G5tXcr4yPRWzVaFrNlJzIu4.woff2) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+
+  #row-four_col-one #paging_button, 
+  #row-four_col-two-1 #paging_button {
+    display: none;
+  }
+  #row-four_col-one .clearfix.pb-20, 
+  #row-four_col-two-1 .clearfix.pb-20 {
+    padding: 0 !important;
+  }
+  #row-four_col-one input[type="button"] {
+    position: absolute;
+    right: 52.5px;
+    bottom: 15px;
+    z-index: 1;
+  }
+  #row-four_col-two-1 input[type="button"] {
+    position: absolute;
+    left: 26.25px;
+    top: 385px;
+    z-index: 1;
+  }
+  #news_parliament_14 .news_img_link > img {
+    width: 100%; /* ใช้พื้นที่เต็มความกว้าง */
+    aspect-ratio: 6 / 4; /* กำหนดสัดส่วน 6:4 */
+    border-radius: 15px; /* มุมโค้ง */
+    object-fit: cover; /* ครอบคลุมพื้นที่โดยไม่บิดเบี้ยว */
+    object-position: 50% 30%; /* เลื่อนตำแหน่งของภาพตามต้องการ */
+  }
+  #news_parliament_14 .news_title_link {
+    text-decoration: none;
+    margin: 10px 0;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-line-clamp: 2;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    text-align: initial;
+    /* max-height: 45px; */
+  }
+  #news_parliament_14 .news_title_link > .news_title {
+    font-size: 18px;
+    font-family: 'Kanit';
+    margin: 10px 0 2.5px 0;
+    text-align: initial;
+  }
+  #news_parliament_14 .news_title_link:hover > .news_title {
+    color: #d43042;
+  }
+  #news_parliament_14 .news_publish_date p {
+    /* padding-bottom: 5px; */
+    color: #000000;
+    font-family: 'Kanit';
+    font-size: 18px;
+    margin-top: 10px;
+  }
+  #news_parliament_14 .news_link:hover img {
+    filter: invert(50%) sepia(100%) saturate(5500%) hue-rotate(335deg) brightness(85%) contrast(95%);
+  }
+  #news_parliament_14 .news_link:hover .news_title {
+    color: #d43042;
+  }
+  #news_parliament_14 .owl-dots {
+    margin: 0;
+  }
+  #news_parliament_14 .owl-dots .owl-dot span {
+    background-color: #767676;
+    opacity: 1;
+  }
+  #news_parliament_14 .owl-dots .owl-dot.active > span {
+    background-color: #820f0f;
+  }
+  @media (max-width: 991px) {
+    #news_parliament_14 .news_img_link > img {
+      height: auto;
+    }
+    .btn-orange2,
+    input.btn.btn-xs.btn-orange2 {
+      float: unset !important;
+      text-align: right !important;
+      background: #dfdddd !important;
+      color: #000 !important;
+      display: flex;
+      margin: 0px 0px 0px auto;
+    }
+  }
+  /* @media (min-width: 1200px) {
+    #news_parliament_14 .news_img_link > img {
+      height: calc(100vw / 3.15);
+    }
+  } */

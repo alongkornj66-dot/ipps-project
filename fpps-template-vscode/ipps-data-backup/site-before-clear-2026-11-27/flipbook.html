@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>e-Book | สถาบันนโยบายศึกษา</title>
+<meta name="robots" content="noindex">
+<!--#include file="partials/head.html" -->
+</head>
+<body class="flipbook-page" data-page="flipbook">
+<a class="skip-link" href="#fb-stage">ข้ามไปยังหน้าหนังสือ</a>
+<header class="fb-bar">
+  <a class="fb-bar__brand" href="index.html" data-fb-home><img src="assets/img/ipps-emblem.gif" alt=""><span data-fb-title>สถาบันนโยบายศึกษา</span></a>
+  <div class="fb-tools" role="toolbar" aria-label="เครื่องมืออ่าน e-Book">
+    <a class="fb-btn" href="index.html" data-fb-back title="กลับ" aria-label="กลับไปหน้าก่อนหน้า"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-home"></use></svg></a>
+    <a class="fb-btn" href="#" data-fb-download title="ดาวน์โหลด" aria-label="ดาวน์โหลดไฟล์ PDF"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-download"></use></svg></a>
+    <button class="fb-btn" type="button" data-fb-prev title="หน้าก่อนหน้า" aria-label="หน้าก่อนหน้า"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-chevron-left"></use></svg></button>
+    <button class="fb-btn" type="button" data-fb-next title="หน้าถัดไป" aria-label="หน้าถัดไป"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-chevron-right"></use></svg></button>
+    <button class="fb-btn" type="button" data-fb-zoomin title="ขยาย" aria-label="ขยาย"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-zoom-in"></use></svg></button>
+    <button class="fb-btn" type="button" data-fb-zoomout title="ย่อ" aria-label="ย่อ"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-zoom-out"></use></svg></button>
+    <button class="fb-btn" type="button" data-fb-search title="ค้นหาในเล่ม" aria-label="ค้นหาข้อความในเล่ม" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-search"></use></svg></button>
+    <button class="fb-btn" type="button" data-fb-thumbs title="สารบัญหน้า" aria-label="แสดงหน้าทั้งหมด" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-list"></use></svg></button>
+    <button class="fb-btn" type="button" data-fb-full title="เต็มจอ" aria-label="แสดงเต็มจอ"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-maximize"></use></svg></button>
+    <button class="fb-btn" type="button" data-fb-single title="หน้าเดี่ยว / หน้าคู่" aria-label="สลับหน้าเดี่ยวหรือหน้าคู่" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-file"></use></svg></button>
+  </div>
+  <div class="fb-count" aria-live="polite"><b data-fb-page>–</b> / <span data-fb-total>–</span></div>
+</header>
+<main class="fb-stage" id="fb-stage" tabindex="-1">
+  <div class="fb-loading" data-fb-loading><div class="spinner" aria-hidden="true"></div><span data-fb-status>กำลังเปิดหนังสือ…</span></div>
+  <div class="fb-book-wrap" data-fb-wrap hidden><div class="fb-book" data-fb-book></div></div>
+  <div class="fb-thumbs" data-fb-panel hidden></div>
+</main>
+<div class="toasts" aria-live="polite" data-toasts></div>
+<script src="assets/vendor/page-flip/page-flip.browser.js" defer></script>
+<script type="module" src="assets/js/pages/flipbook.js"></script>
+</body>
+</html>

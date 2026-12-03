@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" preserveAspectRatio="xMaxYMax slice">
+  <!-- Colour triangles in the style of the IPPS banner (www.fpps.or.th) -->
+  <polygon points="640,0 380,0 640,250" fill="#6b3fa0" opacity=".55"/>
+  <polygon points="640,0 500,0 640,120" fill="#fad9a6" opacity=".75"/>
+  <polygon points="640,180 640,420 330,420" fill="#ef5b6b" opacity=".78"/>
+  <polygon points="470,420 640,300 640,420" fill="#2f9ce0" opacity=".85"/>
+  <polygon points="140,420 440,420 330,250" fill="#f7941d" opacity=".82"/>
+  <polygon points="250,420 340,310 380,420" fill="#ffffff" opacity=".14"/>
+  <polygon points="560,60 640,40 640,200" fill="#1bb754" opacity=".6"/>
+</svg>

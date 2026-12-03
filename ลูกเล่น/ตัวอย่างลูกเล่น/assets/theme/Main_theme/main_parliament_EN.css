@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css?family=Kanit:300,400,500,600&subset=thai');
+/*@import url("http://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,400,700,600,300");*/
+
+body { overflow: hidden; }
+.link_to-content { padding: 15px 30px; }
+.navbar-default .nav-pills {
+    display: block;
+    margin-top: 20.5px !important;
+    padding: 0;
+}
+
+
+.navbar-default .nav-pills > li { margin-left: 0; }
+#bs-example-navbar-collapse-1 { padding: 0; }
+footer {
+    background: url(https://www.parliament.go.th/assets/portals/1/images/new_parliament_v2/Web6.png) center center no-repeat;
+    color: #fff;
+    position: relative;
+}
+footer::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 0; bottom: 0;
+}
+footer p, footer a, footer h5 {
+    color: white;
+    font-size: 14px;
+}
+footer .gray-footer {
+    padding-top: 3px;
+    padding-bottom: 3px;
+}
+footer .gray-footer .title-sitemap { margin-left: 10px; }
+hr:after { border-top: none; }
+div.w3-display-bottomleft.w3-container{
+    background-image: url(https://www.parliament.go.th/assets/portals/1/images/background/mj.png);
+    position: relative;
+    background-size: cover;
+}
+/* div.bg-blur-row-two {
+    background: url(https://www.parliament.go.th/assets/images/bg-meeting-room.jpg);
+    position: relative;
+    background-color: #FFF;
+    background-attachment: fixed;
+    background-position: bottom;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+div.bg-blur-row-two::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 0; bottom: 0;
+    background: rgba(255, 255, 255, 85%);
+} */
+.title-default > a:before { display: none; }
+#top-content img {
+    margin-left: 50%;
+    transform: translateX(-50%);
+}
+.owl-carousel .owl-item { width: auto !important; }
+.owl-carousel .owl-stage {
+    display: flex;
+    width: fit-content !important;
+    margin: auto;
+}
+#button-navbar {
+    position: absolute;
+    top: 10px;
+    width: 52.5px;
+    height: 50px;
+    margin-left: 0;
+    margin-right: 0;
+}
+#a#\34 { background-color: #800000; }
+ul.nav.nav-pills .caret:nth-child(2) { display: none; }
+body .nav .open > a { background-color: #800000; }
+.dropdown-menu.dropdown-menu-block { border: 0; }
+ul.dropdown-menu li { width: 250px; }
+@media (min-width: 768px) {
+    .navbar-default .nav-pills { margin-left: 315px; }
+    #bs-example-navbar-collapse-1 { margin-top: -20px; }
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+    .navbar-default .nav-pills { margin-bottom: 12.5px; }
+}
+@media (max-width: 767px) {
+    #bs-example-navbar-collapse-1 { display: none; }
+    .navbar-default .nav-pills li .menulevel2 h3 a { color: #fff !important; font-size: 1em; }
+    .navbar-default .nav-pills { margin-top: 0 !important;}
+}

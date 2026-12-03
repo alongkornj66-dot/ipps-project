@@ -1,0 +1,81 @@
+﻿ลิงก์ในสำเนาที่ยังชี้ไปเว็บจริง www.fpps.or.th (ไม่ได้ดาวน์โหลดมา) — ดึงเมื่อ 2026-11-25
+
+== ไฟล์ PDF (39) ==
+https://www.fpps.or.th/05April2550.pdf
+https://www.fpps.or.th/16March2550.pdf
+https://www.fpps.or.th/23March2550.pdf
+https://www.fpps.or.th/article_april_2009.pdf
+https://www.fpps.or.th/article_oct_2008.pdf
+https://www.fpps.or.th/chaiwat_book.pdf
+https://www.fpps.or.th/elibrary/download/book122.pdf
+https://www.fpps.or.th/elibrary/download/book123.pdf
+https://www.fpps.or.th/elibrary/download/book124.pdf
+https://www.fpps.or.th/elibrary/download/book125.pdf
+https://www.fpps.or.th/elibrary/download/book93.pdf
+https://www.fpps.or.th/elibrary/download/book94.pdf
+https://www.fpps.or.th/infofact-finding.pdf
+https://www.fpps.or.th/latter_hope.pdf
+https://www.fpps.or.th/latter_tatdanai.pdf
+https://www.fpps.or.th/oldnewspdf/2562_01_oldnewspdf_jan.pdf
+https://www.fpps.or.th/oldnewspdf/2562_02_oldnewspdf_feb.pdf
+https://www.fpps.or.th/oldnewspdf/2562_03_oldnewspdf_mar.pdf
+https://www.fpps.or.th/oldnewspdf/2562_04_oldnewspdf_apr.pdf
+https://www.fpps.or.th/oldnewspdf/2562_05_oldnewspdf_may.pdf
+https://www.fpps.or.th/oldnewspdf/2562_06_oldnewspdf_june.pdf
+https://www.fpps.or.th/oldnewspdf/2562_07_oldnewspdf_july.pdf
+https://www.fpps.or.th/oldnewspdf/2562_08_oldnewspdf_august.pdf
+https://www.fpps.or.th/oldnewspdf/2562_09_oldnewspdf_september.pdf
+https://www.fpps.or.th/oldnewspdf/2562_10_oldnewspdf_oct.pdf
+https://www.fpps.or.th/oldnewspdf/2562_11_oldnewspdf_nov.pdf
+https://www.fpps.or.th/oldnewspdf/2563_01_oldnewspdf_jan.pdf
+https://www.fpps.or.th/oldnewspdf/2563_02_oldnewspdf_feb.pdf
+https://www.fpps.or.th/oldnewspdf/2563_03_oldnewspdf_mar.pdf
+https://www.fpps.or.th/oldnewspdf/2563_04_oldnewspdf_apr.pdf
+https://www.fpps.or.th/oldnewspdf/2563_05_oldnewspdf_may.pdf
+https://www.fpps.or.th/oldnewspdf/2563_06_oldnewspdf_june.pdf
+https://www.fpps.or.th/oldnewspdf/2563_07_oldnewspdf_july.pdf
+https://www.fpps.or.th/oldnewspdf/2563_08_oldnewspdf_aug.pdf
+https://www.fpps.or.th/oldnewspdf/2563_09_oldnewspdf_sep.pdf
+https://www.fpps.or.th/oldnewspdf/2563_10_oldnewspdf_oct.pdf
+https://www.fpps.or.th/oldnewspdf/2563_11_oldnewspdf_nov.pdf
+https://www.fpps.or.th/oldnewspdf/2563_12_oldnewspdf_dec.pdf
+https://www.fpps.or.th/Tape-State-Doc.pdf
+
+== ไฟล์เสียง (รายการวิทยุ) (5) ==
+https://www.fpps.or.th/sound/sound04.mp3
+https://www.fpps.or.th/sound/sound1.mp3
+https://www.fpps.or.th/sound/sound2.mp3
+https://www.fpps.or.th/sound/sound3.mp3
+https://www.fpps.or.th/sound/sound4.mp3
+
+== หน้าเวอร์ชันพิมพ์ของเนื้อหา (1,748) ==
+ปุ่ม "พิมพ์" ของทุกหน้าเนื้อหา: news-printversion.php?detail=<รหัสเดียวกับหน้า news-...>
+ตัวอย่าง: https://www.fpps.or.th/news-printversion.php?detail=n1021878000.news
+
+== หน้าย่อยของ e-Library และตัวนับของ e-Library (13) ==
+https://www.fpps.or.th/elibrary/counter/graphcount.php?page=fpps-e-book
+https://www.fpps.or.th/elibrary/index_administration.php
+https://www.fpps.or.th/elibrary/index_author.php
+https://www.fpps.or.th/elibrary/index_constitution.php
+https://www.fpps.or.th/elibrary/index_humanright.php
+https://www.fpps.or.th/elibrary/index_law.php
+https://www.fpps.or.th/elibrary/index_other.php
+https://www.fpps.or.th/elibrary/index.php
+https://www.fpps.or.th/elibrary/index_politic.php
+https://www.fpps.or.th/elibrary/index_publicpolicy.php
+https://www.fpps.or.th/elibrary/index_search.php
+https://www.fpps.or.th/elibrary/index_title.php
+https://www.fpps.or.th/elibrary/useronline.php?action=show
+
+== อื่น ๆ (หลังบ้าน เว็บบอร์ด) (3) ==
+https://www.fpps.or.th/admin.php
+https://www.fpps.or.th/webboard
+https://www.fpps.or.th/webboard/
+
+== ลิงก์ที่เสียอยู่แล้วในเว็บจริง (ใช้เครื่องหมายคำพูดแบบโค้ง ” แทน " หรือหน้าไม่มีอยู่) (6) ==
+https://www.fpps.or.th/democracy/index.php
+https://www.fpps.or.th/%E2%80%9Dhttp://cdc.parliament.go.th/draftconstitution2/ewt_dl_link.php?nid=803&filename=index%E2%80%9D
+https://www.fpps.or.th/%E2%80%9Dhttps://th.usembassy.gov/statement-on-the-dissolution-of-the-future-forward-party-in-thailand/%E2%80%9D
+https://www.fpps.or.th/%E2%80%9Dhttp://www.ratchakitcha.soc.go.th/DATA/PDF/2558/A/063/19.PDF%E2%80%9D
+https://www.fpps.or.th/%E2%80%9Dhttp://www.ratchakitcha.soc.go.th/DATA/PDF/2563/A/010/T_0007.PDF%E2%80%9D
+https://www.fpps.or.th/%E2%80%9Dhttp://www.tmd.go.th%E2%80%9D

@@ -1,0 +1,26 @@
+#server_sitemap_parliament {
+  padding-bottom: 30px;
+}
+#server_sitemap_parliament a.link:hover,
+#server_sitemap_parliament a.link:focus {
+  text-decoration: none !important;
+}
+#server_sitemap_parliament a.link:hover .title-sitemap,
+#server_sitemap_parliament a.link:hover .gray-sitemap {
+  color: #efe498 !important;
+}
+#server_sitemap_parliament h3 {
+  font-size: 20px !important;
+  margin: 10px 0;
+}
+#server_sitemap_parliament h5 {
+  font-size: 18px !important;
+  margin: 10px 0;
+}
+#server_sitemap_parliament h6 {
+  font-size: 16px !important;
+  margin: 10px 0;
+}
+#server_sitemap_parliament span {
+  font-size: 15px !important;
+}

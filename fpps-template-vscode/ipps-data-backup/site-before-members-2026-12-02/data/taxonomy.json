@@ -1,0 +1,169 @@
+{
+ "sections": {
+  "newsletter": {
+   "th": "จดหมายข่าว",
+   "en": "Newsletter",
+   "page": "newsletter.html"
+  },
+  "articles": {
+   "th": "บทความ",
+   "en": "Articles",
+   "page": "articles.html"
+  },
+  "publications": {
+   "th": "สิ่งพิมพ์",
+   "en": "Publications",
+   "page": "publications.html"
+  },
+  "activities": {
+   "th": "กิจกรรม",
+   "en": "Activities",
+   "page": "activities.html"
+  },
+  "radio": {
+   "th": "รายการวิทยุ",
+   "en": "Radio Programme",
+   "page": "radio.html"
+  },
+  "about": {
+   "th": "เกี่ยวกับ IPPS",
+   "en": "About IPPS",
+   "page": "about.html"
+  },
+  "english": {
+   "th": "English",
+   "en": "English",
+   "page": "english.html"
+  }
+ },
+ "cats": {
+  "from-ipps": {
+   "slug": "from-ipps",
+   "section": "newsletter",
+   "th": "จากสถาบันนโยบายศึกษา",
+   "en": "From IPPS",
+   "url": "newsletter.html?cat=from-ipps",
+   "count": 223
+  },
+  "democracy": {
+   "slug": "democracy",
+   "section": "newsletter",
+   "th": "ติดตามประชาธิปไตย",
+   "en": "Democracy Monitoring",
+   "url": "newsletter.html?cat=democracy",
+   "count": 222
+  },
+  "social-reform": {
+   "slug": "social-reform",
+   "section": "articles",
+   "th": "ปฏิรูปสังคม",
+   "en": "Social Reform",
+   "url": "articles.html?cat=social-reform",
+   "count": 15
+  },
+  "political-reform": {
+   "slug": "political-reform",
+   "section": "articles",
+   "th": "ปฏิรูปการเมือง",
+   "en": "Political Reform",
+   "url": "articles.html?cat=political-reform",
+   "count": 343
+  },
+  "qa": {
+   "slug": "qa",
+   "section": "articles",
+   "th": "ปุจฉา-วิสัชนา",
+   "en": "Q&A",
+   "url": "articles.html?cat=qa",
+   "count": 145
+  },
+  "article": {
+   "slug": "article",
+   "section": "articles",
+   "th": "บทความทั่วไป",
+   "en": "General Articles",
+   "url": "articles.html?cat=article",
+   "count": 84
+  },
+  "books": {
+   "slug": "books",
+   "section": "publications",
+   "th": "สิ่งพิมพ์ของสถาบัน",
+   "en": "IPPS Publications",
+   "url": "publications.html?cat=books",
+   "count": 92
+  },
+  "educational-media": {
+   "slug": "educational-media",
+   "section": "publications",
+   "th": "สื่อการศึกษา",
+   "en": "Educational Media",
+   "url": "publications.html?cat=educational-media",
+   "count": 6
+  },
+  "recommended-media": {
+   "slug": "recommended-media",
+   "section": "publications",
+   "th": "แนะนำสื่อความรู้",
+   "en": "Recommended Media",
+   "url": "publications.html?cat=recommended-media",
+   "count": 125
+  },
+  "activities": {
+   "slug": "activities",
+   "section": "activities",
+   "th": "กิจกรรม",
+   "en": "Activities",
+   "url": "activities.html",
+   "count": 155
+  },
+  "radio": {
+   "slug": "radio",
+   "section": "radio",
+   "th": "รายการวิทยุ",
+   "en": "Radio Programme",
+   "url": "radio.html",
+   "count": 60
+  },
+  "ipps-last-year": {
+   "slug": "ipps-last-year",
+   "section": "about",
+   "th": "IPPS in last year",
+   "en": "IPPS in Last Year",
+   "url": "ipps-last-year.html",
+   "count": 10
+  },
+  "publications-en": {
+   "slug": "publications-en",
+   "section": "english",
+   "th": "Publications",
+   "en": "Publications",
+   "url": "english.html?cat=publications-en",
+   "count": 32
+  },
+  "educational-media-en": {
+   "slug": "educational-media-en",
+   "section": "english",
+   "th": "Educational Media",
+   "en": "Educational Media",
+   "url": "english.html?cat=educational-media-en",
+   "count": 6
+  },
+  "democracy-en": {
+   "slug": "democracy-en",
+   "section": "english",
+   "th": "Democracy Monitoring",
+   "en": "Democracy Monitoring",
+   "url": "english.html?cat=democracy-en",
+   "count": 223
+  },
+  "radio-en": {
+   "slug": "radio-en",
+   "section": "english",
+   "th": "Radio Programme",
+   "en": "Radio Programme",
+   "url": "english.html?cat=radio-en",
+   "count": 56
+  }
+ }
+}

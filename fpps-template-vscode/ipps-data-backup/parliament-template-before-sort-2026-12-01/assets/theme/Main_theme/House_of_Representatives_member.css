@@ -1,0 +1,663 @@
+/* Font */
+@font-face {
+                font-family: "Kanit_Medium";
+                src: url("https://www.parliament.go.th/assets/portals/1/images/House_of_Representatives/font/Kanit_Medium.ttf");
+}
+
+@font-face {
+                font-family: "Kanit_Regular";
+                src: url("https://www.parliament.go.th/assets/portals/1/images/House_of_Representatives/font/Kanit_Regular.ttf");
+}
+
+@font-face {
+                font-family: "Kanit_SemiBold";
+                src: url("https://www.parliament.go.th/assets/portals/1/images/House_of_Representatives/font/Kanit_SemiBold.ttf");
+}
+
+/* CSS Element Style */
+html {
+                min-width: 425px;
+}
+
+@media (max-width: 424px) {
+                html {
+                                zoom: calc(100% / 1.2);
+                }
+}
+
+body {
+                min-width: 425px;
+                overflow-x: hidden;
+                font-family: "Kanit_Regular";
+}
+
+a {
+                font-family: "Kanit_Regular" !important;
+}
+
+hr:after {
+                display: none;
+}
+
+.text-white {
+                color: white;
+                text-decoration: none !important;
+                font-size: 14px;
+}
+
+.navbar-default .nav-pills {
+                display: block;
+                margin-top: 12.5px !important;
+                padding: 0;
+}
+
+.navbar-default .nav-pills>li {
+                margin-left: 10px !important;
+}
+
+#navbar-gradient-red {
+                background-image: linear-gradient(#410808, #820f0f);
+                width: 100%;
+}
+
+#top-content-bg {
+                background-color:#ffffff; 
+}
+
+#row-two-bg {
+                background-color:#ffffff; 
+}
+
+#row-three-bg {
+                background-color:#ffffff; 
+}
+
+#row-five-bg {
+                background-color:#ffffff; 
+}
+
+#row-six-bg {
+                background-color:#ffffff; 
+}
+
+footer {
+                background-image: url("https://www.parliament.go.th/assets/portals/1/images/House_of_Representatives/footer_bg.png");
+                background-repeat: no-repeat;
+                background-size: cover;
+}
+
+.footer-font {
+                font-size: 16px;
+}
+
+#server_menu_new {
+                display: flex;
+                margin: 22.5px 0px 0px;
+                justify-content: center;
+}
+
+.navbar {
+                margin-bottom: 0px !important;
+}
+
+
+@media (max-width: 767px) {
+                .footer-font {
+                                font-size: 14px !important;
+                }
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+                .footer-font {
+                                font-size: 14px !important;
+                }
+}
+
+
+header #navbar-guildline,
+header #navbar-guildline ul {
+                background-color: #acaaaa;
+}
+
+header #navbar-guildline #guildline-list {
+                text-align: end;
+                padding: 7.5px 0;
+                height: 50px;
+}
+
+header #navbar-guildline ul#guildline-list>div,
+header #navbar-guildline ul#guildline-list>div>li {
+                display: inline-block !important;
+}
+
+header #navbar-guildline ul#guildline-list .navi-text-header {
+                display: inline-block;
+                width: 25px;
+                height: 25px;
+                border-radius: 50%;
+                padding: 5px;
+                line-height: 12.5px;
+                font-size: 15px !important;
+                text-align: center;
+}
+
+header #navbar-guildline ul#guildline-list #lang_menu:hover #lang_dropdown,
+header #sitelink_home:hover #sitelink_dropdown,
+header #sitelink_home_mobile:hover #sitelink_dropdown {
+                display: block;
+}
+
+header #navbar-guildline ul#guildline-list #lang_dropdown {
+                position: absolute;
+                z-index: 1;
+                text-align: left;
+                margin-top: 12.5px;
+                display: none;
+}
+
+header #sitelink_dropdown {
+                position: absolute;
+                z-index: 10000;
+                text-align: left;
+                margin-top: 22.5px;
+                display: none;
+                margin-left: -175px;
+}
+
+header #sitelink_home_mobile #sitelink_dropdown {
+                margin-top: 22.5px;
+                margin-left: -175px;
+}
+
+header #navbar-guildline ul#guildline-list #lang_dropdown .lang_list,
+header #sitelink_dropdown .site_list {
+                background-color: #d5d5d5 !important;
+                transition: all .25s ease;
+}
+
+header #navbar-guildline ul#guildline-list #lang_dropdown .lang_list:hover,
+header #sitelink_dropdown .site_list:hover {
+                background-color: #eae7e7 !important;
+}
+
+header #navbar-guildline ul#guildline-list #lang_dropdown .lang_list>a {
+                padding: 11px 15px;
+                font-size: 12px;
+                font-weight: bold;
+                width: 150px;
+                display: block;
+                border-bottom: 1px solid rgba(150, 150, 150, 0.15);
+}
+
+header #sitelink_dropdown .site_list>a {
+                padding: 11px 15px;
+                font-size: 12px;
+                font-weight: bold;
+                width: 210px;
+                display: block;
+                border-bottom: 1px solid rgba(150, 150, 150, 0.15);
+                text-decoration: none;
+                color: #555;
+}
+
+header #navbar-guildline ul#guildline-list #lang_dropdown .lang_list:hover>a,
+header #sitelink_dropdown .site_list:hover>a {
+                color: #aa0000;
+}
+
+.blindness li {
+                border-left: 0px !important;
+}
+
+.navbar-toggle .icon-bar {
+                background-color: white;
+}
+
+#button-open-navbar {
+                background-color: #800000;
+}
+
+#search_form:after {
+                display: none;
+}
+
+#search_form > input {
+                height: 50px;
+                border: 0;
+                border-radius: 0;
+                background-image: linear-gradient(#dddcdc, #bcb9b9);
+}
+
+#server_menu_new>div {
+                width: 100%;
+}
+
+#server_menu_new #cssmenu,
+#cssmenu ul li:hover {
+                background-color: transparent;
+}
+
+#server_menu_new #cssmenu>ul>li>a {
+                color: white;
+}
+
+#server_menu_new #cssmenu>ul>li:hover>a {
+                color: #efe498;
+}
+
+#server_menu_new #cssmenu>ul>li:hover>ul li {
+                background-color: #d5d5d5;
+}
+
+#server_menu_new #cssmenu>ul>li:hover>ul li:hover {
+                background-color: #eae7e7;
+}
+
+#server_menu_new #cssmenu>ul li ul li a {
+                color: #666666;
+                font-weight: bold;
+}
+
+#server_menu_new #cssmenu>ul li ul li:hover>a {
+                color: #aa0000;
+}
+
+#server_menu_new #search_form {
+                display: none;
+}
+
+.bt {
+                background-color: transparent !important;
+}
+
+#cssmenu>ul>li.has-sub>a:before,
+#cssmenu>ul>li.has-sub>a:after {
+                border-top: 4px solid white !important;
+}
+
+#cssmenu ul li {
+                border-top: 0 !important;
+}
+
+#cssmenu .submenu-button {
+                border-left: 0 !important;
+}
+
+#cssmenu .button:before,
+#cssmenu .button:after {
+                background-color: white !important;
+                border-bottom: 0 !important;
+}
+
+#row-six_col-12 .owl-item img.img-responsive {
+                filter: grayscale(0.75) opacity(0.9) drop-shadow(0 0 0 red);
+}
+
+#row-six_col-12 .owl-item:hover img.img-responsive {
+                filter: unset;
+}
+
+#row-six_col-12 .owl-dots>.owl-dot.active>span {
+                background-color: #820f0f;
+}
+
+#row-six_col-12 .owl-dots>.owl-dot>span {
+                background-color: #acaaaa;
+}
+
+.owl-carousel .owl-dots .owl-dot {
+                margin-top: 15px;
+}
+
+.sticky {
+                position: fixed;
+                top: 0;
+                width: 100%;
+}
+
+.mfp-container {
+                background: unset !important;
+}
+
+.mfp-bg.my-mfp-zoom-in.mfp-ready,
+.mfp-wrap.mfp-close-btn-in.mfp-auto-cursor.my-mfp-zoom-in.mfp-ready {
+                min-width: 425px;
+}
+
+/* Start::Search */
+header #search_form #searchtextbox:focus {
+                box-shadow: none !important;
+}
+
+header #search_form .fa.fa-search {
+                color: #fff;
+                font-size: 14px;
+                height: 35px;
+                position: absolute;
+                width: 35px;
+                right: 35px;
+                line-height: 50px;
+                margin-top: -50px;
+}
+
+header #search_form .fa.fa-search:hover {
+                cursor: pointer;
+}
+
+/* End::Search */
+@media (max-width: 767px) {
+                header #server_menu ul.nav.nav-pills {
+                                margin-bottom: 12.5px;
+                                overflow-x: hidden;
+                }
+
+                #header_logo_reponsive {
+                                padding: 10px 20px !important;
+                }
+
+                #button-open-navbar {
+                                top: 5px;
+                                right: 10px;
+                                position: relative;
+                }
+
+                #header-navbar-collapse {
+                                display: block !important;
+                }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+                .navbar-default .nav-pills {
+                                margin-bottom: 12.5px;
+                }
+}
+
+@media (min-width: 768px) {
+                .navbar-default .nav-pills {
+                                margin-left: 50px;
+                }
+}
+
+@media (min-width: 992px) {
+                .footer-detail {
+                                height: 280px;
+                                display: flex;
+                                justify-content: center;
+                                align-items: center;
+                }
+
+                .between_col {
+                                display: none !important;
+                }
+}
+
+@media (max-width: 767px) {
+                #server_menu_new #cssmenu {
+                                overflow: scroll;
+                                max-height: calc(100vh - 70px);
+                }
+
+                #server_menu_new #cssmenu>div {
+                                display: none !important;
+                }
+
+                #server_menu_new #cssmenu>ul {
+                                display: block !important;
+                }
+
+                #server_menu_new #cssmenu>form {
+                                width: 100%;
+                }
+
+                #server_menu_new #cssmenu>form>input#searchtextboxmobile {
+                                width: 85% !important;
+                                margin-left: 5px;
+                }
+}
+
+@media (min-width: 768px) and (max-width: 1000px) {
+                #cssmenu>.button {
+                                display: block;
+                }
+
+                #server_menu_new #cssmenu>div {
+                                display: block;
+                }
+
+                #server_menu_new #cssmenu>ul {
+                                display: none;
+                }
+}
+
+@media (max-width: 1000px) {
+                #cssmenu .submenu-button.submenu-opened {
+                                background: transparent !important;
+                }
+
+                #cssmenu ul ul li a {
+                                background: #d5d5d5 !important;
+                }
+
+                #cssmenu ul ul li:hover>a {
+                                background: #ffffff !important;
+                }
+
+                #cssmenu>ul>li>.submenu-button:before,
+                #cssmenu>ul>li>.submenu-button:after {
+                                /* background-color: white !important; */
+                                border-top: 4px solid white !important;
+                }
+}
+
+@media (min-width: 1001px) {
+                #server_menu_new #cssmenu>ul li ul li a {
+                                width: 250px;
+                }
+
+                #server_menu_new #cssmenu>div {
+                                display: none !important;
+                }
+
+                #server_menu_new #cssmenu>ul {
+                                display: block !important;
+                }
+}
+
+/* Tooltip */
+#line_icon .tooltip-text,
+#footer_line_icon .tooltip-text {
+                visibility: hidden;
+                background-color: black;
+                color: #fff;
+                text-align: center;
+                border-radius: 5px;
+                padding: 5px;
+                position: absolute;
+                z-index: 1;
+}
+
+#line_icon .tooltip-text {
+                margin-top: -10px;
+}
+
+#footer_line_icon .tooltip-text {
+                margin-top: 45px;
+                margin-left: -81.5px;
+}
+
+#line_icon .tooltip-text::after,
+#footer_line_icon .tooltip-text::after {
+                content: "";
+                position: absolute;
+                border-width: 5px;
+                border-style: solid;
+}
+
+#line_icon .tooltip-text::after {
+                bottom: 100%;
+                left: 31%;
+                margin-left: -5px;
+                border-color: transparent transparent black transparent;
+}
+
+#footer_line_icon .tooltip-text::after {
+                bottom: 100%;
+                left: 50%;
+                margin-left: -5px;
+                border-color: transparent transparent black transparent;
+}
+
+#line_icon:hover .tooltip-text,
+#footer_line_icon:hover .tooltip-text {
+                visibility: visible;
+}
+
+#blindness_icon {
+                /* position: absolute; */
+                z-index: 1;
+                /* left: 90px; */
+                width: fit-content;
+}
+
+.li-navbar-space {
+                padding: 0 5px;
+}
+
+#lang-button {
+                padding-left: 20px;
+}
+
+@media (max-width: 767px) {
+                header #navbar-guildline ul#guildline-list .d-none-sm {
+                                display: none !important;
+                }
+
+                #lang-button {
+                                padding-left: 0px;
+                }
+}
+
+@media (max-width: 991px) {
+                header #navbar-guildline ul#guildline-list .d-none-md {
+                                display: none !important;
+                }
+}
+
+@media (max-width: 1199px) {
+                header #navbar-guildline ul#guildline-list .d-none-lg {
+                                display: none !important;
+                }
+}
+
+@media (min-width: 768px) {
+                .li-navbar-space {
+                                padding: 0 5px;
+                }
+}
+
+@media (min-width: 992px) {
+                #link_for_disable {
+                                position: absolute;
+                                left: 85px;
+                }
+
+                .li-navbar-space {
+                                padding: 0 12.5px;
+                }
+}
+
+@media (min-width: 1200px) {
+                .li-navbar-space {
+                                padding: 0 15px;
+                }
+}
+
+@media (max-width: 767px) {
+                #facebook_icon {
+                                display: none;
+                }
+
+                #line_icon {
+                                display: none;
+                }
+}
+
+@media (min-width: 768px) and (max-width: 1000px) {
+                header #sitelink_dropdown {
+                                margin-top: 22.5px;
+                                margin-left: -175px;
+                }
+
+                #sitelink_home {
+                                position: absolute;
+                                display: block !important;
+                                padding: 22.5px;
+                                right: 10px;
+                                bottom: 0;
+                }
+}
+
+@media (min-width: 1001px) {
+                #sitelink_home {
+                                position: absolute;
+                                right: 10px;
+                                margin-top: -72.5px;
+                                display: block !important;
+                                padding: 25px;
+                }
+}
+
+@media (max-width: 767px) {
+
+                /* #content { padding-top: 10px; } */
+                .MainContent_smooth {
+                                padding-top: 0;
+                }
+}
+
+@media (min-width: 768px) and (max-width: 1000px) {
+                .MainContent_smooth {
+                                padding-top: 70px;
+                }
+}
+
+@media (min-width: 1001px) and (max-width: 1199px) {
+                .MainContent_smooth {
+                                padding-top: 120px;
+                }
+}
+
+@media (min-width: 1200px) {
+                .MainContent_smooth {
+                                padding-top: 70px;
+                }
+}
+
+#sitemap-bg {
+                display: none;
+}
+
+#sitemap-bg #server_sitemap_parliament a {
+                color: white;
+}
+
+#sitemap-bg #server_sitemap_parliament .title-sitemap {
+                color: white;
+                font-family: 'Kanit_SemiBold';
+}
+
+@media (max-width: 991px) {
+                #sitemap-bg #server_sitemap_parliament {
+                                width: fit-content;
+                                margin: auto;
+                }
+}
+
+@media (max-width: 767px) {
+                #sitelink_home_mobile {
+                                position: absolute;
+                                padding: 22.5px 0;
+                                right: 95px;
+                                display: block !important;
+                }
+}

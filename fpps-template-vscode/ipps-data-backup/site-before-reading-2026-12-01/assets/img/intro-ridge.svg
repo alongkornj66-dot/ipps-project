@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 360" preserveAspectRatio="none">
+  <!-- Intro page, bottom edge: the translucent ridge of the IPPS banner (coral and orange to violet, blue and teal) -->
+  <defs>
+    <linearGradient id="t" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f9ce0"/><stop offset="1" stop-color="#2ccfae"/></linearGradient>
+    <linearGradient id="o" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f7941d"/><stop offset="1" stop-color="#fbc06b"/></linearGradient>
+  </defs>
+  <path d="M0 360V236L470 120 1010 238 1600 96V360Z" fill="#3a46a3" opacity=".55"/>
+  <path d="M300 360 760 138 1260 360Z" fill="#2347d8" opacity=".62"/>
+  <path d="M470 120 760 300 420 360H120Z" fill="#6b3fa0" opacity=".72"/>
+  <path d="M700 360 1240 168 1600 270V360Z" fill="#2f7fe6" opacity=".7"/>
+  <path d="M1060 360 1600 176V360Z" fill="url(#t)" opacity=".88"/>
+  <path d="M1240 168 1420 238 1060 360H700Z" fill="#fff" opacity=".1"/>
+  <path d="M0 162 560 274 330 360H0Z" fill="url(#o)"/>
+  <path d="M0 206 640 360H0Z" fill="#ef5b6b"/>
+  <path d="M0 206 330 286 0 318Z" fill="#ffa3a9" opacity=".75"/>
+  <path d="M330 286 640 360H180Z" fill="#c63a4b" opacity=".55"/>
+</svg>

@@ -1,0 +1,337 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="https://www.parliament.go.th/assets/portals/1/images/LOGO.png">
+    <title>ระบบรับฟังความคิดเห็นต่อร่าง พ.ร.บ. ตามมาตรา 77 ของรัฐธรรมนูญ</title>
+
+    <link rel="stylesheet" href="../section77/css/style.css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css?family=Kanit&display=swap" rel="stylesheet">
+
+
+    <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n" crossorigin="anonymous">
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous">
+    </script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous">
+    </script>
+    <script src="https://use.fontawesome.com/af939fa17a.js"></script>
+    <script src="https://unpkg.com/@popperjs/core@2/dist/umd/popper.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@9"></script>
+
+    <script src="https://www.google.com/recaptcha/api.js?render=6Lc05vgUAAAAAK9bS0D1NgPIO0CMlKSxWpQIgoh2"></script>
+    <script>
+        grecaptcha.ready(function() {
+            grecaptcha.execute('6Lc05vgUAAAAAK9bS0D1NgPIO0CMlKSxWpQIgoh2', {
+                action: 'hompage'
+            }).then(function(token) {
+                document.getElementById("token").value = token;
+            });
+        });
+    </script>
+    <style>
+        .dropdown:hover .dropdown-menu {
+            display: block;
+            background-color: #762627;
+        }
+        .dropdown-menu a:hover{
+            background-color: #762627;
+        }
+        #tooltip-icon {
+            margin: 0;
+            position: fixed;
+            top: 0px !important;
+            right: 0;
+            border-radius: 0px 0px 0px 30px;
+            width: fit-content;
+            z-index: 99;
+            background: #d9d9d9;
+            padding: 0.5rem 0;
+            height: auto;
+        }
+        .icon-fb-yt {
+            display: flex;
+            flex-direction: row;
+            padding: 0px;
+            align-items: center;
+        }
+        @media screen and (max-width: 940px) {
+            #tooltip-icon {
+                margin: 0;
+                position: fixed;
+                top: 25% !important;
+                right: 0;
+                border-radius: 30px 0px 0px 30px;
+                width: 50px;
+                z-index: 99;
+                background: #8585854d !important;
+                padding: 0.5rem 0;
+                height: auto;
+            }
+            .icon-fb-yt {
+                display: flex;
+                flex-direction: column !important;
+                padding: 0px;
+                align-items: center;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+    <div class="container-fluid">
+        <div class="fixed-top">
+            <div class="row" style="background-color:white;">
+                <div class="col-md-7 col-lg-7 col-10">
+                    <img src="https://www.parliament.go.th/section77/images/logo_0.png" class="banner img-fluid">
+                </div>
+
+                <div class="col-2 d-lg-none d-block d-md-none text-center mt-2 bergerman">
+                    <div class="parent-berger bg-menu">
+                        <div class="container-bergurman mt-1 " onclick="myFunction(this)">
+                            <div class="bar1 bg-white"></div>
+                            <div class="bar2 bg-white"></div>
+                            <div class="bar3 bg-white"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-lg-3 col-12 search mb-2">
+                    <form action="https://www.parliament.go.th/section77/survey_search.php" method="post">
+                        <div class="form-inline">
+                            <input class="btn-serach" type="text" name="search" id="" placeholder="  ค้นหา">
+                            <button tpye="submit"><i class="fa fa-search" aria-hidden="true"></i></button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="col-md-2 col-lg-2 col-12 search mb-2">
+                    <div id="tooltip-icon">
+                        <div class="icon-fb-yt">
+                            <a href="https://www.facebook.com/section77p" title="Facebook" target="_blank"><img alt="Facebook" src="https://www.parliament.go.th/section77/images/facebook-red.png" style="width: 60px;margin: 9px 0px;padding: 0px;width: 50px;margin: 0px 0px 0px 5px;padding: 5px;"/></a>
+                            <a href="https://youtube.com/@section77p?si=pOzFVi-lXVcQlXCR" title="Youtube" target="_blank"><img alt="Youtube" src="https://www.parliament.go.th/section77/images/youtube-red.png" style="width: 60px;margin: 9px 0px;padding: 0px;width: 50px;margin: 0px 0px 0px 5px;padding: 5px;" /></a>
+                            <a href="https://line.me/ti/g2/72v3hIYaJgZdgAV33MOKNcelBYDi6N39yr3vHQ?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" title="line" target="_blank"><img alt="line" src="https://www.parliament.go.th/section77/images/line_icon77.png" style="width: 60px;margin: 9px 0px;padding: 0px;width: 50px;margin: 0px 0px 0px 5px;padding: 5px;" /></a>
+                            <a href="https://www.tiktok.com/@section77p" title="tiktok" target="_blank"><img alt="tiktok" src="https://www.parliament.go.th/section77/images/tiktok_icon77.png" style="width: 60px;margin: 9px 0px;padding: 0px;width: 50px;margin: 0px 0px 0px 5px;padding: 5px;" /></a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row bg-menu">
+                <div class="col-md-12 menubar">
+                    <nav class="navbar navbar-expand-lg menu-77 justify-content-center">
+                        <a href="https://www.parliament.go.th/section77/index.php">หน้าแรก</a>
+                        <a href="https://www.parliament.go.th/section77/survey_list77.php">ร่างพระราชบัญญัติ</a>
+                        <a href="https://www.parliament.go.th/section77/survey_more_news.php?type=reportwsu">รายงานผลการรับฟัง</a>
+                        <!-- <a href="survey_about.php">เกี่ยวกับเรา</a> -->
+                         <!-- Add submenus under "เกี่ยวกับเรา" link -->
+                        <div class="dropdown">
+                            <a class="dropdown-toggle" href="#" role="button" id="aboutDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                เกี่ยวกับเรา
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="aboutDropdown">
+                                <a class="dropdown-item" href="https://www.parliament.go.th/section77/survey_about.php">มาตรา 77 คืออะไร</a>
+                                <a class="dropdown-item" href="https://www.parliament.go.th/ebook/flipbook/1916/1/101#committee/1" target="_blank">คณะกรรมการ</a>
+                                <a class="dropdown-item" href="https://www.parliament.go.th/view/101/Ebook/TH-TH" target="_blank">คลังความรู้ ม.77</a>
+                                <!-- <a class="dropdown-item" href="https://www.parliament.go.th/ebook/flipbook/887/1/101#work_standards77/1" target="_blank">มาตรฐานการปฏิบัติงาน</a>
+                                <a class="dropdown-item" href="https://www.parliament.go.th/assets/portals/101/files/รายงานผลการดำเนินการตามมาตรา_77_งบ_2567.pdf" target="_blank">รายงานผลการดำเนินการ</a> -->
+                            </div>
+                        </div>
+                        <a href="https://www.parliament.go.th/section77/survey_register.php">สมัครเป็นผู้ให้ความเห็นร่างกฎหมาย</a>
+                        <a href="https://www.parliament.go.th/section77/survey_contact.php">ติดต่อเรา</a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+
+        <div class="space-pd">
+        </div><div class="row">
+    <div class="col-md-12 slidebar">
+        <div class="banner-detail">
+            <!-- <img class="d-block img-slide" alt="" src="images/Slice_banner.png"> -->
+            <div class="thumbnail">
+                <img class="d-block img-slide" alt="" src="https://www.parliament.go.th/section77/images/bg_header_content.png">
+            </div>
+
+            <div class="banner-detail-caption d-block d-md-block mt-5">
+                <br>
+                <h1 style="color:#762627;">มาตรา 77 คืออะไร</h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+</div>
+
+</div>
+<div class="container mt-4 mb-4">
+    <div class="row">
+        <div class="col-md-12 my-5">
+            <!-- <h1 class="text-center mb-5">มาตรา 77 คืออะไร</h1> -->
+            <h4><b>มาตรา 77 ของรัฐธรรมนูญแห่งราชอาณาจักรไทย</b></h4>
+            
+            <div style="padding: 32.25% 0 0 0;position:relative;max-width: 900px;margin: 10px auto;width: 100%;">
+                <iframe src="https://player.vimeo.com/video/1125415781?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;top:0;left:0;width:100%;height:100%;" title="section 77 Info WEB.mp4"></iframe></div>
+                    <script src="https://player.vimeo.com/api/player.js"></script>
+
+            <h5><span class="pl-5"></span><span class="pl-5"></span>มาตรา 77 “รัฐพึงจัดให้มีกฎหมายเพียงเท่าที่จำเป็น
+                และยกเลิกหรือปรับปรุงกฎหมาย
+                ที่หมดความจำเป็นหรือไม่สอดคล้องกับสภาพการณ์ หรือที่เป็นอุปสรรคต่อการดำรงชีวิตหรือ
+                การประกอบอาชีพโดยไม่ชักช้าเพื่อไม่ให้เป็นภาระแก่ประชาชน และดำเนินการให้ประชาชนเข้าถึงตัว
+                บทกฎหมายต่าง ๆ ได้โดยสะดวกและสามารถเข้าใจกฎหมายได้ง่ายเพื่อปฏิบัติตามกฎหมายได้อย่างถูกต้อง
+                ก่อนการตรากฎหมายทุกฉบับ รัฐพึงจัดให้มีการรับฟังความคิดเห็นของผู้เกี่ยวข้อง
+                วิเคราะห์ผลกระทบที่อาจเกิดขึ้นจากกฎหมายอย่างรอบด้านและเป็นระบบ รวมทั้งเปิดเผยผลการรับ
+                ฟังความคิดเห็นและการวิเคราะห์นั้นต่อประชาชน และนำมาประกอบการพิจารณาในกระบวนการ ตรากฎหมายทุกขั้นตอน
+                เมื่อกฎหมายมีผลใช้บังคับแล้ว รัฐพึงจัดให้มีการประเมินผลสัมฤทธิ์ของ กฎหมายทุกรอบระยะเวลาที่กำหนด
+                โดยรับฟังความคิดเห็นของผู้เกี่ยวข้องประกอบด้วย เพื่อพัฒนา
+                กฎหมายทุกฉบับให้สอดคล้องและเหมาะสมกับบริบทต่าง ๆ ที่เปลี่ยนแปลงไป
+                รัฐพึงใช้ระบบอนุญาตและระบบคณะกรรมการในกฎหมายเฉพาะกรณีที่จำเป็น พึงกำหนด
+                หลักเกณฑ์การใช้ดุลยพินิจของเจ้าหน้าที่ของรัฐและระยะเวลาในการดำเนินการตามขั้นตอนต่าง ๆ
+                ที่บัญญัติไว้ในกฎหมายให้ชัดเจน และพึงกำหนดโทษอาญาเฉพาะความผิดร้ายแรง”
+                จากการศึกษาวิเคราะห์เจตนารมณ์มาตรา 77 ของรัฐธรรมนูญแห่งราชอาณาจักรไทย พุทธศักราช 2560 แล้ว
+                สรุปได้ดังนี้ <br><br>
+
+                <span class="pl-5"></span><span class="pl-5"></span><b>1. มาตรา 77 วรรคหนึ่ง</b> : การตรวจสอบความจำเป็นในการตรากฎหมาย
+                การตรวจสอบความจำเป็นในการตรากฎหมาย กล่าวคือ รัฐพึงต้องจัดให้มีกฎหมายเพียง
+                เท่าที่จำเป็นเพื่อให้กฎหมายที่จะบังคับใช้ไม่ก่อให้เกิดภาระกับประชาชนเกินสมควร โดยกฎหมายที่จะ
+                ถูกตราขึ้นได้นั้น จะต้องเข้าหลักเกณฑ์ใดหลักเกณฑ์หนึ่งใน 4 ประการ ดังนี้ ประการที่ 1
+                เพื่อรองรับยุทธศาสตร์ชาติตามที่กำหนดในรัฐธรรมนูญแห่งราชอาณาจักรไทย ประการที่ ๒
+                หากมีข้อเสนอในการปฏิรูปประเทศเรื่องใด ๆ แล้ว จำเป็นต้องมีกฎหมายนั้น ๆ
+                เพื่อให้การปฏิรูปประเทศสัมฤทธิ์ผล ประการที่ 3 รัฐธรรมนูญแห่งราชอาณาจักรไทย พุทธศักราช 2560
+                กำหนดให้มีกฎหมาย ฉบับนั้น ๆ อย่างชัดแจ้ง ประการที่ 4 เพื่อประโยชน์ในการบริหารราชการ
+                ซึ่งปัจจุบันฝ่ายบริหารและฝ่ายนิติบัญญัติมีแนวทางปฏิบัติโดยเห็นชอบหลักเกณฑ์ในการ ตรวจสอบความจำเป็นในการตราพระราชบัญญัติ (Checklist) จ านวน 10 ประการ โดยจะต้องแสดงให้
+                เห็นถึงการพิจารณาในเรื่องต่าง ๆ ดังนี้ 1) วัตถุประสงค์และเป้าหมายของภารกิจ 2) การกำหนด
+                เจ้าภาพในการทำภารกิจ 3) ความจำเป็นในการตรากฎหมาย
+                4) ความซ้าซ้อนของกฎหมาย 5) ภาระต่อ บุคคลและความคุ้มค่า 6) ความพร้อมของรัฐ 7) หน่วยงานที่รับผิดชอบ 8)
+                วิธีการทำงานและการ ตรวจสอบ 9) อำนาจในการตราอนุมัติ และ 10) การรับฟังความคิดเห็น<br><br>
+
+                <span class="pl-5"></span><span class="pl-5"></span><b>2. มาตรา 77 วรรคสอง </b>: การจัดให้มีการรับฟังความคิดเห็นของผู้เกี่ยวข้องก่อนการตรากฎหมาย
+                และทบทวนความเหมาะสมของกฎหมาย การจัดให้มีการรับฟังความคิดเห็นของผู้เกี่ยวข้องก่อนการตรากฎหมาย
+                และทบทวนความ เหมาะสมของกฎหมาย กล่าวคือ รัฐจะต้องจัดให้มีการรับฟังความคิดเห็นของผู้เกี่ยวข้อง
+                โดยเฉพาะ ผู้ที่ได้รับผลกระทบจากการตราพระราชบัญญัติทุกฉบับ ซึ่งในกรณีที่เป็นการเสนอกฎหมายโดย
+                คณะรัฐมนตรีเป็นผู้เสนอนั้น ย่อมมีการรับฟังความคิดเห็นโดยหน่วยงานผู้ปฏิบัติและเป็นเจ้าของ
+                ร่างกฎหมายขึ้นตามระเบียบขั้นตอนตามมติคณะรัฐมนตรี เมื่อวันที่ 4 เมษายน 2560 เห็นชอบ
+                แนวทางการจัดทำและการเสนอร่างกฎหมายตามมาตรา 77 ของรัฐธรรมนูญแห่งราชอาณาจักรไทย
+                แต่มีข้อสังเกตในส่วนของการเสนอร่างพระราชบัญญัติที่สมาชิกสภาผู้แทนราษฎรเป็นผู้เสนอกับ
+                ร่างพระราชบัญญัติที่ประชาชนเข้าชื่อนั้น ต้องมีระเบียบปฏิบัติอย่างไรและรัฐพึงรับฟังความคิดเห็น
+                ให้กับร่างพระราชบัญญัติดังกล่าวหรือไม่ ในกรณีที่กฎหมายที่เสนอนั้นมีหลักการเดียวกัน
+                กับร่างกฎหมายที่คณะรัฐมนตรีเสนอ และในกรณีที่เป็นร่างกฎหมายใหม่ที่ไม่มีร่างของคณะรัฐมนตรี เสนอ
+                ซึ่งจะต้องจัดทำระเบียบปฏิบัติให้ชัดเจนเพราะหากต้องรับฟังความคิดเห็นร่างกฎหมายในส่วนนี้
+                หน่วยงานของรัฐที่รับผิดชอบควรจะเป็นหน้าที่ของสำนักงานเลขาธิการสภาผู้แทนราษฎรในการรับภารกิจ ดังกล่าว
+                ทั้งนี้ ตามร่างพระราชบัญญัติหลักเกณฑ์การจัดทำร่างกฎหมายและการประเมินผลสัมฤทธิ์ ของกฎหมาย พ.ศ. ....
+                มาตรา 20 ที่กำหนดว่าการรับฟังความคิดเห็นและการวิเคราะห์ผลกระทบเพื่อ
+                ประกอบการพิจารณาร่างกฎหมายของสภาผู้แทนราษฎรหรือวุฒิสภา ให้เป็นไปตามข้อบังคับ
+                ที่สภาผู้แทนราษฎรหรือวุฒิสภากำหนด ส่วนการทบทวนความเหมาะสมของกฎหมายเมื่อกฎหมายมีผลใช้บังคับแล้ว
+                รัฐต้อง ดำเนินการทบทวนความเหมาะสมของกฎหมายในทุกระยะเวลาตามกำหนด โดยยึดหลักการตาม
+                พระราชกฤษฎีกาการทบทวนความเหมาะสมของกฎหมาย พ.ศ. 2558 ซึ่งกำหนดให้หน่วยงาน
+                ที่เกี่ยวข้องมีการตรวจสอบและทบทวนกฎหมายที่อยู่ในความรับผิดชอบ เพื่อให้กฎหมายมีความเหมาะสม เป็นธรรม
+                ไม่เป็นภาระแก่ประชาชนเกินสมควร สอดคล้องกับการดำเนินชีวิตตามกาลสมัยและ
+                วิวัฒนาการของเทคโนโลยีที่มีความเปลี่ยนแปลงอยู่ตลอดเวลา โดยอาจทำการปรับปรุง แก้ไข หรือ ยกเลิกกฎหมาย
+                <br><br>
+
+                <span class="pl-5"></span><span class="pl-5"></span><b>3. มาตรา 77 วรรคสาม</b> : การควบคุมเนื้อหาของร่างกฎหมาย การควบคุมเนื้อหาของร่างกฎหมาย กล่าวคือ
+                ได้กำหนดเรื่องเนื้อหาของร่างกฎหมายที่จะ ใช้ระบบอนุญาตและระบบคณะกรรมการว่าจะออกกฎหมายได้เฉพาะ
+                กรณีที่จำเป็น ส่วนการกำหนด
+                หลักเกณฑ์การใช้ดุลพินิจของเจ้าหน้าที่ของรัฐและให้มีการกำหนดระยะเวลาการดำเนินการให้ชัดเจน
+                และการกำหนดโทษทางอาญาในกฎหมายนั้น ให้กำหนดเฉพาะกรณีที่ร้ายแรง
+                ซึ่งจะเห็นได้ว่าการควบคุมเนื้อหาของร่างกฎหมายมีหลักการสำคัญ 4 ประการ อันได้แก่ <br>
+                <span class="pl-5"></span><span class="pl-5"></span><span class="pl-5"></span>1. การใช้ระบบอนุญาตในกฎหมาย<br>
+                <span class="pl-5"></span><span class="pl-5"></span><span class="pl-5"></span>2. การใช้ระบบคณะกรรมการในกฎหมาย <br>
+                <span class="pl-5"></span><span class="pl-5"></span><span class="pl-5"></span>3. การกำหนดหลักเกณฑ์การใช้ดุลพินิจของเจ้าหน้าที่ของรัฐและระยะเวลาในการดำเนินการตามขั้นตอนต่าง ๆ ที่บัญญัติไว้ในกฎหมายให้ชัดเจน <br>
+                <span class="pl-5"></span><span class="pl-5"></span><span class="pl-5"></span>4. การกำหนดโทษอาญาเฉพาะความผิดร้ายแรง
+                <br>
+                ซึ่งเจตนารมณ์ของมาตรา 77 วรรคสาม เพื่อให้ได้
+                กฎหมายที่มีคุณภาพออกมาบังคับใช้กับประชาชน มีความเหมาะสมและเป็นหลักประกัน ความยุติธรรมต่อสังคมต่อไป
+            </h5>
+        </div>
+    </div>
+</div>
+
+
+<!-- <h4 style="color:#762627;"><span class="pl-5">คณะกรรมการ</span></h4>
+<div class="container">
+    <img src="images/committee77_2_1.png" width="700" height="992" />
+    <img src="images/committee77_2_2.png" width="700" height="991" />
+</div>
+</p> -->
+
+   <!-- Footer -->
+   <footer class="page-footer font-small blue pt-4 pb-3">
+       <div class="container-fluid text-center text-md-left">
+           <div class="row">
+               <div class="col-md-12 mb-4 text-center">
+                   <h5 class="copy-right"> สงวนลิขสิทธิ์ <span class="icon-copy-right">&copy;</span>
+                       สำนักงานเลขาธิการสภาผู้แทนราษฎร</h5>
+               </div>
+           </div>
+
+           <div class="row justify-content-md-center">
+               <div class="col-md-auto md-pr-5 text-center text-footer ">
+                   <p>
+                       สำนักงานเลขาธิการสภาผู้แทนราษฎร<br>
+                       อาคารรัฐสภา (เกียกกาย)<br>
+                       ถนนสามเสน เขตดุสิต กรุงเทพ<br>
+                       โทร 02 2425900 ต่อ 1773 section77@parliament.go.th
+                   </p>
+               </div>
+
+               <div class="px-5">
+                   <div class="vl"></div>
+               </div>
+
+               <div class="col-md-auto md-pr-5 mt-3 mb-3">
+                   <a href="https://www.facebook.com/section77p" target="_blank" title="Facebook"><i class="fa fa-facebook" aria-hidden="true"></i></a>
+                   <a href="https://youtube.com/@section77p?si=pOzFVi-lXVcQlXCR" title="Youtube" target="_blank"><i class="fa fa-youtube" aria-hidden="true"></i></a>
+                   <a href="https://www.tiktok.com/@section77p?_t=8gdSFaNYfNi&_r=1" title="Tiktok" target="_blank"><i class="fa" aria-hidden="true"><img alt="Tiktok" src="https://www.parliament.go.th/section77/images/tiktok-white.png"></i></a>
+               </div>
+
+               <div class="px-5">
+                   <div class="vl"></div>
+               </div>
+
+               <div class="col-md-auto text-center text-footer md-pl-4">
+                   <p>
+                       สถิติผู้เข้าชม <br>
+                       4233211 คน <br>
+                       ตั้งแต่ 10 ตุลาคม 2562
+                   </p>
+               </div>
+           </div>
+
+       </div>
+   </footer>
+
+   <script>
+       $(document).ready(function() {
+           $('.container-bergurman').on("click", function() {
+               $('.menubar').slideToggle();
+           });
+
+           $('.tablinks').on("click", function() {
+               if ($('#all').css('display') == 'block') {
+                   var type = 1;
+               } else if ($('#mp').css('display') == 'block') {
+                   var type = 2;
+               } else if ($('#people').css('display') == 'block') {
+                   var type = 3;
+               }
+
+               console.log(type);
+           })
+       });
+   </script>
+   <script src="../section77/js/script.js"></script>
+
+
+   </body>
+
+   </html>

@@ -1,0 +1,1605 @@
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="RkbznG33-mciaRNFB89otvRaz15EK6fuVC09mB6GXnU">
+    <link rel="shortcut icon" href="https://www.parliament.go.th/assets/images/icon/favicon.ico">
+
+    <!-- Default favicon -->
+    <link rel="shortcut icon" href="https://www.parliament.go.th/assets/images/icon/favicon.ico" type="image/x-icon">
+    
+    <!-- Widely used favicon -->
+    <link rel="icon" href="https://www.parliament.go.th/assets/images/logo-icon.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="https://www.parliament.go.th/assets/images/logo-icon.png" sizes="16x16" type="image/png">
+    
+    <!-- For Apple mobile devices -->
+    <link rel="apple-touch-icon" href="https://www.parliament.go.th/assets/images/logo-icon.png" sizes="152x152">
+    <link rel="apple-touch-icon" href="https://www.parliament.go.th/assets/images/logo-icon.png" sizes="120x120">
+    <link rel="apple-touch-icon" href="https://www.parliament.go.th/assets/images/logo-icon.png" sizes="180x180">
+    
+    <!-- For Android Chrome -->
+    <link rel="icon" sizes="192x192" href="https://www.parliament.go.th/assets/images/logo-icon.png">
+    <link rel="icon" sizes="512x512" href="https://www.parliament.go.th/assets/images/logo-icon.png">
+
+    <!-- For Windows 8/10 Tiles -->
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/assets/images/logo-icon.png">
+    
+    <!-- For Safari Pinned Tab -->
+    <link rel="mask-icon" href="https://www.parliament.go.th/assets/images/logo-icon.svg" color="#5bbad5">
+    
+    <!-- For Opera Speed Dial -->
+    <link rel="icon" type="image/svg+xml" href="https://www.parliament.go.th/assets/images/logo-icon.svg">
+ 
+    <script src="https://www.parliament.go.th/assets/js/jquery-3.3.1.min.js"></script>
+
+    <script src="https://www.parliament.go.th/assets/js/lazysizes.min.js?v=261110103420"></script>
+<!-- Matomo -->
+<script>
+    document.documentElement.style.filter = "grayscale(70%)";
+  var _paq = window._paq = window._paq || [];
+  var portalid = '105';
+  /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  (function() {
+    var u="//www.parliament.go.th/analytics/";
+    _paq.push(['setTrackerUrl', u+'matomo.php']);
+    _paq.push(['setSiteId', '1']);
+
+    if(portalid == 61){
+        var secondaryTracker = 'https://www.parliament.go.th/analytics/matomo.php';
+        var secondaryWebsiteId = 3;
+        // Also send all of the tracking data to the new Matomo server
+        _paq.push(['addTracker', secondaryTracker, secondaryWebsiteId]);
+    }else if(portalid == 55){
+        var thirdTracker = 'https://www.parliament.go.th/analytics/matomo.php';
+        var thirdWebsiteId = 2;
+        // Also send all of the tracking data to the new Matomo server
+        _paq.push(['addTracker', thirdTracker, thirdWebsiteId]);
+    }else if(portalid == 18){
+        var fothTracker = 'https://www.parliament.go.th/analytics/matomo.php';
+        var fothWebsiteId = 4;
+        // Also send all of the tracking data to the new Matomo server
+        _paq.push(['addTracker', fothTracker, fothWebsiteId]);
+    }else if(portalid == 82){
+        document.documentElement.style.filter = "grayscale(0)";
+        var fiveTracker = 'https://www.parliament.go.th/analytics/matomo.php';
+        var fiveWebsiteId = 5;
+        // Also send all of the tracking data to the new Matomo server
+        _paq.push(['addTracker', fiveTracker, fiveWebsiteId]);
+        _paq.push(['trackPageView']);
+    }else if(portalid == 104){
+        var sixTracker = 'https://www.parliament.go.th/analytics/matomo.php';
+        var sixWebsiteId = 6;
+        // Also send all of the tracking data to the new Matomo server
+        _paq.push(['addTracker', sixTracker, sixWebsiteId]);
+    }else if(portalid == 88){
+        var sevenTracker = 'https://www.parliament.go.th/analytics/matomo.php';
+        var sevenWebsiteId = 7;
+        // Also send all of the tracking data to the new Matomo server
+        _paq.push(['addTracker', sevenTracker, sevenWebsiteId]);
+    }else if(portalid == 97){
+        var eighthTracker = 'https://www.parliament.go.th/analytics/matomo.php';
+        var eighthWebsiteId = 8;
+        // Also send all of the tracking data to the new Matomo server
+        _paq.push(['addTracker', eighthTracker, eighthWebsiteId]);
+    }else if(portalid == 84){
+        var nineTracker = 'https://www.parliament.go.th/analytics/matomo.php';
+        var nineWebsiteId = 9;
+        // Also send all of the tracking data to the new Matomo server
+        _paq.push(['addTracker', nineTracker, nineWebsiteId]);
+    }else if(portalid == 79){
+        var twelveTracker = 'https://www.parliament.go.th/analytics/matomo.php';
+        var twelveWebsiteId = 12;
+        // Also send all of the tracking data to the new Matomo server
+        _paq.push(['addTracker', twelveTracker, twelveWebsiteId]);
+    }else if(portalid == 10){
+        // console.log('portalid Yimsiam' + portalid);
+        var tenTracker = 'https://www.parliament.go.th/analytics/matomo.php';
+        var tenWebsiteId = 10;
+        // Also send all of the tracking data to the new Matomo server
+        _paq.push(['addTracker', tenTracker, tenWebsiteId]);
+        _paq.push(['trackPageView']);
+    }
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.type='text/javascript'; g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+  })();
+</script>
+<!-- End Matomo Code -->
+ <!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-224892951-1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-224892951-1');
+  gtag('config', 'G-Q7PQ042R58');
+</script>
+
+                 <link rel="stylesheet" href="../assets/theme/Main_theme/main_commission_2023.css">
+    <link rel="stylesheet" href="../assets/theme/Main_theme/files/css/purchase.css" media="all"><link rel="stylesheet" href="../assets/theme/Main_theme/files/css/11fontsheet.css" media="all"><link rel="stylesheet" href="../assets/theme/Main_theme/files/css/9style.css" media="all"><link href="https://www.parliament.go.th/assets/theme/Main_theme/files/css/1bootstrap.css?v=261125103420" rel="stylesheet" type="text/css" media="all"><link rel="stylesheet" href="../assets/theme/Main_theme/files/css/12widget.css" media="all"><link rel="stylesheet" href="../assets/theme/Main_theme/files/css/aresponsive.css" media="all"><link href="https://www.parliament.go.th/assets/theme/Main_theme/files/css/8font-awesome.css?v=261125103420" rel="stylesheet" type="text/css" media="all"><link rel="stylesheet" href="../assets/theme/Main_theme/files/css/bbpress.css" media="all"><link href="https://www.parliament.go.th/assets/theme/Main_theme/files/css/5owl.carousel.css?v=261125103420" rel="stylesheet" type="text/css" media="all"><link rel="stylesheet" href="../assets/theme/Main_theme/files/css/gallery.css" media="all"><link rel="stylesheet" href="../assets/theme/Main_theme/files/css/2fullwidth.css" media="all"><link rel="stylesheet" href="../assets/theme/Main_theme/files/css/cardprofile.css" media="all"><link rel="stylesheet" href="../assets/theme/Main_theme/files/css/style-custom.css" media="all"><link rel="stylesheet" href="../assets/theme/Main_theme/files/css/event_list.css" media="all"><link href="https://www.parliament.go.th/assets/theme/Main_theme/files/css/6owl.theme.css?v=261125103420" rel="stylesheet" type="text/css" media="all"><link href="https://www.parliament.go.th/assets/theme/Main_theme/files/css/7jquery.bxslider.css?v=261125103420" rel="stylesheet" type="text/css" media="all"><link href="https://www.parliament.go.th/assets/theme/Main_theme/files/css/preloader.gif?v=261125103420" rel="stylesheet" type="text/css" media="all"><link rel="stylesheet" href="../assets/theme/Main_theme/files/css/stylefont.css" media="all"><link href="https://www.parliament.go.th/assets/theme/Main_theme/files/css/4magnific-popup.css?v=261125103420" rel="stylesheet" type="text/css" media="all"><link rel="stylesheet" href="../assets/theme/Main_theme/files/css/bfontsheet.css" media="all"><link href="https://www.parliament.go.th/assets/theme/Main_theme/files/css/clndr.css?v=261125103420" rel="stylesheet" type="text/css" media="all"><link href="https://www.parliament.go.th/assets/theme/Main_theme/files/css/simister.css?v=261125103420" rel="stylesheet" type="text/css" media="all"><link rel="stylesheet" href="../assets/theme/Main_theme/files/css/tab-stats.css" media="all"><link rel="stylesheet" href="../assets/theme/Main_theme/files/css/custom.css" media="all"><link rel="stylesheet" href="../assets/theme/Main_theme/files/css/stylesheet.css" media="all"><link href="https://www.parliament.go.th/assets/theme/Main_theme/files/css/style-custom.css----?v=261125103420" rel="stylesheet" type="text/css" media="all"><link rel="stylesheet" href="../assets/theme/Main_theme/files/css/3settings.css" media="all"><link href="https://www.parliament.go.th/assets/theme/Main_theme/files/css/flexslider.css?v=261125103420" rel="stylesheet" type="text/css" media="all"><link rel="stylesheet" href="../assets/theme/Main_theme/files/css/cwidget.css" media="all">        <link rel="alternate stylesheet" title="white" href="../assets/css/style1.css">
+        <link rel="alternate stylesheet" title="yellow" href="../assets/css/style3.css">
+    <script src="../assets/theme/Main_theme/files/js/player.js"></script><script src="../assets/theme/Main_theme/files/js/wcag.js"></script><script src="https://www.parliament.go.th/assets/theme/Main_theme/files/js/gallery.js?v=261125103420"></script><script src="https://www.parliament.go.th/assets/theme/Main_theme/files/js/wow.min.js?v=261125103420"></script><script src="https://www.parliament.go.th/assets/theme/Main_theme/files/js/plugins.js?v=261125103420"></script><script src="https://www.parliament.go.th/assets/theme/Main_theme/files/js/jquery.fancybox.js?v=261125103420"></script><script src="https://www.parliament.go.th/assets/theme/Main_theme/files/js/jquery.magnific-popup.min.js?v=261125103420"></script><script src="https://www.parliament.go.th/assets/theme/Main_theme/files/js/justgage.js?v=261125103420"></script><script src="https://www.parliament.go.th/assets/theme/Main_theme/files/js/canvasjs.min.js?v=261125103420"></script><script src="../assets/theme/Main_theme/files/js/line-script.js"></script><script src="../assets/theme/Main_theme/files/js/Messenger_pbo.js"></script><script src="https://www.parliament.go.th/assets/theme/Main_theme/files/js/cookie.js?v=261125103420"></script><script src="../assets/theme/Main_theme/files/js/carousel.js"></script><script src="../assets/theme/Main_theme/files/js/font-script.js"></script><script src="../assets/theme/Main_theme/files/js/script.js"></script><script src="https://www.parliament.go.th/assets/theme/Main_theme/files/js/bootstrap.js?v=261125103420"></script><script src="https://www.parliament.go.th/assets/theme/Main_theme/files/js/raphael-2.1.4.min.js?v=261125103420"></script><script src="https://www.parliament.go.th/assets/theme/Main_theme/files/js/jquery.fancybox.min.js?v=261125103420"></script>        <title>บทความ</title>
+    <meta name="description" content="บทความ">
+    <meta name="keywords" content="บทความ">
+            <meta property="og:title" content="บทความ">
+        <meta property="og:description" content="บทความ">
+        <meta property="og:image" content="https://www.parliament.go.th/assets/images/logo-icon.png?v=261125103420">
+        
+  <link rel="canonical" href="https://www.parliament.go.th/view/602/หน้าหลัก/TH-TH" />    <script type='text/javascript' src='https://platform-api.sharethis.com/js/sharethis.js#property=64ec48af0352c00019d167a8&product=sop' async='async'></script>
+</head>
+<body>
+
+<div class="form_content_designs" id="form_content_design" > 
+
+    
+    <div class="bg_contents" id="bg_content">
+        <div class="form_design_pageds" id="form_design_pages" >
+        <input type='hidden' name='portal' id='portal' value='105' >
+
+        <div class="both_contents" id="both_content">    
+
+        
+<link rel="stylesheet" href="../assets/theme/Main_theme/main_commission_2023.css">
+<header class="clearfix" style="z-index: 100; width: 100%;">
+  <div class="navbar navbar-fixed-top" style="min-height: 50px;">
+    <!-- MENU ROW 1 -->
+    <div class="top-line visible-lg visible-md visible-sm visible-xs" id="navbar-guildline" style="height: 50px;">
+      <div class="container">
+        <div class="row" id="navbar-grayline">
+
+          <!-- RIGHT -->
+          <div class="col-sm-12">
+            <ul id="guildline-list">
+                <div class="mini-MainContent" style="margin: 0px 15px;">
+                    <a href="#row-one_col-two" aria-label="go to MainContent สำหรับผู้พิการ" title="go to MainContent สำหรับผู้พิการ">
+                        <img alt="whellchair go MainContent" src="https://www.parliament.go.th/assets/portals/1/images/ico-whellchair.png">
+                    </a>
+                    <a href="#row-one_col-two" title="go to MainContent สำหรับผู้พิการ" style="color:#222222;">
+                        Link to Main Content
+                    </a>
+                </div>
+
+              <div class="li-display" style="display: none !important;">
+                <li class>
+                  <a href="javascript:toggleForDisabled();" id="blindness_icon">
+                    <img style="width: 25px;" src="https://www.parliament.go.th/assets/portals/1/images/House_of_Representatives/icon/blindness.png" alt="สำหรับผู้พิการ" title="สำหรับผู้พิการ">
+                  </a>
+                </li>
+                <li class="li-navbar-space"></li>
+              </div>
+              <!-- End::Link -->
+              <div class="li-display">
+                <li class>
+                  <span class="d-none-sm d-none-md">รูปแบบสี</span>
+                  <a href="#" class="color_style" id="style2">
+                    <span class="navi-text-header" style="background-color: white !important; color: black !important;" title="สีปกติ">ก</span>
+                    <!-- <img src="/assets/portals/1/images/color-default.png" title="สีปกติ" /> -->
+                  </a>
+                  <a href="#" class="color_style" id="style1">
+                    <span class="navi-text-header" style="background-color: black !important; color: white !important;" title="สีดำ ขาว">ก</span>
+                    <!-- <img src="/assets/portals/1/images/color-blackwhite.png" title="สีดำ ขาว" /> -->
+                  </a>
+                  <a href="#" class="color_style" id="style3">
+                    <span class="navi-text-header" style="background-color: black !important; color: yellow !important;" title="สีดำ เหลือง">ก</span>
+                    <!-- <img src="/assets/portals/1/images/color-blackyellow.png" title="สีเหลือง ดำ" /> -->
+                  </a>
+                </li>
+                <li class="li-navbar-space"></li>
+              </div>
+              <!--  -->
+              <div class="li-display">
+                <li class>
+                  <span class="d-none-sm d-none-md">ขนาดตัวอักษร</span>
+                  <a href="#" class="font_style" id="smaller">
+                    <span class="navi-text-header" style="background-color: white !important; color: black !important;">-ก</span>
+                  </a>
+                  <a href="#" class="font_style" id="font-default">
+                    <span class="navi-text-header" style="background-color: white !important; color: black !important;">ก</span>
+                  </a>
+                  <a href="#" class="font_style" id="larger">
+                    <span class="navi-text-header" style="background-color: white !important; color: black !important;">+ก</span>
+                  </a>
+                </li>
+                <li class="li-navbar-space"></li>
+              </div>
+              <!--  -->
+              <div class="li-display">
+                <li class>
+                  <a href="https://www.facebook.com/thaiparliament" id="facebook_icon" target="_blank" style="padding: 0 2px;">
+                    <img style="height: 25px;" src="https://www.parliament.go.th/assets/portals/1/images/House_of_Representatives/icon/fb.png" alt="Facebook">
+                  </a>
+                  <a href="line://ti/p/@sapaconnect" id="line_icon" target="_blank" style="padding: 0 2px;">
+                    <img style="height: 25px;" src="https://www.parliament.go.th/assets/portals/1/images/House_of_Representatives/icon/line.png" alt="LINE">
+                    <div class="tooltip-text">ไลน์ Sapa Connect</div>
+                  </a>
+                </li>
+                <li class="li-navbar-space"></li>
+              </div>
+              <div id="server_linkcopy" ><style>
+#tooltip {
+  position: absolute;
+  margin-top:5px;
+  width: 80px;
+  background-color: rgb(0, 0, 0, 0.7);
+  color: #fff;
+  text-align: center;
+  border-radius: 6px;
+  padding: 5px;
+}
+#linkcopy {
+    /* background-color: #e9ecef; */
+    border: none;
+    color: white;
+    padding: 3px;
+    text-align: center;
+    text-decoration: none;
+    justify-content: center;
+    display: inline-block;
+    width: 90px;
+    border-radius: 5px;
+    transition: opacity 0.2s ease-in, top 0.2s ease-in;
+}
+img.ls-is-cached.lazyloadedlink{
+  display: inline-block;
+  height: 20px;
+  width: 20px;
+  position: relative;
+  top: 0px;
+  vertical-align: top;
+}
+.text-copylink{
+color:#000; 
+font-size:12px;
+}
+
+@media (max-width: 767px) {
+  #tooltip { display: none; }
+  .text-copylink { display: none; }
+  #linkcopy{width: 30px;margin-left:5px;}
+  .icon-social-mini-nav{ display: none; }
+}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.11/clipboard.min.js"></script>
+
+  <a id='linkcopy' style='cursor:pointer;margin-bottom:5px;' class="copyButton" data-clipboard-target="#originalUrl" title="copy link">
+    <img title="copy link" alt="copy link" data-src="https://www.parliament.go.th/assets/images/link-pngrepo-com.png" class=" ls-is-cached lazyloadedlink" src="https://www.parliament.go.th/assets/images/link-pngrepo-com.png">
+    <span class="text-copylink">Copy link</span>
+</a>
+  <tooltip id='tooltip' style='display:none'>
+    Copied!
+  </tooltip>
+  <input type="hidden" id="originalUrl" readonly>
+
+<script>
+
+const btn = document.getElementById('linkcopy'),
+      tooltip = document.getElementById('tooltip');
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  // Get the current URL, decode it, and set it to the input field
+  var currentUrl = decodeURIComponent(window.location.href);
+  document.getElementById("originalUrl").value = currentUrl;
+
+  // Initialize Clipboard.js
+  var clipboard = new ClipboardJS('.copyButton');
+
+  // Success message
+  clipboard.on('success', function(e) {
+
+        if (tooltip.style.display === "none") { 
+            // Hide the tooltip after 2 seconds
+            tooltip.style.display = "block";
+            setTimeout(function() {
+              tooltip.style.display  = "none";
+            }, 200);
+        }
+        else{
+          tooltip.style.display  = "none";
+        }
+
+      e.clearSelection(); // Clear selection after copying
+  });
+
+  // Error handling
+  clipboard.on('error', function(e) {
+      console.error('Failed to copy: ', e.action);
+  });
+
+});
+
+</script></div>
+              <!--  -->
+              <div class="li-display d-none-sm">
+                <li id="form_search_box" style="width: 200px;">
+                  <div id="server_search" style="margin-top: -10px;">
+                    <form action="#" id="search_form">
+                      <input type="text" class="form-control" id="searchtextbox" name="searchtextbox" onkeypress="enterpressalert(event, this)" title="search" />
+                      <i class="fa fa-search" onclick="clickSearchButton()"></i>
+                    </form>
+                    <script type="text/javascript">
+                      function clickSearchButton() {
+                        if ($("#searchtextbox").val() !== "") { search_module(); }
+                      }
+                    </script>
+                  </div>
+                </li>
+                <li class="li-navbar-space"></li>
+              </div>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style type="text/css">
+  @media (min-width: 768px) and (max-width: 1000px) {
+    .MainContent_smooth { padding-top: 50px; }
+  }
+  @media (min-width: 1001px) and (max-width: 1199px) {
+    .MainContent_smooth { padding-top: 100px; }
+  }
+  @media (min-width: 1200px) {
+    .MainContent_smooth { padding-top: 50px; }
+  }
+</style>
+
+<!-- CONTENT -->
+<div id="MainContent">
+  <div id="content_row">
+    <a name="MainContent"></a>
+
+    <div id="top-content-bg">
+      <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+          <div id="top-content" >
+          <style type="text/css">.background-banner{
+                background-image: url(https://www.parliament.go.th/assets/portals/105/images/headlines_com.png);
+                background-repeat: no-repeat;
+                background-size: cover;
+                height: 343px;
+                background-position:center;
+            }
+            
+            .sppb-row{
+                display: flex;
+                gap: 40px;
+            }
+            
+            .banner-detail {
+                width: 100%;
+                height: 100%;
+                margin: auto;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+            }
+            .detail-header-h4 > a > img{
+                margin: 0px;
+                width: 150px;
+            }
+            .detail-header-h4 {
+                display: flex;
+                align-items: center;
+                text-align: left;
+            }
+            .detail-header > h4 {
+                color: #ffffff;
+                font-size: 24px;
+                font-weight: 500;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                text-align: initial;
+                -webkit-line-clamp: 3;
+                display: -webkit-box;
+                -webkit-box-orient: vertical;
+                margin: 15px 0px;
+                line-height: 30px;
+            }
+
+            @media screen and (max-width: 1300px){
+                .banner-detail {
+                    width: 100% !important;
+                }
+                .detail-header-h4 {
+                    display: flex;
+                    align-items: center !important;
+                    text-align: center !important;
+                    flex-direction: column !important;
+                }
+                .span-header {
+                    padding: 0px 50px;
+                }
+            }
+            
+            .detail-header-p {
+                background: #9E946A;
+                position: absolute;
+                bottom: 0;
+                right: 0px;
+                font-size: 20px;
+                background-color: #9E946A;
+                color: #ffffff;
+                width: fit-content;
+                padding: 13px;
+                float: right;
+                margin: 0px;
+            }
+            .detail-header-p:before {
+                position: absolute;
+                right: 0;
+                top: 0;
+                bottom: 0;
+                content: "";
+                left: -44px;
+                border-top: 54px solid transparent;
+                border-right: 45px solid #9E946A;
+                border-bottom: 0px solid transparent;
+                width: 0;
+            }
+            .box-detail{
+                max-width: 1170px;
+                position: relative;
+            }
+            </style>
+            <div class="all-banner-header background-banner">
+            <div class="container" style="height: 100%; padding: 0px;">
+            <div class="banner-detail">
+            <div class="detail-header-h4"><a href=""> <img alt="logo" src="https://www.parliament.go.th/assets/portals/105/images/logo-sp.png" /> </a>
+            <div class="span-header"><a href=""> <span style="color: rgb(255, 255, 255); font-size: 24px; text-align: initial;">คณะกรรมาธิการการกฎหมาย การยุติธรรมและสิทธิมนุษยชน</span> </a></div>
+            </div>
+            <div class="box-detail">
+                <div class="detail-header-p"> สภาผู้แทนราษฎร ชุดที่ 26</div>
+            </div>
+            </div>
+            </div>
+            </div>
+            </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="row-one-bg">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+          <div id="marquee1" >
+          </div>
+          <div class="col-lg-3 col-md-3 col-sm-12 col-xs-12">
+            <div id="server_menu_new" ><link rel="stylesheet" href="../assets/css/news_parliament_style/cssmenu.css">
+
+<div class="container-fuild bt">
+  <!-- Menu -->
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="header header-md">
+          <nav id="cssmenu">
+            <div id="head-mobile"></div>
+            <div class="button"></div>
+            <form class="form-inline my-2 my-lg-0" action="#" id="search_formmb">
+              <label style="display:none;" for="searchtextboxmobile">searchtextbox_mobile</label>
+              <input class="form-control mr-sm-2 fs-16 mt-2" style="width: 70%; font-size: 14px; display: inline-block;" type="text" id="searchtextboxmobile" name="searchtextbox" onkeypress="enterpressalertmb(event, this)" placeholder="ค้นหา" aria-label="Search">
+              <label style="display:none;"> bntsearch </label>
+              <button class="btn btn-outline-danger mt-3 fs-16" type="submit" id="bntsearch" onclick="search_modulemobile()" style="border-color: #dc3545; background: #cd4335; font-size: 14px; display: inline-block;" title="ปุุ่มค้นหา">
+                  <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-search mb-1" fill="#fff" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" d="M10.442 10.442a1 1 0 0 1 1.415 0l3.85 3.85a1 1 0 0 1-1.414 1.415l-3.85-3.85a1 1 0 0 1 0-1.415z"></path>
+                  <path fill-rule="evenodd" d="M6.5 12a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11zM13 6.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0z"></path>
+                </svg>
+              </button>
+            </form>
+            <ul class="mb-0">
+              <li><a href="https://www.parliament.go.th/view/105/หน้าหลัก/TH-TH" title="หน้าหลัก" id="2">หน้าหลัก</a></li></li><li><a href="https://www.parliament.go.th/view/105/หน้าที่และอำนาจ/TH-TH" title="หน้าที่และอำนาจ" id="35">หน้าที่และอำนาจ</a></li><li><a href="https://www.parliament.go.th/view/105/รายนามกรรมาธิการ/TH-TH" title="รายนามกรรมาธิการ" id="36">รายนามกรรมาธิการ</a></li><li><a data-toggle="dropdown" title="ฝ่ายเลขานุการ" href="#" id="37">ฝ่ายเลขานุการ</a><ul><li><a href="https://www.parliament.go.th/view/105/หน้าที่และความรับผิดชอบ/TH-TH" title="หน้าที่และความรับผิดชอบ" id="38">หน้าที่และความรับผิดชอบ</a></li><li><a href="https://www.parliament.go.th/view/105/รายนามฝ่ายเลขานุการ/TH-TH" title="รายนามฝ่ายเลขานุการ" id="39">รายนามฝ่ายเลขานุการ</a></ul></li><li><a href="https://www.parliament.go.th/view/105/ที่ปรึกษาคณะกรรมาธิการ/TH-TH" title="ที่ปรึกษาคณะกรรมาธิการ" id="95">ที่ปรึกษาคณะกรรมาธิการ</a></li><li><a href="https://www.parliament.go.th/view/105/การเปิดเผยรายงานการดำเนินงานตามรัฐธรรมนูญ_มาตรา_129_วรรค_6/TH-TH" title="รายงานของคณะกรรมาธิการ" id="94">รายงานของคณะกรรมาธิการ</a></li><li><a data-toggle="dropdown" title="คลังความรู้" href="#" id="40">คลังความรู้</a><ul><li><a href="https://www.parliament.go.th/view/105/บทความ/TH-TH" title="บทความ" id="41">บทความ</a></li><li><a href="https://www.parliament.go.th/view/105/รายงานการศึกษาทางวิชาการ/TH-TH" title="รายงานการศึกษาทางวิชาการ" id="42">รายงานการศึกษาทางวิชาการ</a></ul></li><li><a data-toggle="dropdown" title="กฎหมายที่เกี่ยวข้อง" href="#" id="43">กฎหมายที่เกี่ยวข้อง</a><ul><li><a href="https://www.parliament.go.th/view/7/รัฐธรรมนูญ/TH-TH" title="รัฐธรรมนญูแห่งราชอาณาจักรไทย" target="_blank" id="44">รัฐธรรมนญูแห่งราชอาณาจักรไทย</a></li><li><a href="https://www.parliament.go.th/view/105/พระราชบัญญัติประกอบรัฐธรรมนูญ/TH-TH" title="พระราชบัญญัติประกอบรัฐธรรมนูญ" id="45">พระราชบัญญัติประกอบรัฐธรรมนูญ</a></li><li><a href="https://www.parliament.go.th/view/105/พระราชบัญญัติและประมวลกฎหมาย/TH-TH" title="พระราชบัญญัติ/ประมวลกฎหมาย" id="46">พระราชบัญญัติ/ประมวลกฎหมาย</a></li><li><a href="https://www.parliament.go.th/view/105/พระราชกำหนด/TH-TH" title="พระราชกำหนด" id="47">พระราชกำหนด</a></li><li><a href="https://www.parliament.go.th/view/105/พระราชกฤษฎีกา/TH-TH" title="พระราชกฤษฎีกา" id="48">พระราชกฤษฎีกา</a></li><li><a href="https://www.parliament.go.th/view/105/กฎกระทรวง/TH-TH" title="กฎกระทรวง" id="49">กฎกระทรวง</a></ul></li><li><a href="https://www.parliament.go.th/view/105/ระบบติดตามเรื่องร้องเรียนของคณะกรรมาธิการ/TH-TH" title="ระบบติดตามเรื่องร้องเรียนของคณะกรรมาธิการ" id="96">ระบบติดตามเรื่องร้องเรียนของคณะกรรมาธิการ</a></li><li><a href="https://www.parliament.go.th/view/105/Link_หน่วยงานที่เกี่ยวข้อง/TH-TH" title="Link หน่วยงานที่เกี่ยวข้อง" id="50">Link หน่วยงานที่เกี่ยวข้อง</a></li><li><a href="https://www.parliament.go.th/view/105/ข่าวประชาสัมพันธ์/TH-TH" title="ข่าวประชาสัมพันธ์" id="52">ข่าวประชาสัมพันธ์</a></li><li><a href="https://www.parliament.go.th/view/105/ภาพข่าวประชาสัมพันธ์/TH-TH" title="ภาพข่าวประชาสัมพันธ์" id="53">ภาพข่าวประชาสัมพันธ์</a></li><li><a href="https://www.parliament.go.th/view/105/ข่าวเด่น/TH-TH" title="ข่าวเด่น" id="91">ข่าวเด่น</a></li><li><a href="https://www.parliament.go.th/view/105/คณะอนุกรรมาธิการ/TH-TH" title="คณะอนุกรรมาธิการ" id="63">คณะอนุกรรมาธิการ</a></li>            </ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- <style>
+@media screen and (min-width:768px) and (max-width:991px) {
+  
+#navbar-gradient-red #server_menu_new .button-open-ul ul{
+ display: block !important;
+}
+#navbar-gradient-red #server_menu_new .button-closed-ul ul{
+  display: none !important;
+}
+
+#navbar-gradient-red .server_menu_css #cssmenu ul li {
+    width: 100% !important;
+}
+#navbar-gradient-red #server_menu_new .button-open-ul ul li ul{
+  display: none;
+}
+
+#navbar-gradient-red #server_menu_new ul li.has-sub ul {
+  display: none !important;
+}
+}
+</style> -->
+<!-- script menu -->
+<!-- <script>
+  function toggleMenu() {
+    var cssMenu = document.getElementById("cssmenu");
+    if (cssMenu.classList.contains("button-open-ul")) {
+      // เมื่อเปิดแล้ว
+      cssMenu.classList.remove("button-open-ul");
+      cssMenu.classList.add("button-closed-ul");
+    } else {
+      // เมื่อปิด
+      cssMenu.classList.remove("button-closed-ul");
+      cssMenu.classList.add("button-open-ul");
+    }
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+            var button = document.querySelector('#navbar-gradient-red .server_menu_css #cssmenu > .button');
+            if (button) {
+                button.addEventListener('click', toggleMenu);
+            }
+        });
+</script> -->
+
+<script>
+  (function($) {
+    $.fn.menumaker = function(options) {
+      var cssmenu = $(this),
+        settings = $.extend({ format: "dropdown", sticky: false }, options);
+      return this.each(function() {
+        $(this).find(".button").on('click', function() {
+          $(this).toggleClass('menu-opened');
+          var mainmenu = $(this).next('ul');
+          if (mainmenu.hasClass('open')) {
+            mainmenu.slideToggle().removeClass('open');
+          } else {
+            mainmenu.slideToggle().addClass('open');
+            if (settings.format === "dropdown") { mainmenu.find('ul').show(); }
+          }
+        });
+        cssmenu.find('li ul').parent().addClass('has-sub');
+        multiTg = function() {
+          cssmenu.find(".has-sub").prepend('<span class="submenu-button"></span>');
+          cssmenu.find('.submenu-button').on('click', function() {
+            $(this).toggleClass('submenu-opened');
+            if ($(this).siblings('ul').hasClass('open')) {
+              $(this).siblings('ul').removeClass('open').slideToggle();
+            } else {
+              $(this).siblings('ul').addClass('open').slideToggle();
+            }
+          });
+        };
+        if (settings.format === 'multitoggle') multiTg();
+        else cssmenu.addClass('dropdown');
+        if (settings.sticky === true) cssmenu.css('position', 'fixed');
+        resizeFix = function() {
+          var mediasize = 1000;
+          if ($(window).width() > mediasize) { cssmenu.find('ul').show(); }
+          if ($(window).width() <= mediasize) { cssmenu.find('ul').hide().removeClass('open'); }
+        };
+        resizeFix();
+        return $(window).on('resize', resizeFix);
+      });
+    };
+  })(jQuery);
+
+  (function($) {
+    $(document).ready(function() { $("#cssmenu").menumaker({ format: "multitoggle" }); });
+  })(jQuery);
+  
+
+</script>
+<!-- script menu -->
+
+<script>
+  // Hamberger (768px ~ 1000px)
+  $("#cssmenu > .button").click(function() {
+    $("#cssmenu > ul").slideToggle(500);
+  });
+</script>
+</div>
+            <div id="row-one_col-one" ><style>
+.carousel-inner.vertical {
+  height: 100%; /*Note: set specific height here if not, there will be some issues with IE browser*/
+}
+.carousel-inner.vertical > .item {
+  -webkit-transition: .6s ease-in-out top;
+  -o-transition: .6s ease-in-out top;
+  transition: .6s ease-in-out top;
+}
+
+@media all and (transform-3d),
+(-webkit-transform-3d) {
+  .carousel-inner.vertical > .item {
+    -webkit-transition: -webkit-transform .6s ease-in-out;
+    -o-transition: -o-transform .6s ease-in-out;
+    transition: transform .6s ease-in-out;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    -webkit-perspective: 1000;
+    perspective: 1000;
+  }
+  .carousel-inner.vertical > .item.next,
+  .carousel-inner.vertical > .item.active.right {
+    -webkit-transform: translate3d(0, 33.33%, 0);
+    transform: translate3d(0, 33.33%, 0);
+    top: 0;
+  }
+  .carousel-inner.vertical > .item.prev,
+  .carousel-inner.vertical > .item.active.left {
+    -webkit-transform: translate3d(0, -33.33%, 0);
+    transform: translate3d(0, -33.33%, 0);
+    top: 0;
+  }
+  .carousel-inner.vertical > .item.next.left,
+  .carousel-inner.vertical > .item.prev.right,
+  .carousel-inner.vertical > .item.active {
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+    top: 0;
+  }
+}
+
+.carousel-inner.vertical > .active {
+  top: 0;
+}
+.carousel-inner.vertical > .next,
+.carousel-inner.vertical > .prev {
+  top: 0;
+  height: 100%;
+  width: auto;
+}
+.carousel-inner.vertical > .next {
+  left: 0;
+  top: 33.33%;
+  right:0;
+}
+.carousel-inner.vertical > .prev {
+  left: 0;
+  top: -33.33%;
+  right:0;
+}
+.carousel-inner.vertical > .next.left,
+.carousel-inner.vertical > .prev.right {
+  top: 0;
+}
+.carousel-inner.vertical > .active.left {
+  left: 0;
+  top: -33.33%;
+  right:0;
+}
+.carousel-inner.vertical > .active.right {
+  left: 0;
+  top: 33.33%;
+  right:0;
+}
+
+#carousel-pager .carousel-control.left {
+    bottom: initial;
+    width: 100%;
+}
+#carousel-pager .carousel-control.right {
+    top: initial;
+    width: 100%;
+}
+</style>
+
+        <div id="carousel-pager" class="carousel slide " data-ride="carousel" data-interval="1000">
+            <!-- Carousel items -->
+            <div class="carousel-inner vertical">
+
+                            <div class="active item">
+                   
+                   <a href="javascript:;" target="_blank" onclick="javascript:addcount_banner('/view/105/ข้อมูลการประชุมเฉพาะกรรมาธิการ/TH-TH','5','_BLANK','105');"><img style="height:auto;max-height:100%;width:auto;max-width:100%;" alt="ข้อมูลการประชุมเฉพาะกรรมาธิการ" src="https://www.parliament.go.th/assets/portals/105/banner/5.png" class="img-responsive" data-slide-to="0"></a>
+              </div>
+                    </div>
+        </div>
+
+<script>
+$('.carousel .vertical .item').each(function(){
+  var next = $(this).next();
+  var numpic = 1;
+  if (!next.length) {
+    next = $(this).siblings(':first');
+  }
+  next.children(':first-child').clone().appendTo($(this));
+  
+  for (var i=1;i<numpic;i++) {
+    next=next.next();
+    if (!next.length) {
+    	next = $(this).siblings(':first');
+  	}
+    
+    next.children(':first-child').clone().appendTo($(this));
+  }
+});
+
+function addcount_banner(url,id,target,pid){
+  $.ajax({
+    url: "https://www.parliament.go.th/banner_module/addclickbanner",
+    type:"POST",
+     data:{bannerid:id,portalid:pid
+               },
+    async:false,
+    dataType:"json",
+    success:function(data){
+      var device = "Android";
+      if(data.flag===true){
+        if (device == "iPhone") {
+          window.location = url;
+        } else {
+          window.open(url, target);
+        }
+      }else{
+                  alert('เกิดข้อผิดพลาด');
+              }
+    }
+  });
+}
+</script>
+</div>
+          </div>
+          <div class="col-lg-9 col-md-9 col-sm-12 col-xs-12">
+            <div class="row">
+              <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <div id="row-col-nine" ></div>
+              </div>
+            <div class="col-lg-9 col-md-9 col-sm-12 col-xs-12">
+              <div id="row-one_col-two" tabindex="-1" >คณะกรรมาธิการ &gt;&gt; คลังความรู้ &gt;&gt; บทความ<br />
+&nbsp;<!-- ปรับให้ใช้ได้กับแท็บในหน้าหลักสภาผู้แทนราษฎร -->
+<style>
+  .header-bg-mainview {
+    background: #933030;
+    width: 100%;
+    padding: 2rem;
+    text-align: center;
+    margin: 0px 0;
+  }
+  .header-title-mainview {
+    color: #fff;
+    font-size: 2.5rem;
+    width: 100%;
+    font-weight: 600;
+    letter-spacing: 2px;
+  }
+</style>
+<div class="tabnewsdata">
+<style type="text/css">
+  /* News list style 15 — all classes are prefixed with nl15- and scoped under .nl15 */
+  .nl15 .nl15-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .nl15 .nl15-row {
+    margin: 1em 0;
+  }
+  .nl15 .nl15-row-inner {
+    padding: 0 1em;
+  }
+  .nl15 .nl15-link {
+    display: flex;
+  }
+  .nl15 .nl15-title {
+    color: #333;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.5;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    margin-top: 0 !important;
+  }
+  .nl15 .nl15-date {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #707070;
+  }
+  .nl15 .nl15-date .fa {
+    color: #707070;
+    font-size: 16px;
+    line-height: 1;
+  }
+  .nl15 .nl15-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border: 2px solid #ffcac8;
+    border-radius: 50px;
+    font-size: 23px;
+    color: #000;
+    transition: 0.3s;
+  }
+  .nl15 .nl15-row:hover .nl15-icon {
+    background-color: #800000;
+    border: 2px solid #800000;
+  }
+  .nl15 .nl15-icon.fa-file-text-o:before {
+    padding-left: 2.5px;
+  }
+  .nl15 .nl15-row:hover .nl15-icon.fa-file-text-o {
+    color: white;
+  }
+  .nl15 .nl15-title:hover {
+    color: #820f0f;
+  }
+  .nl15 .nl15-text {
+    margin-left: 2rem;
+    align-self: center;
+  }
+  .nl15 .nl15-new {
+    float: right;
+    right: 10px;
+    padding: 7.5px;
+  }
+  .nl15 .nl15-line {
+    margin: 0;
+    border-bottom: 1px solid #c5c5c5;
+  }
+  .nl15 .nl15-empty {
+    padding: 2rem 1rem;
+    text-align: center;
+    font-size: 1.125rem;
+  }
+  @media (max-width: 767px) {
+    .nl15 .nl15-icon-wrap {
+      display: none;
+    }
+  }
+</style>
+
+<div id="imageload3011" class="imageload" style="display:none;text-align:center;">
+	<img id="loading-image" src="https://www.parliament.go.th/assets/images/loading.gif" alt="Loading...">
+</div>
+<div class="container nl15" id="news-style-323011" style="padding: 0;" aria-live="polite"></div>
+<script>
+
+	function displayData3011(page, data = allData3011) {
+		currentPage3011 = page;
+		try { sessionStorage.setItem('newsPage_' + window.location.pathname + '_3011', page); } catch(e) {}
+
+		// Calculate start and end indices for the current page
+		const startIndex = (currentPage3011 - 1) * itemsPerPage3011;
+		const endIndex   = startIndex + itemsPerPage3011;
+
+		// Get the data to display for the current page
+		const dataToDisplay = data.arrdata.slice(startIndex, endIndex);
+
+		// Display data in the container
+		let container = $("#news-style-323011");
+		container.empty(); // Clear previous data
+		let listNews = '';
+
+		dataToDisplay.forEach(function(item) {
+			const target = (item.NewWindow == 1) ? '_BLANK' : '_self';
+			const isNew  = item.dateToday <= item.dateplus1;
+			const href   = item.link ? String(item.link).replace(/"/g, '&quot;') : 'javascript:;';
+			const alt    = item.link_alt ? String(item.link_alt).replace(/"/g, '&quot;') : '';
+			const newTab = item.NewWindow == 1 ? ' <span class="nl15-sr">(เปิดในหน้าต่างใหม่)</span>' : '';
+
+			listNews += '<div class="row nl15-row">'
+				+ '<div class="nl15-row-inner">'
+				+ '<a class="nl15-link" href="' + href + '"'
+				+ (item.NewWindow == 1 ? ' rel="noopener"' : '')
+				+ ' title="' + alt + '"'
+				+ ' onclick="addclick_new(\'' + item.link + '\',' + item.NewsID + ',\'' + target + '\',' + item.PortalID + '); return false;">'
+				+ '<div class="nl15-icon-wrap">'
+				+   '<i class="fa fa-file-text-o nl15-icon" style="font-size: 2em;" aria-hidden="true"></i>'
+				+ '</div>'
+				+ '<div class="nl15-text">'
+				+   '<h5 class="nl15-title">' + item.Title + newTab + '</h5>'
+				+   '<p class="nl15-date"><i class="fa fa-calendar-o" aria-hidden="true"></i><span>' + item.datatring + '</span></p>'
+				+ '</div>'
+				+ '</a>'
+				+ '</div>';
+			if (isNew) {
+				listNews += '<div class="col-xs-1 nl15-new">'
+					+ '<img src="/assets/images/icon-new.svg" width="45px" alt="เนื้อหาใหม่">'
+					+ '</div>';
+			}
+			listNews += '</div>'
+				+ '<hr class="nl15-line">';
+		});
+
+		if (!listNews) {
+			container.html('<p class="nl15-empty">ไม่พบข้อมูลข่าว</p>');
+		} else {
+			container.html(listNews);
+		}
+
+		// Update pagination controls
+		updatePaginationControls3011(data.total);
+	}
+
+</script>
+        <div class='clearfix pb-20'></div>
+          <link rel="stylesheet" href="../assets/css/pagination_module.css">        <div id="paging_button"></div>
+<form action="https://msbis.parliament.go.th/ewtadmin/ewt/parliament_report/main_warehouse_dll.php" method="post" name="frmwh301" id="frmwh301" target="_blank">
+  <input name="aid" id="aid301" type="hidden" value="">
+  <input name="mid" id="mid301" type="hidden" value="">
+  <button type="submit" style="display:none;">Submit</button>
+</form>
+  <script>
+    let allData3011 		= []; // Variable to store all data
+    let currentPage3011 	= 1;
+    let itemsPerPage3011  = 10;
+    let langid3011 		= 1;
+    let catid3011			= '10';
+    let tagnews3011		= '';
+    let datenews3011  = '';
+    let stylenews3011 = '15';
+    let pagenews3011  = '10';
+    let langcode3011  = 'TH-TH';
+    let portal3011    = 105;
+    let showpage3011  = 1;
+    let yearNO3011    = '';
+    let meetType3011  = '';
+    let startdate_news3011  = '';
+
+    $(document).ready(function(e) {
+      try {
+        if (stylenews3011 === '15') {
+          var _storageKey3011 = 'newsPage_' + window.location.pathname + '_3011';
+          var _savedPage3011 = sessionStorage.getItem(_storageKey3011);
+          if (_savedPage3011) {
+            var _navEntry3011 = performance.getEntriesByType('navigation')[0];
+            var _isBack3011 = _navEntry3011              ? _navEntry3011.type === 'back_forward'
+              : performance.navigation.type === 2;
+            if (_isBack3011) {
+              currentPage3011 = parseInt(_savedPage3011);
+            }
+          }
+        }
+      } catch(e) {}
+      // Fetch all data initially
+      fetchAllData3011(currentPage3011,langid3011,catid3011,tagnews3011,datenews3011,stylenews3011,pagenews3011,itemsPerPage3011,langcode3011,portal3011,showpage3011,yearNO3011,meetType3011,startdate_news3011);
+
+    });
+
+    function fetchAllData3011(page,langid,catid,tagnews,datenews,stylenews,pagenews,pagesize,langcode,portal,showpage,yearno,meettype,startdate_news) {
+    // alert(pagenews);
+		$.ajax({
+			url:  "https://www.parliament.go.th/news_module/loadAllData?page=" + page,
+			dataType: "json",
+			method: "POST", // Use POST method
+			data: { 
+          langid: langid, 
+          catid: catid, 
+          tag: tagnews,
+          pub_date:datenews,
+          pagesize:pagesize,
+          pagenews:pagenews,
+          stylenews:stylenews,
+          langcode:langcode,
+          portal:portal,
+          showpage:showpage,
+          yearno:yearno,
+          meettype:meettype,
+          startdate_news:startdate_news
+        },
+        beforeSend: function(){
+            $('#imageload3011').show();
+        },
+        success: function(data) {
+            $('#imageload3011').hide();
+            // console.log(data);
+            allData3011 = data;
+            displayData3011(currentPage3011);
+        },error: function(xhr, error) {
+          console.log(xhr, error);
+          $('#imageload3011').hide();
+      }
+		});
+	}
+  
+  function updatePaginationControls3011(totalItems) {
+		const totalPages = Math.ceil(totalItems / itemsPerPage3011);
+		let pageLinks = "";
+		// Calculate the range of page links to display
+		const maxPageLinks = 10;
+		let startPage = 1; // Start from the first page initially
+
+		if (totalPages > maxPageLinks) {
+			// If there are more pages than maxPageLinks
+			if (currentPage3011 <= Math.floor(maxPageLinks / 2) + 1) {
+				// If currentPage is near the beginning
+				startPage = 1;
+			} else if (currentPage3011 >= totalPages - Math.floor(maxPageLinks / 2)) {
+				// If currentPage is near the end
+				startPage = totalPages - maxPageLinks + 1;
+			} else {
+				// If currentPage is in the middle
+				startPage = currentPage3011 - Math.floor(maxPageLinks / 2);
+			}
+		}
+
+		let endPage = Math.min(totalPages, startPage + maxPageLinks - 1);
+
+		// Add "First" page link
+		if (currentPage3011 > 1) {
+			pageLinks += "<div class='img_prv_nxt'><a href='#' onclick='displayData3011(1)'><img alt='หน้าแรก' src='/assets/images/icon/paging_first.png' /></a></div>";
+		}
+
+		// Add "Previous" page link
+		if (currentPage3011 > 1) {
+			pageLinks += "<div class='img_prv_nxt'><a href='#' onclick='displayData3011(" + (currentPage3011 - 1) + ")'><img alt='หน้าก่อนหน้า' src='/assets/images/icon/paging_prv.png' /></a></div>";
+		}
+
+
+		// Add numeric page links within the range
+		for (let i = startPage; i <= endPage; i++) {
+			if (i === currentPage3011) {
+				pageLinks += '<div id="page_selected">'+ i + '</div>';
+			} else {
+				pageLinks += "<div id='bgnexttwo'><a href='#' onclick='displayData3011(" + i + ")'>" + i + "</a></div>";
+			}
+		}
+
+		// Add "Next" page link
+		if (currentPage3011 < totalPages) {
+			pageLinks += "<div class='img_prv_nxt'><a href='#' onclick='displayData3011(" + (currentPage3011 + 1) + ")'><img alt='หน้าถัดไป' src='/assets/images/icon/paging_nxt.png' /></a></div>";
+		}
+
+		// Add "Last" page link
+		if (currentPage3011 < totalPages) {
+			pageLinks += "<div class='img_prv_nxt'><a href='#' onclick='displayData3011(" + totalPages + ")'><img alt='หน้าสุดท้าย' src='/assets/images/icon/paging_last.png' /></a></div>";
+		}
+
+		$("#paging_button").html(pageLinks);
+	}
+
+  function getQueryParams(url) {
+      var queryParams = {};
+      var queryString = url.split('?')[1]; // Get the part after '?'
+    
+      if (queryString) {
+          var pairs = queryString.split('&');
+          for (var i = 0; i < pairs.length; i++) {
+              var pair = pairs[i].split('=');
+              queryParams[pair[0]] = pair[1];
+          }
+      }
+
+      return queryParams;
+  }
+
+  function addclick_new(url, id, target, pid) {
+    if (url.startsWith("https://msbis.parliament.go.th")) {
+      var params = getQueryParams(url);
+      if ('fileid' in params) {
+        var a_id = params['fileid'];; 
+        var m_id = id; 
+        
+        // Set the form values
+        document.getElementById("aid301").value = a_id;
+        document.getElementById("mid301").value = m_id;
+
+        // Automatically submit the form on page load
+        document.getElementById("frmwh301").submit();
+      }else{
+        if (device == "iPhone") {
+          window.location = url;
+        } else {
+          window.open(url, target);
+        }
+      }
+    }else{
+
+      $.ajax({
+        url: "https://www.parliament.go.th/news_module/addclicknews",
+        type: "POST", data: { id: id, portalid: pid }, async: false, dataType: "json",
+        success: function(data) {
+          var device = "Android";
+          if (data.flag === true) {
+            if (device == "iPhone") {
+              window.location = url;
+            } else {
+              window.open(url, target);
+            }
+          } else {
+            alert("เกิดข้อผิดพลาด");
+          }
+        }
+      });
+    }
+  }
+  function showFileName(newsID, filename, fid, pid, lid) {
+    window.open('https://www.parliament.go.th/assets/portals/' + pid + '/news/' + newsID + '/' + filename);
+  }
+
+  function loadPageYearselect301(page) {
+    var currurl = $(location).attr('href');
+    var newUrl = new URL(currurl);
+
+    // Remove the 'page' parameter if it exists
+    if (newUrl.searchParams.has('page')) {
+        newUrl.searchParams.delete('page');
+    }
+
+    // Check if 'pmayear' is already in the URL
+    if (newUrl.searchParams.has('pmayear')) {
+        newUrl.searchParams.set('pmayear', page);
+    } else {
+        newUrl.searchParams.append('pmayear', page);
+    }
+
+    // Redirect to the new URL
+    window.location.href = newUrl.toString();
+    // alert(newUrl.toString());
+
+  }
+  </script>
+</div></div>
+            </div>
+            <div class="col-lg-3 col-md-3 col-sm-12 col-xs-12">
+              <div id="row-two-one" >
+<div class="all_banner">
+      <div class="row">
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" style="padding: 0.5em;">
+          <a href="javascript:;" onclick="javascript:addcount_banner('http://', '26', '_self', '105');" aria-label="คณะกรรมาธิการการกฎหมาย การยุติธรรมและสิทธิมนุษยชน">
+            <img style="height:auto;max-height:100%;width:auto;max-width:100%;" src="https://www.parliament.go.th//assets/portals/105/banner/26.png" alt="คณะกรรมาธิการการกฎหมาย การยุติธรรมและสิทธิมนุษยชน" title="คณะกรรมาธิการการกฎหมาย การยุติธรรมและสิทธิมนุษยชน" class="img-responsive banner-height-fit">
+          </a>
+        </div>
+                      <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" style="padding: 0.5em;">
+          <a href="javascript:;" onclick="javascript:addcount_banner('https://web.parliament.go.th/view/105/ระบบติดตามเรื่องร้องเรียนของคณะกรรมาธิการ/TH-TH', '28', '_self', '105');" aria-label="ระบบติดตามเรื่องร้องเรียนของคณะกรรมาธิการ">
+            <img style="height:auto;max-height:100%;width:auto;max-width:100%;" src="https://www.parliament.go.th//assets/portals/105/banner/28.png" alt="ระบบติดตามเรื่องร้องเรียนของคณะกรรมาธิการ" title="ระบบติดตามเรื่องร้องเรียนของคณะกรรมาธิการ" class="img-responsive banner-height-fit">
+          </a>
+        </div>
+                      <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" style="padding: 0.5em;">
+          <a href="javascript:;" onclick="javascript:addcount_banner('https://sites.google.com/view/infocommittee/infographic', '27', '_self', '105');" aria-label="ชุดความรู้เกี่ยวกับกรรมาธิการ">
+            <img style="height:auto;max-height:100%;width:auto;max-width:100%;" src="https://www.parliament.go.th//assets/portals/105/banner/27.jpg" alt="ชุดความรู้เกี่ยวกับกรรมาธิการ" title="ชุดความรู้เกี่ยวกับกรรมาธิการ" class="img-responsive banner-height-fit">
+          </a>
+        </div>
+                      <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" style="padding: 0.5em;">
+          <a href="javascript:;" onclick="javascript:addcount_banner('/view/105/Smart_book_คณะกรรมาธิการ/TH-TH', '10', '_BLANK', '105');" aria-label="Smart_book_คณะกรรมาธิการ">
+            <img style="height:auto;max-height:100%;width:auto;max-width:100%;" src="https://www.parliament.go.th//assets/portals/105/banner/10.png" alt="Smart_book_คณะกรรมาธิการ" title="Smart_book_คณะกรรมาธิการ" class="img-responsive banner-height-fit">
+          </a>
+        </div>
+                      <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" style="padding: 0.5em;">
+          <a href="javascript:;" onclick="javascript:addcount_banner('page_Facebook', '11', '_BLANK', '105');" aria-label="page_Facebook">
+            <img style="height:auto;max-height:100%;width:auto;max-width:100%;" src="https://www.parliament.go.th//assets/portals/105/banner/11.png" alt="page_Facebook" title="page_Facebook" class="img-responsive banner-height-fit">
+          </a>
+        </div>
+                      <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" style="padding: 0.5em;">
+          <a href="javascript:;" onclick="javascript:addcount_banner('https://lis.parliament.go.th', '13', '_BLANK', '105');" aria-label="ระบบสารสนเทศด้านนิติบัญญัติ">
+            <img style="height:auto;max-height:100%;width:auto;max-width:100%;" src="https://www.parliament.go.th//assets/portals/105/banner/13.png" alt="ระบบสารสนเทศด้านนิติบัญญัติ" title="ระบบสารสนเทศด้านนิติบัญญัติ" class="img-responsive banner-height-fit">
+          </a>
+        </div>
+                      <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" style="padding: 0.5em;">
+          <a href="javascript:;" onclick="javascript:addcount_banner('https://pis.parliament.go.th/', '15', '_BLANK', '105');" aria-label="ระบบสารสนเทศ ">
+            <img style="height:auto;max-height:100%;width:auto;max-width:100%;" src="https://www.parliament.go.th//assets/portals/105/banner/15.png" alt="ระบบสารสนเทศ " title="ระบบสารสนเทศ " class="img-responsive banner-height-fit">
+          </a>
+        </div>
+                      <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" style="padding: 0.5em;">
+          <a href="javascript:;" onclick="javascript:addcount_banner('https://edoc.parliament.go.th/Main.aspx', '14', '_BLANK', '105');" aria-label="ระบบบริหารจัดการเอกสารอิเล็กทรอนิกส์">
+            <img style="height:auto;max-height:100%;width:auto;max-width:100%;" src="https://www.parliament.go.th//assets/portals/105/banner/14.png" alt="ระบบบริหารจัดการเอกสารอิเล็กทรอนิกส์" title="ระบบบริหารจัดการเอกสารอิเล็กทรอนิกส์" class="img-responsive banner-height-fit">
+          </a>
+        </div>
+          </div>
+  </div>
+
+<script type="text/javascript">
+  function addcount_banner(url, id, target, pid) {
+    $.ajax({
+      url: "https://www.parliament.go.th/banner_module/addclickbanner",
+      type: "POST", async: false, dataType: "json",
+      data: { bannerid: id, portalid: pid },
+      success: function(data) {
+        var device = "Android";
+        if (data.flag === true) {
+          if (device == "iPhone") {
+            window.location = url;
+          } else {
+            window.open(url, target);
+          }
+        } else {
+          alert('เกิดข้อผิดพลาด');
+        }
+      }
+    });
+  }
+</script></div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div id="row-col-12-one" ></div>
+          </div>
+        </div>
+      </div>
+
+    <div id="row-one-bg">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-3 col-md-3 col-sm-12 col-xs-12">
+            <div id="server_counter" ><p class="footer-font text-white mt-3" style="margin: 15px 0; font-family: 'Kanit'; text-align: center;">
+  จำนวนผู้เข้าชมเว็บไซต์ <span class="title-sitemap ml-3">112,013</span>
+  <br>(ตั้งแต่ปี พ.ศ. 2566)
+</p></div>
+          </div>
+          <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+            <div id="server_pane1" ></div>
+          </div>
+          <div class="col-lg-3 col-md-3 col-sm-12 col-xs-12">
+            <div id="server_pane2" ></div>
+          </div>
+        </div>
+        </div>
+        </div>
+
+    <div id="row-default_pane">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div id="default_pane" ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="pt-20 pb-20" id="footer">
+  <div class="container-fluid">
+    <div class="container">
+      <div class="row mt-5 mb-5">
+        <div class="col-md-12" style="text-align: center;">
+          <img src="https://www.parliament.go.th/assets/portals/1/images/Theme/g-logo.png" alt="g-logo" width="84px" height="84px">
+        </div>
+        <div class="col-lg-6 col-md-6 col-xs-12 footer-detail" style="padding: 15px 0px;">
+          <div style="width: fit-content; margin: auto;">
+            <p class="text-white fs-sitemap footer-font" style="padding-bottom: 10px;">คณะกรรมาธิการการกฎหมาย การยุติธรรมและสิทธิมนุษยชน</p>
+            <p class="text-white fs-sitemap footer-font" style="padding-bottom: 10px;">
+              สำนักงานเลขาธิการสภาผู้แทนราษฎร <br>1111 ถ.สามเสน แขวงถนนนครไชยศรี เขตดุสิต กรุงเทพฯ 10300
+            </p>
+          </div>
+        </div>
+        <div class="col-lg-6 col-md-6 col-xs-12 footer-detail" style="padding: 15px 0px;">
+          <div style="width: fit-content; margin: auto;text-align: left;">
+            <p class="text-white fs-sitemap footer-font" style="padding-bottom: 10px;">
+              <img width="24" height="24" style="filter: invert(1);" src="https://img.icons8.com/ios-glyphs/30/000000/phone--v1.png" alt="phone--v1"/> : 0 2242 5900 ต่อ 6321
+            </p>
+            <div class="bg-sharethis" style="display: flex;">
+                <p class="text-white fs-sitemap footer-font" style="padding-bottom: 10px;">
+                <img width="24" height="24" style="filter: invert(1);" src="https://img.icons8.com/ios-glyphs/30/facebook-new.png" alt="facebook-Share"/> : 
+                </p>
+                <div class="st-custom-button" style="margin-left: 5px; cursor: pointer;" data-network="facebook" > Share </div>
+            </div>
+            <p class="bg-sitemap text-white text-center p-2 mt-3" style="display: flex; gap: 6px;">
+              <img width="24" height="24" style="filter: invert(1);" src="https://img.icons8.com/material-rounded/24/000000/marker.png" alt="marker"/>  :  <a href="https://goo.gl/maps/J4ksiRAxocW1rpGb7" target="_blank">ดูแผนที่คณะกรรมาธิการ</a>
+            </p>
+          </div>
+        </div>
+        <div class="col-lg-12 col-md-12 col-xs-12 footer-detail" style="border-top: 1px solid #fff;padding: 15px 0px;">
+          <div class="row">
+            <div class="col-lg-12 col-md-12 col-xs-12 footer-detail text-left">
+            <div style="width: fit-content; margin: auto;">
+              <p class="text-white fs-sitemap footer-font" style="padding-bottom: 10px;">© สงวนลิขสิทธิ์โดย สํานักงานเลขาธิการสภาผู้แทนราษฎร</p>
+              </div>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<div id="sitemap-bg" style="background-color: #820f0f; padding: 15px 0;">
+  <style type="text/css">
+    #sitemap-bg { display: none; }
+    #sitemap-bg #server_sitemap a { color: white; text-decoration: none; }
+    #sitemap-bg #server_sitemap a:hover, #sitemap-bg #server_sitemap a:hover .link { color: #efe498 !important; }
+    #sitemap-bg #server_sitemap .title-sitemap { color: white; font-family: 'Kanit_SemiBold'; font-size: 24px; }
+    #sitemap-bg #server_sitemap .sub-sitemap { color: white; font-family: 'Kanit', sans-serif; font-size: 18px; }
+    #sitemap-bg #server_sitemap .menu-sitemap { color: white; margin-left: 5px; display: inline-block; font-size: 15px; }
+    @media (max-width: 991px) { #sitemap-bg #server_sitemap { width: fit-content; margin: auto; } }
+  </style>
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+        <div id="server_sitemap" ><!-- <link href='/assets/css/sitemap_.css' rel='stylesheet' type='text/css' /> -->
+
+<div class="clearfix"></div>
+
+<!-- Sitemap -->
+<div class="col-md-4 mb-4" style="padding: 0px 10px 0px 10px;"><a href="https://www.parliament.go.th/view/105/หน้าที่และอำนาจ/TH-TH"><p class="title-sitemap link mb-4" style="color: #ffffff; background-color: #821f18;">หน้าที่และอำนาจ</p></a></div><div class="col-md-4 mb-4" style="padding: 0px 10px 0px 10px;"><a href="https://www.parliament.go.th/view/105/รายนามกรรมาธิการ/TH-TH"><p class="title-sitemap link mb-4" style="color: #ffffff; background-color: #821f18;">รายนามกรรมาธิการ</p></a></div><div class="col-md-4 mb-4" style="padding: 0px 10px 0px 10px;"><p class="title-sitemap mb-4" style="color: #ffffff; background-color: #821f18;">ฝ่ายเลขานุการ</p><a href="https://www.parliament.go.th/view/105/หน้าที่และความรับผิดชอบ/TH-TH"><p class="sub-sitemap link mb-4" style="color: #ffffff; background-color: #821f18;">● หน้าที่และความรับผิดชอบ</p></a><a href="https://www.parliament.go.th/view/105/รายนามฝ่ายเลขานุการ/TH-TH"><p class="sub-sitemap link mb-4" style="color: #ffffff; background-color: #821f18;">● รายนามฝ่ายเลขานุการ</p></a></div><div class="col-md-4 mb-4" style="padding: 0px 10px 0px 10px;"><a href="https://www.parliament.go.th/view/105/การเปิดเผยรายงานการดำเนินงานตามรัฐธรรมนูญ_มาตรา_129_วรรค_6/TH-TH"><p class="title-sitemap link mb-4" style="color: #ffffff; background-color: #821f18;">รายงานของคณะกรรมาธิการ</p></a></div><div class="col-md-4 mb-4" style="padding: 0px 10px 0px 10px;"><p class="title-sitemap mb-4" style="color: #ffffff; background-color: #821f18;">คลังความรู้</p><a href="https://www.parliament.go.th/view/105/บทความ/TH-TH"><p class="sub-sitemap link mb-4" style="color: #ffffff; background-color: #821f18;">● บทความ</p></a><a href="https://www.parliament.go.th/view/105/รายงานการศึกษาทางวิชาการ/TH-TH"><p class="sub-sitemap link mb-4" style="color: #ffffff; background-color: #821f18;">● รายงานการศึกษาทางวิชาการ</p></a></div><div class="col-md-4 mb-4" style="padding: 0px 10px 0px 10px;"><p class="title-sitemap mb-4" style="color: #ffffff; background-color: #821f18;">กฎหมายที่เกี่ยวข้อง</p><a href="https://www.parliament.go.th/view/105/รัฐธรรมนญูแห่งราชอาณาจักรไทย/TH-TH"><p class="sub-sitemap link mb-4" style="color: #ffffff; background-color: #821f18;">● รัฐธรรมนญูแห่งราชอาณาจักรไทย</p></a><a href="https://www.parliament.go.th/view/105/พระราชบัญญัติประกอบรัฐธรรมนูญ/TH-TH"><p class="sub-sitemap link mb-4" style="color: #ffffff; background-color: #821f18;">● พระราชบัญญัติประกอบรัฐธรรมนูญ</p></a><a href="https://www.parliament.go.th/view/105/พระราชบัญญัติและประมวลกฎหมาย/TH-TH"><p class="sub-sitemap link mb-4" style="color: #ffffff; background-color: #821f18;">● พระราชบัญญัติ/ประมวลกฎหมาย</p></a><a href="https://www.parliament.go.th/view/105/พระราชกำหนด/TH-TH"><p class="sub-sitemap link mb-4" style="color: #ffffff; background-color: #821f18;">● พระราชกำหนด</p></a><a href="https://www.parliament.go.th/view/105/พระราชกฤษฎีกา/TH-TH"><p class="sub-sitemap link mb-4" style="color: #ffffff; background-color: #821f18;">● พระราชกฤษฎีกา</p></a><a href="https://www.parliament.go.th/view/105/กฎกระทรวง/TH-TH"><p class="sub-sitemap link mb-4" style="color: #ffffff; background-color: #821f18;">● กฎกระทรวง</p></a></div><div class="col-md-4 mb-4" style="padding: 0px 10px 0px 10px;"><a href="https://www.parliament.go.th/view/105/ระบบติดตามเรื่องร้องเรียนของคณะกรรมาธิการ/TH-TH"><p class="title-sitemap link mb-4" style="color: #ffffff; background-color: #821f18;">ระบบติดตามเรื่องร้องเรียนของคณะกรรมาธิการ</p></a></div><div class="col-md-4 mb-4" style="padding: 0px 10px 0px 10px;"><a href="https://www.parliament.go.th/view/105/Link_หน่วยงานที่เกี่ยวข้อง/TH-TH"><p class="title-sitemap link mb-4" style="color: #ffffff; background-color: #821f18;">Link หน่วยงานที่เกี่ยวข้อง</p></a></div><div class="col-md-4 mb-4" style="padding: 0px 10px 0px 10px;"><a href="https://www.parliament.go.th/view/105/ข่าวประชาสัมพันธ์/TH-TH"><p class="title-sitemap link mb-4" style="color: #ffffff; background-color: #821f18;">ข่าวประชาสัมพันธ์</p></a></div><div class="col-md-4 mb-4" style="padding: 0px 10px 0px 10px;"><a href="https://www.parliament.go.th/view/105/ภาพข่าวประชาสัมพันธ์/TH-TH"><p class="title-sitemap link mb-4" style="color: #ffffff; background-color: #821f18;">ภาพข่าวประชาสัมพันธ์</p></a></div><div class="col-md-4 mb-4" style="padding: 0px 10px 0px 10px;"><a href="https://www.parliament.go.th/view/105/ข่าวเด่น/TH-TH"><p class="title-sitemap link mb-4" style="color: #ffffff; background-color: #821f18;">ข่าวเด่น</p></a></div><div class="col-md-4 mb-4" style="padding: 0px 10px 0px 10px;"><a href="https://www.parliament.go.th/view/105/คณะอนุกรรมาธิการ/TH-TH"><p class="title-sitemap link mb-4" style="color: #ffffff; background-color: #821f18;">คณะอนุกรรมาธิการ</p></a></div><br />
+<!-- End Sitemap -->
+
+<style type="text/css">
+  #server_sitemap {
+    padding-bottom: 30px;
+  }
+  p.title-sitemap.mb-4 {
+    color: #ffffff !important;
+    background-color: #821f18 !important;
+    font-size: 20px;
+    font-family: "Kanit_SemiBold";
+    text-align: left;
+  }
+  p.title-sitemap.link.mb-4 {
+      color: #ffffff !important;
+      background-color: #821f18;
+      font-size: 20px;
+      font-family: "Kanit_SemiBold";
+      text-align: left;
+  }
+  p.sub-sitemap.mb-4 {
+    color: #ffffff !important;
+    background-color: #821f18 !important;
+    font-size: 16px;
+    font-family: "Kanit";
+    text-align: left;
+  }
+  .footer-font > span.title-sitemap{
+    background-color: transparent;
+    color: #ffffff !important;
+  }
+  .title-sitemap,.sub-sitemap{
+    color: #ffffff !important;
+    background-color: #821f18;
+  }
+</style>
+
+<div class="clearfix">&nbsp;</div>
+
+<script type="text/javascript">
+  $('.foot-site ul li').each(function(i) {
+    if ($(this).hasClass("topic-sitemap") == false) {
+      $(this).addClass("subsitemap");
+    }
+  });
+</script></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="text/javascript" src="https://platform-api.sharethis.com/js/sharethis.js#property=64ec48af0352c00019d167a8&product=sop" async="async"></script>  
+<script type="text/javascript">
+    function toggleSitemap() {
+      var getStartPosition = function() {
+        if (window.innerWidth <= 767) { return 70; }
+        else if (window.innerWidth >= 768 && window.innerWidth < 992) { return 70; }
+        else if (window.innerWidth >= 992 && window.innerWidth < 1001) { return 70; }
+        else if (window.innerWidth >= 1001 && window.innerWidth < 1200) { return 120; }
+        else { return 70; }
+      }
+      var startTop = getStartPosition();
+      $("#sitemap-bg").slideToggle(1000);
+      $('html, body').animate({
+        scrollTop: $("#sitemap-bg").offset().top + $('window').height() - startTop
+      }, 1000);
+    }
+    function toggleForDisabled() {
+      var getStartPosition = function() {
+        if (window.innerWidth <= 767) { return 70; }
+        else if (window.innerWidth >= 768 && window.innerWidth < 992) { return 70; }
+        else if (window.innerWidth >= 992 && window.innerWidth < 1001) { return 70; }
+        else if (window.innerWidth >= 1001 && window.innerWidth < 1200) { return 120; }
+        else { return 70; }
+      }
+      var startTop = getStartPosition();
+      $('html, body').animate({
+        scrollTop: $("#MainContent").offset().top + $('window').height() - startTop
+      }, 1000);
+    }
+  </script>
+</div>
+
+<script type="text/javascript">
+  // FIX RED MENU
+  window.onscroll    = function() { onPageScroll(); };
+  window.onresize    = function() { onPageResize(); };
+  var originalWidth  = $(window).width();
+  var navbarElement  = $("#navbar-gradient-red");
+  var contentElement = $("#MainContent");
+  var navbarPosition = navbarElement.offset().top;
+  var topPosition    = navbarPosition;
+  if ($(window).width() < 768) {
+    navbarElement.css({ "top": "50px" });
+    navbarElement.addClass("sticky");
+    contentElement.css({ "padding-top": "50px", "background-color": "#acaaaa" });
+  }
+  function onPageScroll() {
+    if ($(window).width() >= 768) {
+      if ($(window).scrollTop() >= topPosition) {
+        navbarElement.addClass("sticky");
+        contentElement.addClass("MainContent_smooth");
+        if ($(window).width() >= 768 && $(window).width() <= 1000) {
+          $("#sitelink_home").css({ "top": "0px" });
+        }
+      } else {
+        navbarElement.removeClass("sticky");
+        contentElement.removeClass("MainContent_smooth");
+        if ($(window).width() >= 768) { contentElement.css({ "top": "50px" }); }
+        if ($(window).width() >= 768 && $(window).width() <= 1000) {
+          $("#sitelink_home").css({ "top": "50px" });
+        }
+        if ($(window).width() > 1000) {
+          $("#sitelink_home").css({ "top": "unset" });
+        }
+      }
+    } else {
+      var mobilePosition = Math.floor(-Math.abs($(window).scrollTop()) + 50);
+      mobilePosition = (mobilePosition < 0) ? 0 : mobilePosition;
+      navbarElement.css("top", mobilePosition);
+    }
+  }
+  function onPageResize() {
+    // FIX HOME BUTTON
+    if ($(window).width() > 1000) {
+      $("#sitelink_home").css({ "top": "unset" });
+      $("#sitelink_home").css({ "bottom": "unset" });
+    } else {
+      $("#sitelink_home").css({ "top": "unset" });
+      $("#sitelink_home").css({ "bottom": "0px" });
+    }
+    // FIX TOP POSITION
+    if ($(window).width() < 768) { topPosition = 0; navbarElement.addClass("sticky"); contentElement.css({ "padding-top": "50px", "background-color": "#acaaaa" }); }
+    else { topPosition = (originalWidth >= 768)? navbarPosition: navbarPosition + 50; contentElement.css({ "padding-top": "0px", "background-color": "#ffffff" }); }
+    // FIX STICKY NAVBAR
+    if ($(window).width() >= 768 && $(window).scrollTop() < topPosition) {
+      navbarElement.removeClass("sticky");
+      contentElement.removeClass("MainContent_smooth");
+    }
+  }
+</script>         </div>
+        
+        </div>
+        <div id="bottom_content"></div>  
+    </div>
+    
+     
+</div>
+<!-- Google Tag Manager (noscript) -->
+<!-- <noscript>
+    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MVJ6G9W" height="0" width="0" style="display:none;visibility:hidden"></iframe>
+</noscript> -->
+<!-- End Google Tag Manager (noscript) -->
+<script>
+
+    
+    
+    function enterpressalert(e, input){
+            var phrase  =   $("#phrase").val();
+            var code = (e.keyCode ? e.keyCode : e.which);
+            var chCode = ('charCode' in e) ? e.charCode : e.keyCode;
+
+            if(code == 13 || chCode == 13) { //Enter keycode
+                 e.preventDefault();
+                 search_module();  //call function
+                 return false;
+            }
+    } 
+
+    function enterpressalertmb(e, input){
+            var code = (e.keyCode ? e.keyCode : e.which);
+            var chCode = ('charCode' in e) ? e.charCode : e.keyCode;
+
+            if(code == 13 || chCode == 13) { //Enter keycode
+                 e.preventDefault();
+                 search_modulemobile();  //call function
+                 return false;
+            }
+    } 
+
+    //$("#search_form").find('.form-control').attr("onClick","search_module()");
+    $("#search_form").find('.form-control').attr("onKeyPress","enterpressalert(event, this)");
+    $("#search_form").find('.form-control').attr("id","searchtextbox");
+    $("#search_formmb").find('.form-control').attr("onKeyPress","enterpressalertmb(event, this)");
+    $("#search_formmb").find('.form-control').attr("id","searchtextboxmobile");
+    function getSiteEng() {
+        window.location="https://www.parliament.go.th/view/105/หน้าหลัก/EN-US";
+
+    }
+    
+    function getSiteThai() {
+        //alert('test');
+        var lang = 'TH-TH';
+        if(lang !="TH-TH"){
+            window.location="https://www.parliament.go.th/";
+        }
+      
+
+    }
+    function getSiteEng() {
+        //alert('test');
+       var lang = 'TH-TH';
+        if(lang !="EN-US"){
+            window.location="https://www.parliament.go.th/";
+        }
+      
+
+    }
+    
+    function search_module () {
+
+        window.location="https://www.parliament.go.th/view/"+$('#portal').val()+"/search_result/"+$('#searchtextbox').val()+"/contents/TH-TH";
+      
+    } 
+    
+    function search_modulemobile () {
+
+        window.location="https://www.parliament.go.th/view/"+$('#portal').val()+"/search_result/"+$('#searchtextboxmobile').val()+"/contents/TH-TH";
+
+    } 
+    
+        
+    
+
+    function commaSeparateNumber(val) {
+        while (/(d+)(d{3})/.test(val.toString())) {
+            val = val.toString().replace(/(d)(?=(ddd)+(?!d))/g, "$1,");
+        }
+        return val;
+    }
+
+</script>
+
+<!-- Start Open Web Analytics Tracker -->
+<script>
+
+</script>
+<!-- End Open Web Analytics Code -->
+<script>
+        $(function(){
+            jQuery('#searchtextbox').keydown(function (event) {
+                var keypressed = event.keyCode || event.which;
+                if (keypressed == 13) {
+                    search_module();
+                }
+            })
+
+            $("a").removeClass("active");
+            $('#40').attr('class','active');
+
+            $('a.drop').bind('click', function(event) {
+                var $anchor = $(this);
+                $('html, body').stop().animate({
+                    scrollTop: $($anchor.attr('href')).offset().top
+                }, 1000, 'easeInOutExpo');
+                event.preventDefault();
+            });
+
+            $(".dmtop").click(function() {
+              $("html, body").animate({ scrollTop: 0 }, "slow");
+              return false;
+            });
+            
+
+           
+        });
+
+    </script>     
+</body>
+</html>
+
+

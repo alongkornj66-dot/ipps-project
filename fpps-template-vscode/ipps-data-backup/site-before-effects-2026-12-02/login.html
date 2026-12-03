@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>เข้าสู่ระบบ | สถาบันนโยบายศึกษา</title>
+<meta name="robots" content="noindex">
+<!--#include file="partials/head.html" -->
+</head>
+<body data-page="login">
+<!--#include file="partials/header.html" -->
+<main id="main-content" class="auth">
+  <div class="auth-card">
+    <h1>เข้าสู่ระบบสมาชิก</h1>
+    <p class="lead">เข้าสู่ระบบเพื่อดาวน์โหลดเอกสาร สิ่งพิมพ์ และสื่อการศึกษา</p>
+    <div data-login-msg></div>
+    <form class="form" data-login-form novalidate>
+      <div class="field"><label class="field__label" for="l-email">อีเมล</label><input class="field__input" id="l-email" name="email" type="email" autocomplete="email" required><span class="field__error">กรุณากรอกอีเมลให้ถูกต้อง</span></div>
+      <div class="field"><label class="field__label" for="l-pw">รหัสผ่าน</label><div class="pw-wrap"><input class="field__input" id="l-pw" name="password" type="password" autocomplete="current-password" required></div><span class="field__error">กรุณากรอกรหัสผ่าน</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <label class="check"><input type="checkbox" name="remember"> <span>จดจำการเข้าสู่ระบบ</span></label>
+        <a href="forgot-password.html">ลืมรหัสผ่าน?</a>
+      </div>
+      <button class="btn btn--primary btn--lg btn--block" type="submit"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-log-in"></use></svg> เข้าสู่ระบบ</button>
+    </form>
+    <p class="auth-alt">ยังไม่เป็นสมาชิก? <a href="register.html" data-register-link>สมัครสมาชิกฟรี</a></p>
+    <div class="notice" style="margin-top:22px"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-info"></use></svg><p>หน้านี้เป็น<strong>ต้นแบบ</strong>: ข้อมูลบัญชีเก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น ระบบจริงต้องทำฝั่งเซิร์ฟเวอร์</p></div>
+  </div>
+</main>
+<!--#include file="partials/footer.html" -->
+<script type="module" src="assets/js/pages/member.js"></script>
+</body>
+</html>

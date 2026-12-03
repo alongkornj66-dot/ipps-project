@@ -1,0 +1,120 @@
+// Content detail page: content.html?id=n1234567890
+import '../shell.js';
+import { $, esc, icon, data, params, thDate, itemUrl, catOf, fail, setMeta, uniq, isHidden, newsletterHidden, pictureBox, CAT_ICON, SECTION_ICON, TH_MONTHS } from '../core.js';
+import { reveal } from '../ui.js';
+import { card, sideItem } from '../render.js';
+import { currentUser } from '../auth.js';
+
+const art = $('[data-article]');
+const id = params().get('id');
+
+try {
+  if (!id) throw new Error('missing id');
+  const [it, items, tax] = await Promise.all([data.item(id).catch(() => null), data.items(), data.taxonomy()]);
+  if (!it || isHidden(it.cat)) {
+    art.innerHTML = `<div class="empty">${icon('alert')}<h1 style="font-size:1.4rem">ไม่พบเนื้อหาที่ต้องการ</h1><p>ลิงก์อาจไม่ถูกต้อง หรือเนื้อหาถูกย้ายแล้ว</p><a class="btn btn--primary" href="search.html">ค้นหาเนื้อหา</a></div>`;
+  } else {
+    const c = catOf(tax, it.cat);
+    const sec = tax.sections[it.section] || { th: '', page: 'index.html' };
+    const secUrl = it.section === 'about' ? 'about.html' : sec.page;
+    if (it.section === 'english') art.setAttribute('lang', 'en');
+    const navKey = { activities: 'about', radio: 'publications' }[it.section] || it.section; // menu that holds this section
+    document.querySelector(`.nav-item[data-nav-key="${navKey}"] > .nav-link`)?.classList.add('is-current');
+
+    // hero + breadcrumb
+    $('[data-hero-cat]').href = c.url;
+    $('[data-hero-cat]').innerHTML = `${icon(CAT_ICON[it.cat] || SECTION_ICON[it.section] || 'file-text')} <span>${esc(c.th)}</span>`;
+    $('[data-hero-title]').textContent = sec.th;
+    if (it.thumb) $('[data-hero-bg]').style.backgroundImage = `url('${it.thumb}')`;
+    const short = it.title.length > 60 ? it.title.slice(0, 60) + '…' : it.title;
+    $('[data-crumbs]').innerHTML = `<li><a href="index.html">หน้าแรก</a></li><li><a href="${esc(secUrl)}">${esc(sec.th)}</a></li>${c.url !== secUrl ? `<li><a href="${esc(c.url)}">${esc(c.th)}</a></li>` : ''}<li aria-current="page">${esc(short)}</li>`;
+    setMeta({ title: it.title, description: it.excerpt });
+
+    // previous / next in the same category (list is newest first)
+    const same = items.filter((x) => x.cat === it.cat);
+    const k = same.findIndex((x) => x.id === it.id);
+    const newer = k > 0 ? same[k - 1] : null;
+    const older = k >= 0 && k < same.length - 1 ? same[k + 1] : null;
+    const minutes = Math.max(1, Math.round((it.words || 0) / 1100));
+    const shareText = esc(it.title);
+    const entry = items.find((x) => x.id === it.id);
+    // the same article can be in a second category (see uniq() in core.js): show both category chips
+    const isTwin = (x) => !!entry?.g && x.g === entry.g;
+    const inCats = [it.cat, ...new Set(items.filter((x) => isTwin(x) && x.cat !== it.cat).map((x) => x.cat))];
+    const others = uniq(same.filter((x) => x.id !== it.id && !isTwin(x)));
+    // newsletter issues this article was published in: "2563-12" → ฉบับเดือนธันวาคม 2563
+    const inIssues = newsletterHidden ? [] : (it.issues || []).map((iid) => { const [y, m] = iid.split('-').map(Number); return { id: iid, title: `ฉบับเดือน${TH_MONTHS[m - 1]} ${y}` }; });
+
+    const files = (it.attachments || []).map((a) => {
+      const isPdf = a.type === 'pdf';
+      return `<div class="attach">
+        <span class="attach__icon">${esc(a.type.toUpperCase())}</span>
+        <span class="attach__name">${esc(a.name)}<small>${a.local ? 'ไฟล์ในระบบ' : 'ไฟล์บนเว็บไซต์เดิม'}${isPdf && a.local ? ' · อ่านออนไลน์ได้' : ''}</small></span>
+        <span class="attach__actions">
+          ${isPdf && a.local ? `<a class="btn btn--outline btn--sm" href="flipbook.html?file=${encodeURIComponent(a.url)}&amp;title=${encodeURIComponent(it.title)}&amp;back=${encodeURIComponent(location.pathname + location.search)}">${icon('book-open')} อ่าน e-Book</a>` : ''}
+          <a class="btn btn--primary btn--sm" href="${esc(a.url)}" data-download data-title="${esc(it.title)}" data-id="${esc(it.id)}">${icon('download')} ดาวน์โหลด</a>
+        </span></div>`;
+    }).join('');
+
+    art.innerHTML = `
+      <header class="article__head">
+        ${inCats.map((slug) => { const x = catOf(tax, slug); return `<a class="chip" href="${esc(x.url)}">${icon(CAT_ICON[slug] || 'file-text')} ${esc(x.th)}</a>`; }).join(' ')}
+        <h1 class="article__title">${esc(it.title)}</h1>
+        <div class="article__meta">
+          ${it.date ? `<span class="meta-item">${icon('calendar')} ${thDate(it.date)}</span>` : ''}
+          ${it.author ? `<span class="meta-item">${icon('user')} ${esc(it.author)}</span>` : ''}
+          <span class="meta-item">${icon('clock')} อ่านประมาณ ${minutes} นาที</span>
+        </div>
+      </header>
+      <div class="share-bar no-print">
+        <span class="share-bar__label">แชร์</span>
+        <a class="share-btn share-btn--fb" href="#" data-share="facebook" data-text="${shareText}" aria-label="แชร์ไปยัง Facebook">${icon('facebook')}</a>
+        <a class="share-btn share-btn--line" href="#" data-share="line" data-text="${shareText}" aria-label="แชร์ไปยัง LINE">${icon('line')}</a>
+        <a class="share-btn share-btn--x" href="#" data-share="x" data-text="${shareText}" aria-label="แชร์ไปยัง X">${icon('x-brand')}</a>
+        <button class="share-btn share-btn--copy" type="button" data-copy-link aria-label="คัดลอกลิงก์">${icon('link')}</button>
+        <button class="share-btn share-btn--print" type="button" data-print aria-label="พิมพ์หน้านี้">${icon('printer')}</button>
+      </div>
+      <div class="prose">${it.html || '<p class="muted">ไม่มีเนื้อหา</p>'}</div>
+      ${files ? `<section class="attach-box" aria-labelledby="att-h"><h2 id="att-h">${icon('file-text')} เอกสารแนบ</h2>${files}
+        ${!currentUser() ? `<p class="muted" style="margin:10px 0 0;font-size:.92rem">${icon('lock')} การดาวน์โหลดสำหรับสมาชิก <a href="register.html?redirect=${encodeURIComponent(location.pathname + location.search)}">สมัครสมาชิกฟรี</a></p>` : ''}</section>` : ''}
+      ${inIssues.length ? `<p class="no-print" style="margin-top:28px">${icon('newspaper')} เผยแพร่ในจดหมายข่าว ${inIssues.map((x) => `<a class="chip chip--gold" href="issue.html?id=${x.id}">${esc(x.title)}</a>`).join(' ')}</p>` : ''}
+      ${it.oldUrl ? `<p class="muted no-print" style="font-size:.88rem;margin-top:22px">ต้นฉบับบนเว็บไซต์เดิม: <a href="${esc(it.oldUrl)}" target="_blank" rel="noopener">${esc(it.oldUrl.replace('https://', ''))}</a></p>` : ''}
+      <nav class="post-nav no-print" aria-label="เรื่องอื่นในหมวด">
+        ${older ? `<a href="${itemUrl(older)}"><small>${icon('chevron-left')} เรื่องก่อนหน้า</small><strong>${esc(older.title)}</strong></a>` : '<span></span>'}
+        ${newer ? `<a class="next" href="${itemUrl(newer)}"><small>เรื่องถัดไป ${icon('chevron-right')}</small><strong>${esc(newer.title)}</strong></a>` : '<span></span>'}
+      </nav>`;
+
+    // a small book cover opens the large cover, as the old site's "enlarge" pop-up did
+    if (entry?.thumbBig) art.querySelectorAll('.prose img').forEach((im) => { if (im.getAttribute('src') === entry.thumb) im.dataset.full = entry.thumbBig; });
+
+    // an article without its own picture: the real page it was published on, with a caption saying which page it is
+    const pageBox = () => {
+      if (!entry?.page || entry.thumb) return '';
+      const [y, m] = (entry.pageOf || '').split('-').map(Number);
+      const issue = entry.pageOf ? `จดหมายข่าวฉบับเดือน${TH_MONTHS[m - 1]} ${y}` : '';
+      const caption = !issue ? 'หน้าของเรื่องนี้บนเว็บไซต์เดิม'
+        : it.section === 'english' ? `${issue} ซึ่งลงเรื่องของเดือนเดียวกันเป็นภาษาไทย`
+          : `${entry.pageNo > 1 ? `หน้า ${entry.pageNo} ` : 'หน้าแรก'}ของ${issue}`;
+      const link = issue ? `href="issue.html?id=${esc(entry.pageOf)}"` : `href="${esc(it.oldUrl || itemUrl(it))}" target="_blank" rel="noopener"`;
+      return `<figure class="side-box page-figure" lang="th"><h2>${issue ? 'หน้าจดหมายข่าว' : 'หน้าเว็บไซต์เดิม'}</h2>
+        <a ${link} aria-label="${esc(caption)}">${pictureBox(entry)}</a><figcaption>${esc(caption)}</figcaption></figure>`;
+    };
+
+    // aside: page picture, latest in category, categories in this section, member call-to-action
+    const secCats = Object.values(tax.cats).filter((x) => x.section === it.section && x.count);
+    $('[data-aside]').innerHTML = `${pageBox()}
+      <div class="side-box"><h2>ล่าสุดใน${esc(c.th)}</h2><ul class="side-list">${others.slice(0, 5).map((x) => sideItem(x, tax)).join('')}</ul></div>
+      ${secCats.length > 1 ? `<div class="side-box"><h2>หมวด${esc(sec.th)}</h2><div style="display:flex;flex-wrap:wrap;gap:8px">${secCats.map((x) => `<a class="chip" href="${esc(x.url)}"${x.slug === it.cat ? ' aria-current="true"' : ''}>${esc(x.th)} (${x.count.toLocaleString('th-TH')})</a>`).join('')}${it.section === 'newsletter' ? '<a class="chip" href="newsletter-archive.html">ฉบับย้อนหลัง</a>' : ''}</div></div>` : ''}
+      ${!currentUser() ? `<div class="side-box" style="background:var(--brand-700);color:#fff;border:0"><h2 style="color:#fff;border-color:var(--sun-300)">สมัครสมาชิกฟรี</h2><p style="font-size:.95rem">ดาวน์โหลดจดหมายข่าว เอกสาร และสื่อการศึกษาได้ทันที พร้อมดูประวัติการดาวน์โหลดย้อนหลัง</p><a class="btn btn--gold btn--block" href="register.html?redirect=${encodeURIComponent(location.pathname + location.search)}">${icon('user-plus')} สมัครสมาชิก</a></div>` : ''}`;
+
+    // related
+    const rel = [...others.filter((x) => x.thumb), ...others.filter((x) => !x.thumb && x.page)].slice(0, 3);
+    if (rel.length) {
+      $('[data-related]').innerHTML = rel.map((x) => card(x, tax, { showCat: false })).join('');
+      $('[data-related-wrap]').hidden = false;
+    }
+    reveal();
+  }
+} catch (err) {
+  fail(art, err);
+}

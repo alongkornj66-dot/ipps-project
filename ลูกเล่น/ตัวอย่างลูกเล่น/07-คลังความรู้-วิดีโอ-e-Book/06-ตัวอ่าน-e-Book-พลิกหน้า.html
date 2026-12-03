@@ -1,0 +1,410 @@
+  <html>
+  <head>
+	<meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+   
+    <!-- viewport -->
+    <meta content="width=device-width,initial-scale=1" name="viewport">
+       
+    <!-- title -->
+    <title>committee</title>        
+        
+    <!-- add css style -->
+    <link type="text/css" href="https://www.parliament.go.th/assets/jquery_flipbook/css/style.css" rel="stylesheet">
+	<link type="text/css" rel="stylesheet" href="http://fonts.googleapis.com/css?family=Play:400,700">
+    <link type="text/css" href="https://www.parliament.go.th/assets/jquery_flipbook/css/font-awesome.min.css" rel="stylesheet">
+    
+    <!-- add js code -->
+	<script src="https://www.parliament.go.th/assets/jquery_flipbook/js/jquery.js"></script>
+    <script src="https://www.parliament.go.th/assets/jquery_flipbook/js/jquery_no_conflict.js"></script>
+    <script src="https://www.parliament.go.th/assets/jquery_flipbook/js/turn.js"></script>              
+    <script src="https://www.parliament.go.th/assets/jquery_flipbook/js/wait.js"></script>
+    <script src="https://www.parliament.go.th/assets/jquery_flipbook/js/jquery.mousewheel.js"></script>
+	<script src="https://www.parliament.go.th/assets/jquery_flipbook/js/jquery.fullscreen.js"></script>
+    <script src="https://www.parliament.go.th/assets/jquery_flipbook/js/jquery.address-1.6.min.js"></script>
+	<script src="https://www.parliament.go.th/assets/jquery_flipbook/js/pdf.js"></script>
+	<script src="https://www.parliament.go.th/assets/jquery_flipbook/js/onload.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@9"></script>
+
+	<style>
+    html, body {
+        margin: 0;
+        padding: 0;
+		overflow:auto !important;
+    }
+    .rate {
+        display: inline-block;
+        margin: 0;
+        padding: 0;
+        border: none;
+    }
+
+    input.ratescore {
+        display: none;
+    }
+
+    label.ratescore {
+        float: right;
+        font-size: 0;
+        color: #d9d9d9;
+    }
+
+    label.ratescore:before {
+        content: "\f005";
+        font-family: FontAwesome;
+        font-size: 40px;
+    }
+
+    label.ratescore:hover,
+    label.ratescore:hover ~ label {
+        color: #fcd000;
+        transition: 0.2s;
+    }
+
+    input:checked ~ label {
+     color: #ccac00;
+    }
+
+    input:checked ~ label:hover,
+    input:checked ~ label:hover ~ label {
+        color: #fcd000;
+        transition: 0.2s;
+    }
+    </style> 
+      
+  </head> 
+<body>
+  
+<script>
+function addclick_ebook(url,id,target,pid,type){
+    $.ajax({
+        url: "https://www.parliament.go.th/ebook/addclickebook",
+        type:"POST",
+            data:{id:id,portalid:pid,type:type,
+            csrf_senate: ''
+                },
+        async:false,
+        dataType:"json",
+        success:function(data){
+                var device = "other";
+            if(data.flag===true){
+                if(device=="iPhone"){
+                    window.location=url;
+                }else{
+                    window.open(url,target) 
+                }
+
+            }else{
+                alert('เกิดข้อผิดพลาด');
+            }
+        }
+    });
+}
+function submitrateservice($score){
+  $("#score").val($score);
+}
+function addclick_download(url,id,target,pid,type){
+    Swal.fire({
+        title: '<strong>กรุณาให้คะแนนความพึงพอใจ</strong>',
+        icon: 'info',
+        width: 600,
+        html:
+            '<div class="row justify-content-center">   ' +           
+            '<fieldset class="rate">' +
+            '<input type="hidden" name="score" id="score" class="form-control">            '+
+                '<input class="ratescore rate2-star" id="rate2-star5" type="radio" name="rate2" value="5" onClick="submitrateservice(5);" />' +
+                '<label class="ratescore" for="rate2-star5" title="Awesome">5</label>' +
+                '<input class="ratescore rate2-star" id="rate2-star4" type="radio" name="rate2" value="4" onClick="submitrateservice(4);" />' +
+                '<label class="ratescore" for="rate2-star4" title="Very good">4</label>' +
+                '<input class="ratescore rate2-star" id="rate2-star3" type="radio" name="rate2" value="3" onClick="submitrateservice(3);" />' +
+                '<label class="ratescore" for="rate2-star3" title="Satisfactory">3</label>' +
+                '<input class="ratescore rate2-star" id="rate2-star2" type="radio" name="rate2" value="2" onClick="submitrateservice(2);" />' +
+                '<label class="ratescore" for="rate2-star2" title="Bad">2</label>' +
+                '<input class="ratescore rate2-star" id="rate2-star1" type="radio" name="rate2" value="1" onClick="submitrateservice(1);" />' +
+                '<label class="ratescore" for="rate2-star1" title="Awful">1</label>' +
+              '</fieldset>' +
+              '<br /><textarea id="msgComment" name="msgComment" rows="7" class="form-control form-control-main" placeholder="เขียนข้อเสนอแนะ" style="width:80%"></textarea>' +
+            '</div>',
+        showCloseButton: true,
+        showCancelButton: true,
+        focusConfirm: false,
+        confirmButtonText:
+            '<i class="fa fa-thumbs-up"></i> ส่งข้อมูล',
+        // confirmButtonAriaLabel: 'Thumbs up, great!',
+        cancelButtonText:
+            'ปิดหน้าจอ'
+    //   cancelButtonAriaLabel: 'Thumbs down'
+    }).then((result) => {            
+        var rateval =  $("#score").val();     
+        var comment =  $("#msgComment").val();  
+        // alert(rateval);
+        if (result.value) {      
+            $.ajax({
+                url: "https://www.parliament.go.th/ebook/addclickloadebook",
+                type:"POST",
+                    data:{id:id,portalid:pid,type:type,score:rateval,ment:comment,lang:1,
+                    csrf_senate: ''
+                        },
+                async:false,
+                dataType:"json",
+                success:function(data){
+                    var device = "other";
+                    if(data.flag===true){
+                        if(device=="iPhone"){
+                            window.location=url;
+                        }else{
+                            window.open(url,target) 
+                        }
+
+                    }else{
+                        alert('เกิดข้อผิดพลาด');
+                    }
+                }
+            });
+        }
+    })
+}
+</script>	
+
+<!-- begin flipbook  -->
+<div id="fb5-ajax" data-cat="committee" data-template="true">			
+
+    <!-- BACKGROUND FLIPBOOK -->
+	<div class="fb5-bcg-book"></div>  
+	
+	<!-- BEGIN PRELOADER -->
+    <div class="fb5-preloader"></div>
+    <!-- END PRELOADER -->
+        
+    <!-- BEGIN STRUCTURE HTML FLIPBOOK -->      
+    <div class="fb5" id="fb5">      
+        
+        <!-- CONFIGURATION BOOK -->
+        <section id="config">
+          <ul>
+            <li key="page_width">918</li>               <!-- width for page -->
+            <li key="page_height">1298</li>             <!-- height for page -->
+            <li key="gotopage_width">25</li>            <!-- width for field input goto page -->
+            <li key="zoom_double_click">1</li>          <!-- value zoom after double click -->
+            <li key="zoom_step">0.06</li>				<!-- zoom step ( if click icon zoomIn or zoomOut -->
+            <li key="toolbar_visible">true</li>			<!-- enabled/disabled toolbar -->
+            <li key="tooltip_visible">true</li>			<!-- enabled/disabled tooltip for icon -->
+            <li key="deeplinking_enabled">true</li>   	<!-- enabled/disabled deeplinking -->  
+            <li key="lazy_loading_pages">false</li>		<!-- enabled/disabled lazy loading for pages in flipbook -->
+            <li key="lazy_loading_thumbs">false</li>	<!-- enabled/disabled lazdy loading for thumbs -->
+            <li key="double_click_enabled">true</li> 	<!-- enabled/disabled double click mouse for flipbook -->                 
+            <li key="rtl">false</li>					<!-- enabled/disabled 'right to left' for eastern countries -->
+            <li key="pdf_url">/assets/portals/101/files/คำสั่งสภา ที่ 53-2567 ลว_15 ต_ค,67.pdf</li>		    <!-- pathway to a pdf file ( the file will be read live ) -->
+            <li key="pdf_scale">2</li>					<!-- to live a pdf file (if you want to have a strong zoom - increase the value) -->
+            <li key="page_mode">auto</li>               <!-- value to 'single', 'double', or 'auto' -->
+            <li key="sound_sheet"></li>                 <!-- sound for sheet -->
+         </ul> 
+        </section>
+                      
+        <!-- BEGIN BACK BUTTON -->
+        <a href="https://www.parliament.go.th/" id="fb5-button-back" style="display:none">&lt; www.senate.go.th </a>
+        <!-- END BACK BUTTON -->                        
+      
+        <!-- BEGIN CONTAINER BOOK -->
+        <div id="fb5-container-book">
+     
+            <!-- BEGIN deep linking -->  
+            <section id="fb5-deeplinking">
+              <ul>
+                  <li data-address="page1" data-page="1"></li>
+              </ul>
+            </section>
+            <!-- END deep linking -->  
+                
+            <!-- BEGIN ABOUT -->
+            <section id="fb5-about">
+            </section>
+            <!-- END ABOUT -->
+            
+            
+            <!-- BEGIN LINKS -->
+            <section id="links">
+            
+                   
+           
+            </section>     
+            <!-- END LINKS -->                         
+                                      
+    
+            <!-- BEGIN PAGES -->
+            <div id="fb5-book">                       
+                                     
+                        <!-- begin page 1 -->          
+                        <div data-background-image="pages/1.jpg">          
+                               
+                                     <!-- container page book --> 
+                                     <div class="fb5-cont-page-book">
+                                     
+                                            <!-- gradient for page -->
+                                            <div class="fb5-gradient-page"></div>                
+                                         
+                                            <!-- PDF.js --> 
+                                            <canvas id="canv1"></canvas>                                                               
+                                           
+                                            <!-- description for page --> 
+                                            <div class="fb5-page-book">
+                                                             
+                                            </div> 
+                                                      
+                                     
+                                      </div>
+                                      <!-- end container page book --> 
+                      
+               
+                          </div>
+                         <!-- end page 1 -->                    
+                        
+                          
+            </div>
+            <!-- END PAGES -->
+            
+        </div>
+        <!-- END CONTAINER BOOK -->
+    
+        <!-- BEGIN FOOTER -->
+        <div id="fb5-footer">
+        
+            <div class="fb5-bcg-tools"></div>
+            
+            
+             
+            <a id="fb5-logo" target="_blank" href="https://www.parliament.go.th/" target="_blank">
+                <img alt="" src="https://www.parliament.go.th/assets/images/logo-small.png" style="width: 150px;">
+                 
+            </a>
+            
+            <div class="fb5-menu" id="fb5-center">
+                <ul>
+                
+                    <!-- icon_home -->
+                    <li>
+                        <a title="show home page" class="fb5-home"><i class="fa fa-home"></i></a>
+                    </li>
+                                    
+                    
+                    <!-- icon download -->
+                    <li>
+                        <a title="download pdf" class="fb5-download" href='javascript:;' onclick="javascript:addclick_ebook('/assets/portals/101/files/คำสั่งสภา ที่ 53-2567 ลว_15 ต_ค,67.pdf','1916','_blank','101',1);"><i class="fa fa-download"></i></a>
+                    </li>
+                                
+                            
+                    <!-- icon arrow left -->
+                    <li>
+                        <a title="prev page" class="fb5-arrow-left"><i class="fa fa-chevron-left"></i>
+    </a>
+                    </li>
+                                    
+                    
+                      <!-- icon arrow right -->
+                    <li>
+                        <a title="next page" class="fb5-arrow-right"><i class="fa fa-chevron-right"></i>
+    </a>
+                    </li>
+                                    
+                    
+                    <!-- icon_zoom_in -->                     
+                    <li>
+                        <a title="zoom in" class="fb5-zoom-in"><i class="fa fa-search-plus"></i></a>
+                    </li>
+                                                
+                               
+                    
+                    <!-- icon_zoom_out -->                 
+                    <li>
+                        <a title="zoom out" class="fb5-zoom-out"><i class="fa fa-search-minus"></i></a>
+                    </li>
+                                    
+                    
+                     <!-- icon_zoom_auto -->
+                    <li>
+                        <a title="zoom auto" class="fb5-zoom-auto"><i class="fa fa-search"></i></a>
+                    </li>
+                                    
+                               
+                    <!-- icon_allpages -->
+                    <li>
+                        <a title="show all pages" class="fb5-show-all"><i class="fa fa-list"></i></a>
+                    </li>
+                                                    
+                    
+                    <!-- icon fullscreen -->                 
+                    <li>
+                        <a title="full/normal screen" class="fb5-fullscreen"><i class="fa fa-expand"></i></a>
+                    </li>
+                                    
+                  
+                     <!-- icon single page -->                 
+                     <li>
+                        <a href="https://www.parliament.go.th/ebook/flipbook/1916/1/101?single=1" title="single page" class="fb5-home"><i class="fa fa-file"></i></a>
+                    </li>
+                          
+                </ul>
+            </div>
+            
+            <div class="fb5-menu" id="fb5-right">
+                <ul>              
+                    <!-- icon page manager -->                 
+                    <li class="fb5-goto">
+                        <label for="fb5-page-number" id="fb5-label-page-number"></label>
+                        <input type="text" id="fb5-page-number" style="width: 25px;"> 
+                        <span id="fb5-page-number-two"></span>
+                        
+                    </li>                
+                </ul>
+            </div>
+            
+            
+        
+        </div>
+        <!-- END FOOTER -->
+     
+        <!-- BEGIN ALL PAGES -->
+        <div id="fb5-all-pages" class="fb5-overlay">
+    
+          <section class="fb5-container-pages">
+    
+            <div id="fb5-menu-holder">
+    
+                <ul id="fb5-slider">       	 
+                                            
+                                             <!-- thumb 1 -->
+                                             <li class="1">
+                                                  <img alt="" data-src="https://www.parliament.go.th/ebook/flipbook/1916/1/pages/1_.jpg">
+                                              
+                                             </li>
+                                           
+                                                     
+    
+                </ul>
+            
+            </div>
+    
+        </section>
+    
+       </div>
+        <!-- END ALL PAGES -->           
+        
+        <!-- BEGIN SOUND FOR SHEET  -->
+        <audio preload="auto" id="sound_sheet"></audio>  
+        <!-- END SOUND FOR SHEET -->
+        
+        <!-- BEGIN CLOSE LIGHTBOX  -->
+        <div id="fb5-close-lightbox">
+         <i class="fa fa-times pull-right"></i>
+        </div>  
+        <!-- END CLOSE LIGHTBOX -->
+    
+    
+    </div>
+    <!-- END STRUCTURE HTML FLIPBOOK -->
+
+     
+</div>
+<!-- end flipbook -->                                                                                             
+
+</body>
+</html>

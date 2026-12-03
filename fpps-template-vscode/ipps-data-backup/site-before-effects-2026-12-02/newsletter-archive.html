@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>จดหมายข่าวฉบับย้อนหลัง | สถาบันนโยบายศึกษา</title>
+<meta name="description" content="จดหมายข่าวรายเดือน ปฏิรูปการเมือง-กระจายอำนาจ ฉบับย้อนหลังทั้งหมด แยกตามปี พร้อมฉบับ e-Book">
+<!--#include file="partials/head.html" -->
+</head>
+<body data-page="archive" data-nav="newsletter">
+<!--#include file="partials/header.html" -->
+<main id="main-content">
+  <section class="page-hero">
+    <div class="container"><div class="page-hero__inner">
+      <span class="page-hero__eyebrow"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-archive"></use></svg> จดหมายข่าว</span>
+      <h1 class="page-hero__title">ฉบับย้อนหลัง</h1>
+      <p class="page-hero__lead" data-archive-lead>จดหมายข่าวรายเดือน "ปฏิรูปการเมือง-กระจายอำนาจ" ทุกฉบับ</p>
+    </div></div>
+    <nav class="crumbs" aria-label="เส้นทางนำทาง"><div class="container"><ol><li><a href="index.html">หน้าแรก</a></li><li><a href="newsletter.html">จดหมายข่าว</a></li><li aria-current="page">ฉบับย้อนหลัง</li></ol></div></nav>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="ebook-h">
+    <div class="container">
+      <div class="sec-head"><h2 class="sec-title" id="ebook-h">อ่านแบบ e-Book</h2><p class="sec-sub">ฉบับที่มีไฟล์ PDF เปิดอ่านแบบพลิกหน้าได้ทันที สมาชิกดาวน์โหลดไฟล์ได้</p></div>
+      <div data-ebooks><div class="skeleton" style="height:360px"></div></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="all-h">
+    <div class="container">
+      <div class="sec-head sec-head--split"><h2 class="sec-title" id="all-h">ทุกฉบับ แยกตามปี</h2><span class="sec-en" lang="en">All issues</span></div>
+      <div class="year-chips" style="margin-top:20px" role="group" aria-label="เลือกปี" data-years></div>
+      <p class="result-count" data-count aria-live="polite"></p>
+      <div class="issue-grid" data-issue-grid></div>
+    </div>
+  </section>
+</main>
+<!--#include file="partials/footer.html" -->
+<script type="module" src="assets/js/pages/issues.js"></script>
+</body>
+</html>

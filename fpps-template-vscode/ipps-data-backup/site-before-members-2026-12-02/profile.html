@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>โปรไฟล์สมาชิก | สถาบันนโยบายศึกษา</title>
+<meta name="robots" content="noindex">
+<!--#include file="partials/head.html" -->
+</head>
+<body data-page="profile">
+<!--#include file="partials/header.html" -->
+<main id="main-content">
+  <section class="page-hero page-hero--compact">
+    <div class="container"><div class="page-hero__inner">
+      <span class="page-hero__eyebrow"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-user"></use></svg> สมาชิก</span>
+      <h1 class="page-hero__title" data-hello>โปรไฟล์สมาชิก</h1>
+    </div></div>
+    <nav class="crumbs" aria-label="เส้นทางนำทาง"><div class="container"><ol><li><a href="index.html">หน้าแรก</a></li><li aria-current="page">โปรไฟล์สมาชิก</li></ol></div></nav>
+  </section>
+  <section class="section">
+    <div class="container profile">
+      <div class="profile__nav" role="tablist" aria-label="เมนูสมาชิก" data-profile-tabs>
+        <button type="button" role="tab" id="t-info" aria-controls="p-info" aria-selected="true" data-tab="info"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-user"></use></svg> ข้อมูลส่วนตัว</button>
+        <button type="button" role="tab" id="t-password" aria-controls="p-password" aria-selected="false" data-tab="password"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-key"></use></svg> เปลี่ยนรหัสผ่าน</button>
+        <button type="button" role="tab" id="t-downloads" aria-controls="p-downloads" aria-selected="false" data-tab="downloads"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-history"></use></svg> ประวัติการดาวน์โหลด</button>
+        <button type="button" data-logout><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-log-out"></use></svg> ออกจากระบบ</button>
+      </div>
+      <div>
+        <div class="profile__panel" role="tabpanel" id="p-info" aria-labelledby="t-info" data-panel="info"></div>
+        <div class="profile__panel" role="tabpanel" id="p-password" aria-labelledby="t-password" data-panel="password" hidden></div>
+        <div class="profile__panel" role="tabpanel" id="p-downloads" aria-labelledby="t-downloads" data-panel="downloads" hidden></div>
+      </div>
+    </div>
+  </section>
+</main>
+<!--#include file="partials/footer.html" -->
+<script type="module" src="assets/js/pages/member.js"></script>
+</body>
+</html>

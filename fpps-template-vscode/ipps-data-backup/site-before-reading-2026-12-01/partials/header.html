@@ -1,0 +1,135 @@
+<a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>
+
+<!-- Utility bar: accessibility tools, share, language, search -->
+<div class="topbar" data-topbar>
+  <div class="container topbar__inner">
+    <button class="tb-btn topbar__toggle" type="button" aria-expanded="false" aria-controls="tb-tools" data-topbar-toggle>
+      <svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-accessibility"></use></svg> เครื่องมือช่วยการเข้าถึง
+    </button>
+    <div class="topbar__tools" id="tb-tools">
+
+      <div class="tb-group" role="group" aria-label="รูปแบบสี">
+        <span class="tb-label" aria-hidden="true">รูปแบบสี</span>
+        <button class="tb-dot tb-dot--normal" type="button" data-theme-set="normal" aria-pressed="true" title="สีปกติ">ก<span class="sr-only"> สีปกติ</span></button>
+        <button class="tb-dot tb-dot--dark" type="button" data-theme-set="dark" aria-pressed="false" title="ตัวอักษรขาว พื้นดำ">ก<span class="sr-only"> ตัวอักษรขาว พื้นดำ</span></button>
+        <button class="tb-dot tb-dot--yellow" type="button" data-theme-set="yellow" aria-pressed="false" title="ตัวอักษรเหลือง พื้นดำ">ก<span class="sr-only"> ตัวอักษรเหลือง พื้นดำ</span></button>
+      </div>
+
+      <div class="tb-group" role="group" aria-label="ขนาดตัวอักษร">
+        <span class="tb-label" aria-hidden="true">ขนาดตัวอักษร</span>
+        <button class="tb-dot tb-dot--font" type="button" data-fs-step="-1" title="ลดขนาดตัวอักษร">-ก<span class="sr-only"> ลดขนาดตัวอักษร</span></button>
+        <button class="tb-dot tb-dot--font" type="button" data-fs-step="0" title="ขนาดตัวอักษรปกติ">ก<span class="sr-only"> ขนาดตัวอักษรปกติ</span></button>
+        <button class="tb-dot tb-dot--font" type="button" data-fs-step="1" title="เพิ่มขนาดตัวอักษร">+ก<span class="sr-only"> เพิ่มขนาดตัวอักษร</span></button>
+      </div>
+
+      <div class="tb-group">
+        <button class="tb-icon" type="button" data-share="facebook" title="แชร์หน้านี้ไปยัง Facebook" aria-label="แชร์หน้านี้ไปยัง Facebook"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-facebook"></use></svg></button>
+        <button class="tb-icon" type="button" data-share="line" title="แชร์หน้านี้ไปยัง LINE" aria-label="แชร์หน้านี้ไปยัง LINE"><svg class="ic" aria-hidden="true" style="width:24px;height:24px"><use href="assets/img/icons.svg#i-line"></use></svg></button>
+      </div>
+
+      <div class="tb-lang" data-lang>
+        <button class="tb-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="lang-menu" data-lang-toggle>
+          <svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-languages"></use></svg> Language
+        </button>
+        <div class="tb-menu" id="lang-menu" hidden>
+          <a href="index.html" lang="th" data-lang-th>ภาษาไทย</a>
+          <a href="english.html" lang="en" data-lang-en>English</a>
+        </div>
+      </div>
+
+      <button class="tb-btn" type="button" data-copy-link><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-link"></use></svg> คัดลอกลิงก์</button>
+
+      <form class="tb-search" action="search.html" role="search">
+        <label class="sr-only" for="tb-q">ค้นหาในเว็บไซต์</label>
+        <input id="tb-q" name="q" type="search" placeholder="ค้นหาบทความ สิ่งพิมพ์..." autocomplete="off">
+        <button type="submit" aria-label="ค้นหา"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-search"></use></svg></button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- IPPS banner — the same artwork as www.fpps.or.th (assets/img/ipps-banner.jpg).
+     The three links on its left (IPPS in last year / Contact us / Site map) stay clickable like on the old site.
+     Hidden on phones, where the menu bar shows the logo instead. -->
+<div class="brand-banner">
+  <div class="brand-banner__inner">
+    <a class="brand-banner__home" href="index.html"><img src="assets/img/ipps-banner.jpg" width="1349" height="210" alt="สถาบันนโยบายศึกษา Institute of Public Policy Studies (IPPS) — กลับหน้าแรก"></a>
+    <a class="brand-banner__spot" style="--n:0" href="ipps-last-year.html" aria-label="IPPS in last year"></a>
+    <a class="brand-banner__spot" style="--n:1" href="contact.html" aria-label="Contact us — ติดต่อเรา"></a>
+    <a class="brand-banner__spot" style="--n:2" href="sitemap.html" aria-label="Site map — ผังเว็บไซต์"></a>
+  </div>
+</div>
+
+<!-- Main navigation (menu items follow the SRS sitemap: REQ-MENU-01…05).
+     The mobile drawer is built from this list by shell.js, so edit menus here only. -->
+<header class="site-header" data-header>
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html" aria-label="สถาบันนโยบายศึกษา — หน้าแรก">
+      <span class="brand__emblem"><img src="assets/img/ipps-emblem.gif" alt="" width="46" height="46"></span>
+      <span class="brand__text"><span class="brand__th">สถาบันนโยบายศึกษา</span><span class="brand__en">Institute of Public Policy Studies</span></span>
+    </a>
+
+    <nav class="main-nav" aria-label="เมนูหลัก">
+      <ul class="nav-list" data-nav-list>
+        <li class="nav-item has-drop" data-nav-key="about">
+          <button class="nav-link" type="button" aria-expanded="false" aria-controls="drop-about">เกี่ยวกับ IPPS <svg class="ic nav-caret" aria-hidden="true"><use href="assets/img/icons.svg#i-chevron-down"></use></svg></button>
+          <div class="nav-drop" id="drop-about">
+            <a href="about.html">เกี่ยวกับสถาบัน</a>
+            <a href="ipps-last-year.html">IPPS in last year</a>
+            <a href="links.html">เว็บไซต์แนะนำ</a>
+            <a href="activities.html">กิจกรรม</a>
+          </div>
+        </li>
+        <li class="nav-item has-drop" data-nav-key="newsletter">
+          <button class="nav-link" type="button" aria-expanded="false" aria-controls="drop-newsletter">จดหมายข่าว <svg class="ic nav-caret" aria-hidden="true"><use href="assets/img/icons.svg#i-chevron-down"></use></svg></button>
+          <div class="nav-drop" id="drop-newsletter">
+            <a href="newsletter.html">จดหมายข่าวทั้งหมด</a>
+            <a href="newsletter.html?cat=from-ipps">จากสถาบันนโยบายศึกษา</a>
+            <a href="newsletter.html?cat=democracy">ติดตามประชาธิปไตย</a>
+            <a href="newsletter-archive.html">ฉบับย้อนหลัง</a>
+          </div>
+        </li>
+        <li class="nav-item has-drop" data-nav-key="articles">
+          <button class="nav-link" type="button" aria-expanded="false" aria-controls="drop-articles">บทความ <svg class="ic nav-caret" aria-hidden="true"><use href="assets/img/icons.svg#i-chevron-down"></use></svg></button>
+          <div class="nav-drop" id="drop-articles">
+            <a href="articles.html">บทความทั้งหมด</a>
+            <a href="articles.html?cat=social-reform">ปฏิรูปสังคม</a>
+            <a href="articles.html?cat=political-reform">ปฏิรูปการเมือง</a>
+            <a href="articles.html?cat=qa">ปุจฉา-วิสัชนา</a>
+            <a href="articles.html?cat=article">บทความทั่วไป</a>
+          </div>
+        </li>
+        <li class="nav-item has-drop" data-nav-key="publications">
+          <button class="nav-link" type="button" aria-expanded="false" aria-controls="drop-publications">สิ่งพิมพ์ <svg class="ic nav-caret" aria-hidden="true"><use href="assets/img/icons.svg#i-chevron-down"></use></svg></button>
+          <div class="nav-drop" id="drop-publications">
+            <a href="publications.html">สิ่งพิมพ์ทั้งหมด</a>
+            <a href="publications.html?cat=books">สิ่งพิมพ์ของสถาบัน</a>
+            <a href="publications.html?cat=educational-media">สื่อการศึกษา</a>
+            <a href="publications.html?cat=recommended-media">แนะนำสื่อความรู้</a>
+            <a href="videos.html">วิดีโอ</a>
+            <a href="radio.html">รายการวิทยุ</a>
+          </div>
+        </li>
+        <li class="nav-item" data-nav-key="contact"><a class="nav-link" href="contact.html">ติดต่อเรา</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <div class="member" data-member>
+        <a class="hdr-btn" href="login.html" data-member-login><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-user"></use></svg> <span>เข้าสู่ระบบ</span></a>
+      </div>
+      <a class="hdr-search" href="search.html" aria-label="ค้นหา"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-search"></use></svg></a>
+      <a class="hdr-home" href="index.html" title="หน้าแรก" aria-label="หน้าแรก"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-home"></use></svg></a>
+      <button class="nav-toggle" type="button" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="drawer" data-drawer-open><svg class="ic" aria-hidden="true" style="width:26px;height:26px"><use href="assets/img/icons.svg#i-menu"></use></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" data-drawer>
+  <div class="drawer__backdrop" data-drawer-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="เมนูหลัก" tabindex="-1">
+    <div class="drawer__head"><span>เมนูหลัก</span><button class="btn-icon" type="button" data-drawer-close aria-label="ปิดเมนู"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-x"></use></svg></button></div>
+    <ul class="drawer__nav" data-drawer-nav></ul>
+    <div class="drawer__foot" data-drawer-foot></div>
+  </div>
+</div>

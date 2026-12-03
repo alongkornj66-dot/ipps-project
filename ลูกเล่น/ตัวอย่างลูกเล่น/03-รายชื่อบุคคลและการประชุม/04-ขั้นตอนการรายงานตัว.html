@@ -1,0 +1,1290 @@
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="RkbznG33-mciaRNFB89otvRaz15EK6fuVC09mB6GXnU">
+    <link rel="shortcut icon" href="https://www.parliament.go.th/assets/images/icon/favicon.ico">
+
+    <!-- Default favicon -->
+    <link rel="shortcut icon" href="https://www.parliament.go.th/assets/images/icon/favicon.ico" type="image/x-icon">
+    
+    <!-- Widely used favicon -->
+    <link rel="icon" href="https://www.parliament.go.th/assets/images/logo-icon.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="https://www.parliament.go.th/assets/images/logo-icon.png" sizes="16x16" type="image/png">
+    
+    <!-- For Apple mobile devices -->
+    <link rel="apple-touch-icon" href="https://www.parliament.go.th/assets/images/logo-icon.png" sizes="152x152">
+    <link rel="apple-touch-icon" href="https://www.parliament.go.th/assets/images/logo-icon.png" sizes="120x120">
+    <link rel="apple-touch-icon" href="https://www.parliament.go.th/assets/images/logo-icon.png" sizes="180x180">
+    
+    <!-- For Android Chrome -->
+    <link rel="icon" sizes="192x192" href="https://www.parliament.go.th/assets/images/logo-icon.png">
+    <link rel="icon" sizes="512x512" href="https://www.parliament.go.th/assets/images/logo-icon.png">
+
+    <!-- For Windows 8/10 Tiles -->
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/assets/images/logo-icon.png">
+    
+    <!-- For Safari Pinned Tab -->
+    <link rel="mask-icon" href="https://www.parliament.go.th/assets/images/logo-icon.svg" color="#5bbad5">
+    
+    <!-- For Opera Speed Dial -->
+    <link rel="icon" type="image/svg+xml" href="https://www.parliament.go.th/assets/images/logo-icon.svg">
+ 
+    <script src="https://www.parliament.go.th/assets/js/jquery-3.3.1.min.js"></script>
+
+    <script src="https://www.parliament.go.th/assets/js/lazysizes.min.js?v=261110103436"></script>
+<!-- Matomo -->
+<script>
+    document.documentElement.style.filter = "grayscale(70%)";
+  var _paq = window._paq = window._paq || [];
+  var portalid = '1';
+  /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  (function() {
+    var u="//www.parliament.go.th/analytics/";
+    _paq.push(['setTrackerUrl', u+'matomo.php']);
+    _paq.push(['setSiteId', '1']);
+
+    if(portalid == 61){
+        var secondaryTracker = 'https://www.parliament.go.th/analytics/matomo.php';
+        var secondaryWebsiteId = 3;
+        // Also send all of the tracking data to the new Matomo server
+        _paq.push(['addTracker', secondaryTracker, secondaryWebsiteId]);
+    }else if(portalid == 55){
+        var thirdTracker = 'https://www.parliament.go.th/analytics/matomo.php';
+        var thirdWebsiteId = 2;
+        // Also send all of the tracking data to the new Matomo server
+        _paq.push(['addTracker', thirdTracker, thirdWebsiteId]);
+    }else if(portalid == 18){
+        var fothTracker = 'https://www.parliament.go.th/analytics/matomo.php';
+        var fothWebsiteId = 4;
+        // Also send all of the tracking data to the new Matomo server
+        _paq.push(['addTracker', fothTracker, fothWebsiteId]);
+    }else if(portalid == 82){
+        document.documentElement.style.filter = "grayscale(0)";
+        var fiveTracker = 'https://www.parliament.go.th/analytics/matomo.php';
+        var fiveWebsiteId = 5;
+        // Also send all of the tracking data to the new Matomo server
+        _paq.push(['addTracker', fiveTracker, fiveWebsiteId]);
+        _paq.push(['trackPageView']);
+    }else if(portalid == 104){
+        var sixTracker = 'https://www.parliament.go.th/analytics/matomo.php';
+        var sixWebsiteId = 6;
+        // Also send all of the tracking data to the new Matomo server
+        _paq.push(['addTracker', sixTracker, sixWebsiteId]);
+    }else if(portalid == 88){
+        var sevenTracker = 'https://www.parliament.go.th/analytics/matomo.php';
+        var sevenWebsiteId = 7;
+        // Also send all of the tracking data to the new Matomo server
+        _paq.push(['addTracker', sevenTracker, sevenWebsiteId]);
+    }else if(portalid == 97){
+        var eighthTracker = 'https://www.parliament.go.th/analytics/matomo.php';
+        var eighthWebsiteId = 8;
+        // Also send all of the tracking data to the new Matomo server
+        _paq.push(['addTracker', eighthTracker, eighthWebsiteId]);
+    }else if(portalid == 84){
+        var nineTracker = 'https://www.parliament.go.th/analytics/matomo.php';
+        var nineWebsiteId = 9;
+        // Also send all of the tracking data to the new Matomo server
+        _paq.push(['addTracker', nineTracker, nineWebsiteId]);
+    }else if(portalid == 79){
+        var twelveTracker = 'https://www.parliament.go.th/analytics/matomo.php';
+        var twelveWebsiteId = 12;
+        // Also send all of the tracking data to the new Matomo server
+        _paq.push(['addTracker', twelveTracker, twelveWebsiteId]);
+    }else if(portalid == 10){
+        // console.log('portalid Yimsiam' + portalid);
+        var tenTracker = 'https://www.parliament.go.th/analytics/matomo.php';
+        var tenWebsiteId = 10;
+        // Also send all of the tracking data to the new Matomo server
+        _paq.push(['addTracker', tenTracker, tenWebsiteId]);
+        _paq.push(['trackPageView']);
+    }
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.type='text/javascript'; g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+  })();
+</script>
+<!-- End Matomo Code -->
+ <!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-224892951-1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-224892951-1');
+  gtag('config', 'G-Q7PQ042R58');
+</script>
+
+                 <link rel="stylesheet" href="../assets/theme/Main_theme/representatives_26th.css">
+    <link rel="stylesheet" href="../assets/theme/Main_theme/files/css/purchase.css" media="all"><link rel="stylesheet" href="../assets/theme/Main_theme/files/css/11fontsheet.css" media="all"><link rel="stylesheet" href="../assets/theme/Main_theme/files/css/9style.css" media="all"><link href="https://www.parliament.go.th/assets/theme/Main_theme/files/css/1bootstrap.css?v=261125103436" rel="stylesheet" type="text/css" media="all"><link rel="stylesheet" href="../assets/theme/Main_theme/files/css/12widget.css" media="all"><link rel="stylesheet" href="../assets/theme/Main_theme/files/css/aresponsive.css" media="all"><link href="https://www.parliament.go.th/assets/theme/Main_theme/files/css/8font-awesome.css?v=261125103436" rel="stylesheet" type="text/css" media="all"><link rel="stylesheet" href="../assets/theme/Main_theme/files/css/bbpress.css" media="all"><link href="https://www.parliament.go.th/assets/theme/Main_theme/files/css/5owl.carousel.css?v=261125103436" rel="stylesheet" type="text/css" media="all"><link rel="stylesheet" href="../assets/theme/Main_theme/files/css/gallery.css" media="all"><link rel="stylesheet" href="../assets/theme/Main_theme/files/css/2fullwidth.css" media="all"><link rel="stylesheet" href="../assets/theme/Main_theme/files/css/cardprofile.css" media="all"><link rel="stylesheet" href="../assets/theme/Main_theme/files/css/style-custom.css" media="all"><link rel="stylesheet" href="../assets/theme/Main_theme/files/css/event_list.css" media="all"><link href="https://www.parliament.go.th/assets/theme/Main_theme/files/css/6owl.theme.css?v=261125103436" rel="stylesheet" type="text/css" media="all"><link href="https://www.parliament.go.th/assets/theme/Main_theme/files/css/7jquery.bxslider.css?v=261125103436" rel="stylesheet" type="text/css" media="all"><link href="https://www.parliament.go.th/assets/theme/Main_theme/files/css/preloader.gif?v=261125103436" rel="stylesheet" type="text/css" media="all"><link rel="stylesheet" href="../assets/theme/Main_theme/files/css/stylefont.css" media="all"><link href="https://www.parliament.go.th/assets/theme/Main_theme/files/css/4magnific-popup.css?v=261125103436" rel="stylesheet" type="text/css" media="all"><link rel="stylesheet" href="../assets/theme/Main_theme/files/css/bfontsheet.css" media="all"><link href="https://www.parliament.go.th/assets/theme/Main_theme/files/css/clndr.css?v=261125103436" rel="stylesheet" type="text/css" media="all"><link href="https://www.parliament.go.th/assets/theme/Main_theme/files/css/simister.css?v=261125103436" rel="stylesheet" type="text/css" media="all"><link rel="stylesheet" href="../assets/theme/Main_theme/files/css/tab-stats.css" media="all"><link rel="stylesheet" href="../assets/theme/Main_theme/files/css/custom.css" media="all"><link rel="stylesheet" href="../assets/theme/Main_theme/files/css/stylesheet.css" media="all"><link href="https://www.parliament.go.th/assets/theme/Main_theme/files/css/style-custom.css----?v=261125103436" rel="stylesheet" type="text/css" media="all"><link rel="stylesheet" href="../assets/theme/Main_theme/files/css/3settings.css" media="all"><link href="https://www.parliament.go.th/assets/theme/Main_theme/files/css/flexslider.css?v=261125103436" rel="stylesheet" type="text/css" media="all"><link rel="stylesheet" href="../assets/theme/Main_theme/files/css/cwidget.css" media="all">        <link rel="alternate stylesheet" title="white" href="../assets/css/style1.css">
+        <link rel="alternate stylesheet" title="yellow" href="../assets/css/style3.css">
+    <script src="../assets/theme/Main_theme/files/js/player.js"></script><script src="../assets/theme/Main_theme/files/js/wcag.js"></script><script src="https://www.parliament.go.th/assets/theme/Main_theme/files/js/gallery.js?v=261125103436"></script><script src="https://www.parliament.go.th/assets/theme/Main_theme/files/js/wow.min.js?v=261125103436"></script><script src="https://www.parliament.go.th/assets/theme/Main_theme/files/js/plugins.js?v=261125103436"></script><script src="https://www.parliament.go.th/assets/theme/Main_theme/files/js/jquery.fancybox.js?v=261125103436"></script><script src="https://www.parliament.go.th/assets/theme/Main_theme/files/js/jquery.magnific-popup.min.js?v=261125103436"></script><script src="https://www.parliament.go.th/assets/theme/Main_theme/files/js/justgage.js?v=261125103436"></script><script src="https://www.parliament.go.th/assets/theme/Main_theme/files/js/canvasjs.min.js?v=261125103436"></script><script src="../assets/theme/Main_theme/files/js/line-script.js"></script><script src="../assets/theme/Main_theme/files/js/Messenger_pbo.js"></script><script src="https://www.parliament.go.th/assets/theme/Main_theme/files/js/cookie.js?v=261125103436"></script><script src="../assets/theme/Main_theme/files/js/carousel.js"></script><script src="../assets/theme/Main_theme/files/js/font-script.js"></script><script src="../assets/theme/Main_theme/files/js/script.js"></script><script src="https://www.parliament.go.th/assets/theme/Main_theme/files/js/bootstrap.js?v=261125103436"></script><script src="https://www.parliament.go.th/assets/theme/Main_theme/files/js/raphael-2.1.4.min.js?v=261125103436"></script><script src="https://www.parliament.go.th/assets/theme/Main_theme/files/js/jquery.fancybox.min.js?v=261125103436"></script>        <title>ขั้นตอนการรายงานตัว</title>
+    <meta name="description" content="ขั้นตอนการรายงานตัว">
+    <meta name="keywords" content="สำนักงานเลขาธิการสภาผู้แทนราษฎร">
+            <meta property="og:title" content="ขั้นตอนการรายงานตัว">
+        <meta property="og:description" content="ขั้นตอนการรายงานตัว">
+        <meta property="og:image" content="https://www.parliament.go.th/assets/images/logo-icon.png?v=261125103436">
+        
+  <link rel="canonical" href="https://www.parliament.go.th/view/1/representatives/TH-TH" />    <script type='text/javascript' src='https://platform-api.sharethis.com/js/sharethis.js#property=64ec48af0352c00019d167a8&product=sop' async='async'></script>
+</head>
+<body>
+
+<div class="form_content_designs" id="form_content_design" > 
+
+    
+    <div class="bg_contents" id="bg_content">
+        <div class="form_design_pageds" id="form_design_pages" >
+        <input type='hidden' name='portal' id='portal' value='1' >
+
+        <div class="both_contents" id="both_content">    
+
+        
+<link rel="stylesheet" href="../assets/theme/Main_theme/representatives_26th_temp.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css"
+  integrity="sha512-MV7K8+y+gLIBoVD59lQIYicR65iaqukzvf/nwasF0nqhPay5w/9lJmVM2hMDcnK1OnMGCdVK+iQrJ7lzPJQd1w=="
+  crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link rel="stylesheet" href="../assets/css/news_parliament_style/menu-welcome-26.css">
+
+<header class="clearfix" style="z-index: 100; width: 100%;">
+  <div class="navbar navbar-fixed-top" style="min-height: 50px;">
+    <div class="top-line visible-lg visible-md hidden-sm hidden-xs" id="navbar-marquee"
+      style="display: none !important;">
+      <div id="marquee" ></div>
+    </div>
+    <!-- MENU ROW 1 -->
+    <div class="top-line visible-lg visible-md visible-sm visible-xs" id="navbar-guildline"
+      style="height: 50px;">
+      <div class="container">
+        <div class="row" id="navbar-grayline">
+          <!-- LEFT -->
+          <!-- <div class="col-sm-1" style="padding: 12.5px 12.5px 12.5px 30px; font-weight: bold;">
+             <a href="javascript:toggleForDisabled();" id="blindness_icon">
+               <img style="width: 25px;" src="/assets/portals/1/images/House_of_Representatives/icon/blindness.png" alt="สำหรับผู้พิการ" title="สำหรับผู้พิการ">
+             </a>
+           </div> -->
+          <!-- RIGHT -->
+          <div class="col-sm-12" >
+            <ul id="guildline-list">
+              <!-- Start::Link -->
+              <!-- <div class="li-display">
+                 <li id="link_for_disable">
+                   <a href="javascript:toggleForDisabled();">Link to Main Content</a>
+                 </li>
+                 <li class="li-navbar-space"></li>
+               </div> -->
+              <!-- End::Link -->
+              <!-- Start::Link -->
+              <div class="li-display" style="display: none !important;">
+                <li class>
+                  <a href="javascript:toggleForDisabled();" id="blindness_icon">
+                    <img style="width: 25px;" src="https://www.parliament.go.th/assets/portals/1/images/House_of_Representatives/icon/blindness.png"
+                      alt="สำหรับผู้พิการ" title="สำหรับผู้พิการ">
+                  </a>
+                </li>
+                <li class="li-navbar-space"></li>
+              </div>
+              <!-- End::Link -->
+              <div class="li-display" style="display: none !important;">
+                <li class>
+                  <span class="d-none-md">รูปแบบสี</span>
+                  <a href="#" class="color_style" id="style2">
+                    <span class="navi-text-header" style="background-color: white !important; color: black !important;"
+                      title="สีปกติ">ก</span>
+                    <!-- <img src="/assets/portals/1/images/color-default.png" title="สีปกติ" /> -->
+                  </a>
+                  <a href="#" class="color_style" id="style1">
+                    <span class="navi-text-header" style="background-color: black !important; color: white !important;"
+                      title="สีดำ ขาว">ก</span>
+                    <!-- <img src="/assets/portals/1/images/color-blackwhite.png" title="สีดำ ขาว" /> -->
+                  </a>
+                  <a href="#" class="color_style" id="style3">
+                    <span class="navi-text-header" style="background-color: black !important; color: yellow !important;"
+                      title="สีดำ เหลือง">ก</span>
+                    <!-- <img src="/assets/portals/1/images/color-blackyellow.png" title="สีเหลือง ดำ" /> -->
+                  </a>
+                </li>
+                <li class="li-navbar-space" style="display: none !important;"></li>
+              </div>
+              <!--  -->
+              <div class="li-display" style="display: none !important;">
+                <li class>
+                  <span class="d-none-md">ขนาดตัวอักษร</span>
+                  <a href="#" class="font_style" id="smaller">
+                    <span class="navi-text-header"
+                      style="background-color: white !important; color: black !important;">-ก</span>
+                    <!-- <img alt="smaller" src="/assets/portals/1/images/font-smaller.png" title="ย่อ" /> -->
+                  </a>
+                  <a href="#" class="font_style" id="font-default">
+                    <span class="navi-text-header"
+                      style="background-color: white !important; color: black !important;">ก</span>
+                    <!-- <img alt="default" src="/assets/portals/1/images/font-default.png" title="ขนาดปกติ" /> -->
+                  </a>
+                  <a href="#" class="font_style" id="larger">
+                    <span class="navi-text-header"
+                      style="background-color: white !important; color: black !important;">+ก</span>
+                    <!-- <img alt="bigger" src="/assets/portals/1/images/font-bigger.png" title="ขยาย" /> -->
+                  </a>
+                </li>
+                <li class="li-navbar-space" style="display:none !important;"></li>
+              </div>
+              <!--  -->
+              <div class="li-display" style="display:none !important;">
+                <li class>
+                  <a href="https://www.facebook.com/thaiparliament" id="facebook_icon" target="_blank"
+                    style="padding: 0 2px;">
+                    <img style="height: 25px;" src="https://www.parliament.go.th/assets/portals/1/images/House_of_Representatives/icon/fb.png"
+                      alt="Facebook">
+                  </a>
+                  <a href="line://ti/p/@nxl8270h" id="line_icon" target="_blank" style="padding: 0 2px;">
+                    <img style="height: 25px;" src="https://www.parliament.go.th/assets/portals/1/images/House_of_Representatives/icon/line.png"
+                      alt="LINE">
+                    <div class="tooltip-text">สาระน่ารู้คู่ ส.ส.</div>
+                  </a>
+                  <span id="lang-button" style="display: none !important;">
+                    <a href="https://www.parliament.go.th/view/7/nationalassembly/TH-TH" target="_self"
+                      style="padding: 0 2px; font-size: 18px; color: white;">ไทย</a>
+                    <span style="font-size: 18px; color: white;"> | </span>
+                    <a href="https://www.parliament.go.th/view/7/nationalassembly/EN-US" target="_self"
+                      style="padding: 0 2px; font-size: 18px; color: white;">EN</a>
+                  </span>
+                  <span id="lang_menu" style="padding: 0 2px; display: inline-block;"><div style="height: 40px; display: block;"><a href="javascript:;" title="เลือกภาษา"><img class="lang-tooltip-text" width="140" height="25" style="padding:0 15px; cursor: pointer;" src="https://www.parliament.go.th/assets/portals/1/images/House_of_Representatives/icon/weblang.png" alt="Language"></a><ul id="lang_dropdown"><li class="lang_list"><a style="display: block;" href="https://www.parliament.go.th/view/7/nationalassembly/TH-TH" target="_self">ภาษาไทย</a></li><li class="lang_list"><a style="display: block;" href="https://www.parliament.go.th/view/7/nationalassembly/EN-US" target="_self">English</a></li><li class="lang_list"><a style="display: block;" href="https://www.parliament.go.th/view/7/nationalassembly/AR-AR" target="_self">العربية</a></li><li class="lang_list"><a style="display: block;" href="https://www.parliament.go.th/view/7/nationalassembly/KR-KR" target="_self">한국어</a></li><li class="lang_list"><a style="display: block;" href="https://www.parliament.go.th/view/7/nationalassembly/JP-JP" target="_self">日本語</a></li><li class="lang_list"><a style="display: block;" href="https://www.parliament.go.th/view/7/nationalassembly/DE-DE" target="_self">Deutsch</a></li><li class="lang_list"><a style="display: block;" href="https://www.parliament.go.th/view/7/nationalassembly/ES-ES" target="_self">Español</a></li></ul></div></span>
+                </li>
+                <li class="li-navbar-space" style="display: none !important;"></li>
+              </div>
+              <!--  -->
+              <div class="li-display d-none-sm">
+                <li class="theme-search">
+                  <div id="server_search" style="margin-top: -10px;">
+                    <form action="#" id="search_form">
+                      <input type="text" class="form-control" id="searchtextbox" name="searchtextbox" 
+                        onkeypress="enterpressalert(event, this)" title="search" placeholder="กรอกคำค้นหา..." />
+                      <i class="fa fa-search" onclick="clickSearchButton()"></i>
+                    </form>
+                    <script type="text/javascript">
+                      function clickSearchButton() {
+                        if ($("#searchtextbox").val() !== "") { search_module(); }
+                      }
+                    </script>
+                  </div>
+                </li>
+              </div>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- MENU ROW 2 -->
+    <div id="navbar-gradient-red">
+      <div class="container">
+        <div class="navbar-header">
+          <p id="header-navbar-collapse" style="display: none; font-size: 14px; font-weight: 700;">
+          <div id="sitelink_home_mobile" style="display: none;">
+            <img src="https://www.parliament.go.th/assets/portals/1/images/House_of_Representatives/icon/home.png" alt="เว็บไซต์อื่นๆ"
+              style="width: 25px;">
+            <ul id="sitelink_dropdown">
+              <li class="site_list">
+                <a href="https://www.parliament.go.th/view/7/nationalassembly/TH-TH" target="_self">รัฐสภา</a>
+              </li>
+              <li class="site_list">
+                <a href="https://www.parliament.go.th/view/1/representatives/TH-TH" target="_self">สภาผู้แทนราษฎร</a>
+              </li>
+              <li class="site_list">
+                <a href="https://www.senate.go.th/view/1/หน้าแรก/TH-TH" target="_blank">วุฒิสภา</a>
+              </li>
+              <li class="site_list">
+                <a href="https://www.parliament.go.th/view/9/secretariat/TH-TH" target="_self">สำนักงานเลขาธิการสภาผู้แทนราษฎร</a>
+              </li>
+              <li class="site_list">
+                <a href="https://www.senate.go.th/view/1/หน้าหลักสำนักงานเลขาธิการวุฒิสภา/TH-TH"
+                  target="_blank">สำนักงานเลขาธิการวุฒิสภา</a>
+              </li>
+            </ul>
+          </div>
+          <button class="navbar-toggle" data-target=".navbar-collapse" data-toggle="collapse" type="button"
+            id="button-open-navbar">
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          </p>
+          <!-- <p style="display: block; font-size: 14px; font-weight: 700;">
+               <button class="close-toggle" data-target=".navbar-collapse" data-toggle="collapse" type="button" id="button-close-navbar">close</button>
+             </p> -->
+          <div style="padding: 5px 10px 10px;" id="header_logo_reponsive">
+            <a href="https://www.parliament.go.th/view/1/representatives/TH-TH" target="_self">
+              <img src="https://www.parliament.go.th/assets/portals/1/images/House_of_Representatives/parliament_logo.png" alt="logo"
+                class="img-responsive" style="height: 50px; margin: 0;">
+            </a>
+          </div>
+        </div>
+
+        <div class="navbar-collapse collapse">
+          <div class="container-fuild bt">
+            <!-- Menu -->
+            <div class="container">
+              <div class="row">
+                <div class="col-md-12">
+                  <div class="header">
+                    <nav id="cssmenu" class="bt">
+                      <ul class="mb-0">
+                        <li>
+                          <a href="https://www.parliament.go.th/view/1/representatives27/TH-TH" title="หน้าแรก"
+                            id="3">หน้าแรก</a>
+                        </li>
+                        <li class="has-sub">
+                          <span class="submenu-button"></span>
+                          <a data-toggle="dropdown" title="การรายงานตัว" href="#">การรายงานตัว</a>
+                          <ul>
+                            <li>
+                              <a href="https://www.parliament.go.th/assets/portals/1/files/สสชุดที่27.pdf" target="_blank" title="ประกาศสำนักงาน">ประกาศสำนักงาน</a>
+                            </li>
+                            <li>
+                              <a href="https://www.parliament.go.th/view/1/ขั้นตอนการรายงานตัว/TH-TH"
+                                title="ขั้นตอนการรายงานตัว">ขั้นตอนการรายงานตัว</a>
+                            </li>
+                            <li>
+                              <a href="https://www.parliament.go.th/view/1/สถานที่รับรายงานตัว/TH-TH"
+                                title="สถานที่รับรายงานตัว">สถานที่รับรายงานตัว</a>
+                            </li>
+                          </ul>
+                        </li>
+                        <li class="has-sub">
+                          <span class="submenu-button"></span>
+                          <a data-toggle="dropdown" title="ข้อมูลสำหรับสมาชิก" href="https://www.parliament.go.th/view/1/information/TH-TH">ข้อมูลสำหรับสมาชิก</a>
+                          <ul>
+
+                            <!-- <li>
+                              <a href="/view/1/ขั้นตอนสำคัญหลังการรายงานตัว/TH-TH"
+                                title="ขั้นตอนสำคัญหลังการรายงานตัว">ขั้นตอนสำคัญหลังการรายงานตัว</a>
+                            </li>
+                            <li>
+                              <a href="/view/1/พระราชกฤษฎีกาเรียกประชุมรัฐสภา/TH-TH"
+                                title=" พระราชกฤษฎีกาเรียกประชุมรัฐสภา	"> พระราชกฤษฎีกาเรียกประชุมรัฐสภา </a>
+                            </li>
+                            <li>
+                              <a href="/view/1/รัฐพิธีเปิดประชุมสมัยประชุมสามัญประจำปีครั้งแรก/TH-TH"
+                                title="รัฐพิธีเปิดประชุมสมัยประชุมสามัญประจำปีครั้งแรก">รัฐพิธีเปิดประชุมสมัยประชุมสามัญประจำปีครั้งแรก</a>
+                            </li>
+                            <li>
+                              <a href="/view/1/การเลือกประธานและรองประะธาน/TH-TH"
+                                title="การเลือกประธานและรองประะธาน">การเลือกประธานและรองประะธาน</a>
+                            </li>
+                            <li>
+                              <a href="/view/1/การเลือกนายกรัฐมนตรี/TH-TH"
+                                title="การเลือกนายกรัฐมนตรี">การเลือกนายกรัฐมนตรี</a>
+                            </li>
+                            <li>
+                              <a href="/view/1/การแถลงนโยบายต่อรัฐบาล/TH-TH"
+                                title="การแถลงนโยบายต่อรัฐบาล">การแถลงนโยบายต่อรัฐบาล</a>
+                            </li>
+                            <li>
+                              <a href="/view/1/การแต่งตั้งบุคคลเพื่อปฏิบัติหน้าที่อันจะเป็นประโยชน์ต่อการปฏิบัติงานของ_รัฐสภา_สภาผู้แทนราษฎร_วุฒิสภา_ส.ส._ส.ว._กรรมาธิการ/TH-TH"
+                                title="การแต่งตั้งบุคคลเพื่อปฏิบัติหน้าที่อันจะเป็นประโยชน์ต่อการปฏิบัติงานของ รัฐสภา สภาผู้แทนราษฎร วุฒิสภา ส.ส. ส.ว. กรรมาธิการ">การแต่งตั้งบุคคลเพื่อปฏิบัติหน้าที่อันจะเป็นประโยชน์ต่อการปฏิบัติงานของ
+                                รัฐสภา สภาผู้แทนราษฎร วุฒิสภา ส.ส. ส.ว. กรรมาธิการ</a>
+                            </li> -->
+                            <!-- <li>
+                               <a href="/view/1/Documents/TH-TH" title="ข้อมูลสำหรับสมาชิก">ข้อมูลสำหรับสมาชิก</a>
+                            </li> -->
+                            <li>
+                              <a href="https://www.parliament.go.th/view/1/form/TH-TH" title="แบบฟอร์มสำหรับบริการสมาชิกสภาผู้แทนราษฎร">แบบฟอร์มสำหรับบริการสมาชิกสภาผู้แทนราษฎร</a>
+                            </li>
+                            <li>
+                              <a href="https://www.parliament.go.th/view/1/e-Book/TH-TH" title="e-Book">e-Book</a>
+                            </li>
+                            <li>
+                              <a href="https://www.parliament.go.th/view/1/บริการของสำนักงาน/TH-TH" title="บริการของสำนักงาน">บริการของสำนักงาน</a>
+                            </li>
+
+                          </ul>
+                        </li>
+                        <li class="has-sub">
+                          <span class="submenu-button"></span>
+                          <a data-toggle="dropdown" title="ข้อมูลเผยแพร่" href="#">ข้อมูลเผยแพร่</a>
+                          <ul>
+                            <li>
+                              <a href="https://www.parliament.go.th/assets/portals/1/files/%E0%B8%9C%E0%B8%A5%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%A5%E0%B8%B7%E0%B8%AD%E0%B8%81%E0%B8%95%E0%B8%B1%E0%B9%89%E0%B8%872569.pdf" target="_blank" title="ผลการเลือกตั้ง">ผลการเลือกตั้ง</a>
+                            </li>
+                            <li>
+                              <a href="https://www.parliament.go.th/view/1/ผลการรายงานตัว/TH-TH" target="_blank"
+                                title="ผลการรายงานตัว">ผลการรายงานตัว</a>
+                            </li>
+                          </ul>
+                        </li>
+                        <li class="has-sub">
+                          <span class="submenu-button"></span>
+                          <a data-toggle="dropdown" title="เว็บไซต์ที่เกี่ยวข้อง" href="#">เว็บไซต์ที่เกี่ยวข้อง</a>
+                          <ul>
+                            <li>
+                              <a href="https://www.parliament.go.th/view/1/สำนักงานคณะกรรมการการเลือกตั้ง/TH-TH" target="_blank"
+                                title="สำนักงานคณะกรรมการการเลือกตั้ง">สำนักงานคณะกรรมการการเลือกตั้ง</a>
+                            </li>
+                            <li>
+                              <a href="https://www.nacc.go.th/" target="_blank"
+                                title="สำนักงาน ป.ป.ช.">สำนักงาน ป.ป.ช.</a>
+                            </li>
+                            <li>
+                              <a href="https://www.parliament.go.th/view/1/สำนักงาน_ปปง./TH-TH" title="สำนักงาน ปปง." target="_blank">สำนักงาน ปปง.</a>
+                            </li>
+                            <li>
+                              <a href="https://www.parliament.go.th/view/1/สำนักงานผู้ตรวจการแผ่นดิน/TH-TH" target="_blank"
+                                title="สำนักงานผู้ตรวจการแผ่นดิน">สำนักงานผู้ตรวจการแผ่นดิน</a>
+                            </li>
+                            <li>
+                              <a href="https://www.parliament.go.th/view/1/ศาลรัฐธรรมนูญ/TH-TH" target="_blank" title="ศาลรัฐธรรมนูญ">ศาลรัฐธรรมนูญ</a>
+                            </li>
+                          </ul>
+                        </li>
+                        <li>
+                          <a href="https://www.parliament.go.th/view/1/contact_mp27/TH-TH"
+                            title="ติดต่อเรา">ติดต่อเรา</a>
+                        </li>
+                      </ul>
+
+                      <div class="menu-mb">
+                        <ul class="mb-0">
+                          <li>
+                            <a href="https://www.parliament.go.th/view/1/representatives27/TH-TH" title="หน้าแรก"
+                              id="3">หน้าแรก</a>
+                          </li>
+                          <li class="has-sub">
+                            <span class="submenu-button"></span>
+                            <a data-toggle="dropdown" title="การรายงานตัว" href="#">การรายงานตัว</a>
+                            <ul class="submenu-mb">
+                              <li>
+                                <a href="https://www.parliament.go.th/assets/portals/1/files/สสชุดที่27.pdf" title="ประกาศสำนักงาน">ประกาศสำนักงาน</a>
+                              </li>
+                              <li>
+                                <a href="https://www.parliament.go.th/view/1/ขั้นตอนการรายงานตัว/TH-TH"
+                                  title="ขั้นตอนการรายงานตัว">ขั้นตอนการรายงานตัว</a>
+                              </li>
+                              <li>
+                                <a href="https://www.parliament.go.th/view/1/สถานที่รับรายงานตัว/TH-TH"
+                                  title="สถานที่รับรายงานตัว">สถานที่รับรายงานตัว</a>
+                              </li>
+                            </ul>
+                          </li>
+                          <li class="has-sub">
+                            <span class="submenu-button"></span>
+                            <a data-toggle="dropdown" title="ข้อมูลสำหรับสมาชิก" href="https://www.parliament.go.th/view/1/information/TH-TH">ข้อมูลสำหรับสมาชิก</a>
+                            <ul class="submenu-mb">
+                              <!-- <li>
+                                <a href="/view/1/ขั้นตอนสำคัญหลังการรายงานตัว/TH-TH"
+                                  title="ขั้นตอนสำคัญหลังการรายงานตัว">ขั้นตอนสำคัญหลังการรายงานตัว</a>
+                              </li>
+                              <li>
+                                <a href="/view/1/พระราชกฤษฎีกาเรียกประชุมรัฐสภา/TH-TH"
+                                  title=" พระราชกฤษฎีกาเรียกประชุมรัฐสภา	"> พระราชกฤษฎีกาเรียกประชุมรัฐสภา </a>
+                              </li>
+                              <li>
+                                <a href="/view/1/รัฐพิธีเปิดประชุมสมัยประชุมสามัญประจำปีครั้งแรก/TH-TH"
+                                  title="รัฐพิธีเปิดประชุมสมัยประชุมสามัญประจำปีครั้งแรก">รัฐพิธีเปิดประชุมสมัยประชุมสามัญประจำปีครั้งแรก</a>
+                              </li>
+                              <li>
+                                <a href="/view/1/การเลือกประธานและรองประะธาน/TH-TH"
+                                  title="การเลือกประธานและรองประะธาน">การเลือกประธานและรองประะธาน</a>
+                              </li>
+                              <li>
+                                <a href="/view/1/การเลือกนายกรัฐมนตรี/TH-TH"
+                                  title="การเลือกนายกรัฐมนตรี">การเลือกนายกรัฐมนตรี</a>
+                              </li>
+                              <li>
+                                <a href="/view/1/การแถลงนโยบายต่อรัฐบาล/TH-TH"
+                                  title="การแถลงนโยบายต่อรัฐบาล">การแถลงนโยบายต่อรัฐบาล</a>
+                              </li>
+                              <li>
+                                <a href="/view/1/การแต่งตั้งบุคคลเพื่อปฏิบัติหน้าที่อันจะเป็นประโยชน์ต่อการปฏิบัติงานของ_รัฐสภา_สภาผู้แทนราษฎร_วุฒิสภา_ส.ส._ส.ว._กรรมาธิการ/TH-TH"
+                                  title="การแต่งตั้งบุคคลเพื่อปฏิบัติหน้าที่อันจะเป็นประโยชน์ต่อการปฏิบัติงานของ รัฐสภา สภาผู้แทนราษฎร วุฒิสภา ส.ส. ส.ว. กรรมาธิการ">การแต่งตั้งบุคคลเพื่อปฏิบัติหน้าที่อันจะเป็นประโยชน์ต่อการปฏิบัติงานของ
+                                  รัฐสภา สภาผู้แทนราษฎร วุฒิสภา ส.ส. ส.ว. กรรมาธิการ</a>
+                              </li> -->
+                              <!-- <li>
+                                <a href="/view/1/Documents/TH-TH"
+                                  title="ข้อมูลสำหรับสมาชิก">ข้อมูลสำหรับสมาชิก</a>
+                              </li> -->
+                              <li>
+                                <a href="https://www.parliament.go.th/view/1/form/TH-TH"
+                                  title="แบบฟอร์มสำหรับบริการสมาชิกสภาผู้แทนราษฎร">แบบฟอร์มสำหรับบริการสมาชิกสภาผู้แทนราษฎร</a>
+                              </li>
+                              <li>
+                                <a href="https://www.parliament.go.th/view/1/e-Book/TH-TH" title="e-Book">e-Book</a>
+                              </li>
+                              <li>
+                                <a href="https://www.parliament.go.th/view/1/บริการของสำนักงาน/TH-TH"
+                                  title="บริการของสำนักงาน">บริการของสำนักงาน</a>
+                              </li>
+                            </ul>
+                          </li>
+                          <li class="has-sub">
+                            <span class="submenu-button"></span>
+                            <a data-toggle="dropdown" title="ข้อมูลเผยแพร่" href="#">ข้อมูลเผยแพร่</a>
+                            <ul class="submenu-mb">
+                              <li>
+                                <a href="https://www.parliament.go.th/assets/portals/1/files/%E0%B8%9C%E0%B8%A5%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%A5%E0%B8%B7%E0%B8%AD%E0%B8%81%E0%B8%95%E0%B8%B1%E0%B9%89%E0%B8%872569.pdf" title="ผลการเลือกตั้ง">ผลการเลือกตั้ง</a>
+                              </li>
+                              <li>
+                                <a href="https://www.parliament.go.th/view/1/ผลการรายงานตัว/TH-TH"
+                                  title="ผลการรายงานตัว">ผลการรายงานตัว</a>
+                              </li>
+                            </ul>
+                          </li>
+                          <li class="has-sub">
+                            <span class="submenu-button"></span>
+                            <a data-toggle="dropdown" title="เว็บไซต์ที่เกี่ยวข้อง" href="#">เว็บไซต์ที่เกี่ยวข้อง</a>
+                            <ul class="submenu-mb">
+                              <li>
+                                <a href="https://www.parliament.go.th/view/1/สำนักงานคณะกรรมการการเลือกตั้ง/TH-TH"
+                                  title="สำนักงานคณะกรรมการการเลือกตั้ง">สำนักงานคณะกรรมการการเลือกตั้ง</a>
+                              </li>
+                              <li>
+                                <a href="https://www.nacc.go.th/"
+                                  title="สำนักงาน ป.ป.ช.">สำนักงาน ป.ป.ช.</a>
+                              </li>
+                              <li>
+                                <a href="https://www.parliament.go.th/view/1/สำนักงาน_ปปง./TH-TH" title="สำนักงาน ปปง.">สำนักงาน ปปง.</a>
+                              </li>
+                              <li>
+                                <a href="https://www.parliament.go.th/view/1/สำนักงานผู้ตรวจการแผ่นดิน/TH-TH"
+                                  title="สำนักงานผู้ตรวจการแผ่นดิน">สำนักงานผู้ตรวจการแผ่นดิน</a>
+                              </li>
+                              <li>
+                                <a href="https://www.parliament.go.th/view/1/ศาลรัฐธรรมนูญ/TH-TH" title="ศาลรัฐธรรมนูญ">ศาลรัฐธรรมนูญ</a>
+                              </li>
+                            </ul>
+                          </li>
+                          <li>
+                            <a href="https://www.parliament.go.th/view/1/contact_mp27/TH-TH"
+                              title="ติดต่อเรา">ติดต่อเรา</a>
+                          </li>
+                        </ul>
+                      </div>
+                    </nav>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- LARGE -->
+        <div id="sitelink_home" style="display: none;">
+          <img src="https://www.parliament.go.th/assets/portals/1/images/House_of_Representatives/icon/home.png" alt="เว็บไซต์อื่นๆ"
+            style="width: 25px;">
+          <ul id="sitelink_dropdown">
+            <li class="site_list">
+              <a href="https://www.parliament.go.th/view/7/nationalassembly/TH-TH" target="_self">รัฐสภา</a>
+            </li>
+            <li class="site_list">
+              <a href="https://www.parliament.go.th/view/1/representatives/TH-TH" target="_self">สภาผู้แทนราษฎร</a>
+            </li>
+            <li class="site_list">
+              <a href="https://www.senate.go.th/view/1/หน้าแรก/TH-TH" target="_blank">วุฒิสภา</a>
+            </li>
+            <li class="site_list">
+              <a href="https://www.parliament.go.th/view/9/secretariat/TH-TH" target="_self">สำนักงานเลขาธิการสภาผู้แทนราษฎร</a>
+            </li>
+            <li class="site_list">
+              <a href="https://www.senate.go.th/view/1/หน้าหลักสำนักงานเลขาธิการวุฒิสภา/TH-TH"
+                target="_blank">สำนักงานเลขาธิการวุฒิสภา</a>
+            </li>
+          </ul>
+        </div>
+        <!-- END::LARGE -->
+      </div>
+    </div>
+  </div>
+</header>
+
+
+<!-- CONTENT -->
+<div id="MainContent">
+  <div id="content_row">
+    <a name="MainContent"></a>
+
+
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+          <div id="top-content" ><style type="text/css">.box-bread {
+        position: relative;
+        width: 100%;
+        height: 250px;
+        background-image: url(https://www.parliament.go.th/assets/portals/1/images/header-30.png);
+        background-repeat: no-repeat;
+        background-size: cover !important;
+        background-position: center center;
+    }
+
+    .tab-bread {
+        position: absolute;
+        top: auto;
+        bottom: 0px;
+        padding: 10px 50px;
+        width: 100%;
+        height: auto;
+        background: rgba(31, 30, 30, 0.51);
+    }
+
+    .menu-bread {
+        color: #FFFFFF;
+        font-weight: 700;
+        font-size: 14px;
+        float: left;
+        margin: 10px 0px;
+    }
+
+    a {
+        color: #FFFFFF;
+    }
+</style>
+<div class="box-bread">
+<div class="tab-bread">
+<div class="container">
+<div class="menu-bread test"><a href="https://www.parliament.go.th/view/1/representatives27/TH-TH">หน้าแรก</a> <span> &gt;&gt; </span> <a href="#">การรายงานตัว</a><span> &gt;&gt; </span> <a href="https://www.parliament.go.th/view/1/ขั้นตอนการรายงานตัว/TH-TH">ขั้นตอนการรายงานตัว</a></div>
+</div>
+</div>
+</div>
+</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="row-one-bg" style="background-color: #820f0f;">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div id="row-one_col-center" ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="row-seven-bg" style="padding: 30px 15px;">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+            <div id="row-seven_col-one" ></div>
+          </div>
+          <br class="between_col" style="display: block;">
+          <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+            <div id="row-seven_col-two" ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+
+
+
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+          <div id="row-ten_col-12" ><div style="position: relative; width: 100%; height: 0; padding-top: 161.6162%;
+ padding-bottom: 0; box-shadow: 0 2px 8px 0 rgba(63,69,81,0.16); margin-top: 1.6em; margin-bottom: 0.9em; overflow: hidden;
+ border-radius: 8px; will-change: transform;">
+  <iframe loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0;margin: 0;"
+    src="https://www.canva.com/design/DAHAydcyAhk/jeb9s2wj0N9CKWFQY_9PIw/view?embed" allowfullscreen="allowfullscreen" allow="fullscreen">
+  </iframe>
+</div>
+<a href="https:&#x2F;&#x2F;www.canva.com&#x2F;design&#x2F;DAHAydcyAhk&#x2F;jeb9s2wj0N9CKWFQY_9PIw&#x2F;view?utm_content=DAHAydcyAhk&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link" target="_blank" rel="noopener">ขั้นตอนการรายงานตัว</a> </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="row-eight-bg">
+      <div class="container-fluid" style="padding: 15px;">
+        <div class="row">
+          <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div id="row-eight_col-12" ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="row-four-bg">
+      <div class="container-fluid" style="padding: 30px 15px;">
+        <div class="row">
+          <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+            <div id="row-four_col-one" ></div>
+          </div>
+          <br class="between_col" style="display: block;">
+          <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+            <div id="row-four_col-two" ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+          <div id="row-five_col-12" ></div>
+        </div>
+      </div>
+    </div>
+
+
+    <div id="row-six-bg" style="padding: 20px 0;">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div id="row-six_col-12" ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="row-default_pane">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div id="default_pane" ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="pt-20 pb-20" id="footer">
+  <div class="container-fluid">
+    <div class="container">
+      <div class="row mt-5 mb-5">
+        <div class="col-md-4 footer-detail" style="padding: 15px;">
+          <div style="width: fit-content; margin: auto;">
+            <p class="text-white fs-sitemap footer-font" style="padding-bottom: 10px;">
+              สำนักงานเลขาธิการสภาผู้แทนราษฎร <br> 1111 ถ.สามเสน แขวงถนนนครไชยศรี <br>เขตดุสิต กรุงเทพฯ 10300
+            </p>
+            <p class="text-white fs-sitemap footer-font" style="padding-bottom: 10px;">
+              <a href="tel:+022425900" target="_blank" style="color:#ffffff;">
+                <img alt="footer_tel.png" src="https://www.parliament.go.th/assets/portals/7/images/icon_footer/footer_tel.png"
+                  style="width: 14px; height: 14px; margin-right: 10px;">0 2242  5900
+              </a>
+              <br>
+              <a href="tel:+1743" target="_blank" style="color:#ffffff;">
+                <img alt="footer_tel.png" src="https://www.parliament.go.th/assets/portals/7/images/icon_footer/footer_tel.png"
+                  style="width: 14px; height: 14px; margin-right: 10px;">Call Center 1743
+              </a>
+            </p>
+            <p class="text-white fs-sitemap footer-font">
+              <img alt="footer_mail" src="https://www.parliament.go.th/assets/portals/7/images/icon_footer/footer_mail.png"
+                style="width: 17px; height: 13px; margin-right: 10px;">
+              <a href="mailto:webmaster@parliament.go.th"
+                style="text-decoration: none; color:#ffffff;">webmaster@parliament.go.th</a>
+            </p>
+            <p class="text-white fs-sitemap footer-font">
+              <a href="mailto:webmaster@parliament.go.th"
+                style="text-decoration: none; color:#ffffff; margin-left: 35px;">(แจ้งปัญหาการใช้งาน)</a>
+            </p>  
+          </div>
+        </div>
+        <div class="col-md-4" style="padding: 15px; height: 228px; text-align: center;">
+          <a href="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d15498.861500288629!2d100.517446!3d13.796024!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30e29bf1c8e071c1:0xda0e4c7bd949537a!2z4Lit4Liy4LiE4Liy4Lij4Lij4Lix4LiQ4Liq4Lig4Liy!5e0!3m2!1sth!2sth!4v1683614840078!5m2!1"
+            target="_blank" title="แผนที่นำทาง อาคารรัฐสภา">
+            <img src="https://www.parliament.go.th/assets/portals/1/images/Theme/paliament_map.png" alt="แผนที่นำทาง อาคารรัฐสภา"
+              title="แผนที่นำทาง อาคารรัฐสภา" style="width: 280px; border:0;">
+          </a>
+        </div>
+        <div class="col-md-4 footer-detail text-center" style="padding: 15px;">
+          <div style="width: fit-content; margin: auto;">
+            <div id="sitemap_button" style="padding-top: 10px;">
+              <a href="javascript:toggleSitemap();" class="bg-sitemap text-white text-center p-2 mt-3">
+                <span class="mr-2"><img src="https://www.parliament.go.th/assets/portals/1/images/House_of_Representatives/icon/sitemap.png"
+                    alt="sitemap" style="width: 40px;"></span>
+                <span style="font-size: 1.25em;">แผนผังเว็บไซต์</span>
+              </a>
+            </div>
+            <div id="server_counter_new" ><p class="footer-font text-white mt-3" style="margin: 15px 0; font-family: 'Kanit'; text-align: center;">
+  จำนวนผู้เข้าชมเว็บไซต์ <span class="title-sitemap ml-3">012867</span>
+  <br>(ตั้งแต่ปี พ.ศ. 2566)
+</p></div>
+            <p id="wcag_icon">
+              <a href="https://achecker.achecks.ca/checker/index.php?uri=referer&gid=WCAG2-AA" target="_blank" title="แสดงผ่านมาตรฐาน WCAG 2.0 ระดับ AA">
+                <img src="https://www.parliament.go.th/assets/portals/1/images/Theme/icon_W2_aa.jpeg" alt="WCAG 2.0 (Level AA)" title="แสดงผ่านมาตรฐาน WCAG 2.0 ระดับ AA" height="32" width="102">
+              </a>
+              <a href="https://www.tawdis.net/" target="_blank" title="แสดงผ่านมาตรฐานระดับ AA">
+                <img src="https://www.parliament.go.th/assets/images/taw_1_AA.png" alt="Tawdis WCAG 2.0 (Level AA)" title="แสดงผ่านมาตรฐานระดับ AA" height="31" width="60">
+              </a>
+            </p>
+            <!-- STAT COUNTER -->
+            <script>
+              var sc_project = 11959152;
+              var sc_invisible = 1;
+              var sc_security = "18f18041";
+            </script>
+            <script src="https://www.statcounter.com/counter/counter.js" async></script>
+            <noscript>
+              <div class="statcounter"><a title="Web Analytics Made Easy - StatCounter" href="https://statcounter.com/"
+                  target="_blank"><img class="statcounter" src="https://c.statcounter.com/11959152/0/18f18041/1/"
+                    alt="Web Analytics Made Easy - StatCounter"></a></div>
+            </noscript>
+            <!-- End of Statcounter Code -->
+            <a href="https://statcounter.com/p11959152/?guest=1" title="คลิกดูสถิติการเข้าชมเว็บไซต์"
+              target="_blank"><img src="https://www.parliament.go.th/assets/portals/1/images/Theme/stat_counter.gif"
+                alt="คลิกดูสถิติการเข้าชมเว็บไซต์" style="border:0;"></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div id="sitemap-bg" style="background-color: #820f0f; padding: 15px 0;">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+        <div class="col-md-6 mb-6" style="display: flex; flex-direction: column; padding: 0px 10px 0px 10px;">
+          <a href="https://www.parliament.go.th/view/1/representatives27/TH-TH" style="text-decoration: none; background-color: transparent; color: #ffffff;">
+            <span class="title-sitemap-1" style="padding-left: 5px; background-color: transparent; color: #ffffff;">
+              ● หน้าแรก
+            </span>
+          </a>
+          <a style="text-decoration: none; background-color: transparent; color: #ffffff;">
+            <span class="title-sitemap-1" style="padding-left: 5px; background-color: transparent; color: #ffffff;">
+              ● การรายงานตัว
+            </span>
+          </a>
+          <a class="link" target="_self" href="https://www.parliament.go.th/assets/portals/1/files/สสชุดที่27.pdf" target="_blank">
+            <span class="title-sitemap-2" style="padding-left: 15px; background-color: transparent; color: #ffffff; font-family: 'Kanit_Regular';">
+              ■ ประกาศสำนักงาน
+            </span>
+          </a>
+          <a class="link" target="_self" href="https://www.parliament.go.th/view/1/ขั้นตอนการรายงานตัว/TH-TH">
+            <span class="title-sitemap-2" style="padding-left: 15px; background-color: transparent; color: #ffffff; font-family: 'Kanit_Regular';">
+              ■ ขั้นตอนการรายงานตัว
+            </span>
+          </a>
+          <a class="link" target="_self" href="https://www.parliament.go.th/view/1/สถานที่รับรายงานตัว/TH-TH">
+            <span class="title-sitemap-2" style="padding-left: 15px; background-color: transparent; color: #ffffff; font-family: 'Kanit_Regular';">
+              ■ สถานที่รับรายงานตัว
+            </span>
+          </a>
+          <a style="text-decoration: none; background-color: transparent; color: #ffffff;">
+            <span class="title-sitemap-1" style="padding-left: 5px; background-color: transparent; color: #ffffff;">
+              ● ข้อมูลสำหรับสมาชิก
+            </span>
+          </a>
+         <!-- <a class="link" target="_self" href="/view/1/ขั้นตอนสำคัญหลังการรายงานตัว/TH-TH">
+            <span class="title-sitemap-2" style="padding-left: 15px; background-color: transparent; color: #ffffff; font-family: 'Kanit_Regular';">
+              ■ ขั้นตอนสำคัญหลังการรายงานตัว
+            </span>
+          </a>
+          <a class="link" target="_self" href="/view/1/พระราชกฤษฎีกาเรียกประชุมรัฐสภา/TH-TH">
+            <span class="title-sitemap-2" style="padding-left: 15px; background-color: transparent; color: #ffffff; font-family: 'Kanit_Regular';">
+              ■ พระราชกฤษฎีกาเรียกประชุมรัฐสภา
+            </span>
+          </a>
+          <a class="link" target="_self" href="/view/1/รัฐพิธีเปิดประชุมสมัยประชุมสามัญประจำปีครั้งแรก/TH-TH">
+            <span class="title-sitemap-2" style="padding-left: 15px; background-color: transparent; color: #ffffff; font-family: 'Kanit_Regular';">
+              ■ รัฐพิธีเปิดประชุมสมัยประชุมสามัญประจำปีครั้งแรก
+            </span>
+          </a>
+          <a class="link" target="_self" href="/view/1/การเลือกประธานและรองประะธาน/TH-TH">
+            <span class="title-sitemap-2" style="padding-left: 15px; background-color: transparent; color: #ffffff; font-family: 'Kanit_Regular';">
+              ■ การเลือกประธานและรองประะธาน
+            </span>
+          </a>
+          <a class="link" target="_self" href="/view/1/การเลือกนายกรัฐมนตรี/TH-TH">
+            <span class="title-sitemap-2" style="padding-left: 15px; background-color: transparent; color: #ffffff; font-family: 'Kanit_Regular';">
+              ■ การเลือกนายกรัฐมนตรี
+            </span>
+          </a>
+          <a class="link" target="_self" href="/view/1/การแถลงนโยบายต่อรัฐบาล/TH-TH">
+            <span class="title-sitemap-2" style="padding-left: 15px; background-color: transparent; color: #ffffff; font-family: 'Kanit_Regular';">
+              ■ การแถลงนโยบายต่อรัฐบาล
+            </span>
+          </a>
+          <a class="link" target="_self" href="/view/1/การแต่งตั้งบุคคลเพื่อปฏิบัติหน้าที่อันจะเป็นประโยชน์ต่อการปฏิบัติงานของ_รัฐสภา_สภาผู้แทนราษฎร_วุฒิสภา_ส.ส._ส.ว._กรรมาธิการ/TH-TH">
+            <span class="title-sitemap-2" style="padding-left: 15px; background-color: transparent; color: #ffffff; font-family: 'Kanit_Regular';">
+              ■ การแต่งตั้งบุคคลเพื่อปฏิบัติหน้าที่อันจะเป็นประโยชน์ต่อการปฏิบัติงานของ รัฐสภา สภาผู้แทนราษฎร วุฒิสภา ส.ส. ส.ว. กรรมาธิการ
+            </span>
+          </a> -->
+          <!-- <a class="link" target="_self" href="/view/1/Documents/TH-TH">            
+            <span class="title-sitemap-2" style="padding-left: 15px; background-color: transparent; color: #ffffff; font-family: 'Kanit_Regular';">
+              ■ ข้อมูลสำหรับสมาชิก
+            </span>
+          </a>-->
+          <a class="link" target="_self" href="https://www.parliament.go.th/view/1/form/TH-TH">
+            <span class="title-sitemap-2" style="padding-left: 15px; background-color: transparent; color: #ffffff; font-family: 'Kanit_Regular';">
+              ■ แบบฟอร์มสำหรับบริการสมาชิกสภาผู้แทนราษฎร
+            </span>
+          </a>
+          <a class="link" target="_self" href="https://www.parliament.go.th/view/1/e-Book/TH-TH">
+            <span class="title-sitemap-2" style="padding-left: 15px; background-color: transparent; color: #ffffff; font-family: 'Kanit_Regular';">
+              ■ e-Book
+            </span>
+          </a>
+          <a class="link" target="_self" href="https://www.parliament.go.th/view/1/บริการของสำนักงาน/TH-TH">
+            <span class="title-sitemap-2" style="padding-left: 15px; background-color: transparent; color: #ffffff; font-family: 'Kanit_Regular';">
+              ■ บริการของสำนักงาน
+            </span>
+          </a>
+        </div>
+        <div class="col-md-6 mb-6" style="display: flex; flex-direction: column; padding: 0px 10px 0px 10px;">
+          <a href="https://www.parliament.go.th/view/1/ยินดีต้อนรับสภาผู้แทนราษฎร_ชุดที่_26/TH-TH" style="text-decoration: none; background-color: transparent; color: #ffffff;">
+            <span class="title-sitemap-1" style="padding-left: 5px; background-color: transparent; color: #ffffff;">
+              ● ข้อมูลเผยแพร่
+            </span>
+          </a>
+          <a class="link" target="_self" href="https://www.parliament.go.th/assets/portals/1/files/%E0%B8%9C%E0%B8%A5%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%A5%E0%B8%B7%E0%B8%AD%E0%B8%81%E0%B8%95%E0%B8%B1%E0%B9%89%E0%B8%872569.pdf">
+            <span class="title-sitemap-2" style="padding-left: 15px; background-color: transparent; color: #ffffff; font-family: 'Kanit_Regular';">
+              ■ ผลการเลือกตั้ง
+            </span>
+          </a>
+          <a class="link" target="_self" href="https://www.parliament.go.th/view/1/ผลการรายงานตัว/TH-TH" target="_blank">
+            <span class="title-sitemap-2" style="padding-left: 15px; background-color: transparent; color: #ffffff; font-family: 'Kanit_Regular';">
+              ■ ผลการรายงานตัว
+            </span>
+          </a>
+          <a style="text-decoration: none; background-color: transparent; color: #ffffff;">
+            <span class="title-sitemap-1" style="padding-left: 5px; background-color: transparent; color: #ffffff;">
+              ● เว็บไซต์ที่เกี่ยวข้อง
+            </span>
+          </a>
+          <a class="link" target="_self" href="https://www.parliament.go.th/view/1/สำนักงานคณะกรรมการการเลือกตั้ง/TH-TH" target="_blank">
+            <span class="title-sitemap-2" style="padding-left: 15px; background-color: transparent; color: #ffffff; font-family: 'Kanit_Regular';">
+              ■ สำนักงานคณะกรรมการการเลือกตั้ง
+            </span>
+          </a>
+          <a class="link" target="_self" href="https://www.nacc.go.th/" target="_blank">
+            <span class="title-sitemap-2" style="padding-left: 15px; background-color: transparent; color: #ffffff; font-family: 'Kanit_Regular';">
+              ■ สำนักงาน ป.ป.ช.
+            </span>
+          </a>
+          <a class="link" target="_self" href="https://www.amlo.go.th/index.php/th/" target="_blank">
+            <span class="title-sitemap-2" style="padding-left: 15px; background-color: transparent; color: #ffffff; font-family: 'Kanit_Regular';">
+              ■ สำนักงาน ปปง.
+            </span>
+          </a>
+          <a class="link" target="_self" href="https://www.parliament.go.th/view/1/สำนักงานผู้ตรวจการแผ่นดิน/TH-TH" target="_blank">
+            <span class="title-sitemap-2" style="padding-left: 15px; background-color: transparent; color: #ffffff; font-family: 'Kanit_Regular';">
+              ■ สำนักงานผู้ตรวจการแผ่นดิน
+            </span>
+          </a>
+          <a class="link" target="_self" href="https://www.parliament.go.th/view/1/การเลือกนายกรัฐมนตรี/TH-TH" target="_blank">
+            <span class="title-sitemap-2" style="padding-left: 15px; background-color: transparent; color: #ffffff; font-family: 'Kanit_Regular';">
+              ■ การเลือกนายกรัฐมนตรี
+            </span>
+          </a>
+          <a class="link" target="_self" href="https://www.parliament.go.th/view/1/ศาลรัฐธรรมนูญ/TH-TH" target="_blank">
+            <span class="title-sitemap-2" style="padding-left: 15px; background-color: transparent; color: #ffffff; font-family: 'Kanit_Regular';">
+              ■ ศาลรัฐธรรมนูญ
+            </span>
+          </a>
+          <a href="https://www.parliament.go.th/view/1/contact_mp27/TH-TH" style="text-decoration: none; background-color: transparent; color: #ffffff;">
+            <span class="title-sitemap-1" style="padding-left: 5px; background-color: transparent; color: #ffffff;">
+              ● ติดต่อเรา
+            </span>
+          </a>
+          <a href="https://www.parliament.go.th/view/1/ยินดีต้อนรับสภาผู้แทนราษฎร_ชุดที่_26_รายละเอียดข่าว/TH-TH" style="text-decoration: none; background-color: transparent; color: #ffffff;">
+            <span class="title-sitemap-1" style="padding-left: 5px; background-color: transparent; color: #ffffff;">
+              ● รายละเอียดข่าว
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    $(document).ready(function () {
+      $('.submenu-button').on('click', function () {
+        $(this).find(".submenu-mb").toggle();
+        $(this).siblings().find(".submenu-mb").hide();
+        $(this).addClass("open");
+
+        if ($(".submenu-mb:visible").length === 0) {
+          $(".open ~ .submenu-mb").show();
+          $(this).removeClass("open");
+        } else {
+          $(this).removeClass("open");
+          $(".submenu-mb").hide();
+        }
+      });
+    });
+  </script>
+
+
+  <script>
+    function toggleSitemap() {
+      var getStartPosition = function () {
+        if (window.innerWidth <= 767) { return 70; }
+        else if (window.innerWidth >= 768 && window.innerWidth < 992) { return 70; }
+        else if (window.innerWidth >= 992 && window.innerWidth < 1001) { return 70; }
+        else if (window.innerWidth >= 1001 && window.innerWidth < 1200) { return 120; }
+        else { return 70; }
+      }
+      var startTop = getStartPosition();
+      $("#sitemap-bg").slideToggle(1000);
+      $('html, body').animate({
+        scrollTop: $("#sitemap-bg").offset().top + $('window').height() - startTop
+      }, 1000);
+    }
+    function toggleForDisabled() {
+      var getStartPosition = function () {
+        if (window.innerWidth <= 1000) { return 70; }
+        // else if (window.innerWidth >= 768 && window.innerWidth < 992) { return 70; }
+        // else if (window.innerWidth >= 992 && window.innerWidth < 1001) { return 70; }
+        else if (window.innerWidth >= 1001 && window.innerWidth < 1200) { return 120; }
+        else { return 70; }
+      }
+      var startTop = getStartPosition();
+      $('html, body').animate({
+        scrollTop: $("#MainContent").offset().top + $('window').height() - startTop
+      }, 1000);
+    }
+  </script>
+</div>
+
+<script>
+  // FIX BUG APPEND CONTENT
+  var rowOne = $("#row-one_col-two").parent().prev(".row");
+  $("#row-one_col-two").parent().appendTo($(rowOne));
+  // CHECK CONTENT
+  if ($("#row-four_col-one").children().length == 0
+    && $("#row-four_col-two").children().length == 0) {
+    $("#row-four-bg").css("display", "none");
+  }
+  if ($("#row-five_col-12").children().length == 0) {
+    $("#row-five-bg").css("display", "none");
+  }
+  if ($("#row-six_col-12").children().length == 0) {
+    $("#row-six-bg").css("display", "none");
+  }
+  if ($("#row-seven_col-one").children().length == 0
+    && $("#row-seven_col-two").children().length == 0) {
+    $("#row-seven-bg").css("display", "none");
+  }
+  if ($("#marquee").children().length > 0) {
+    $('#navbar-marquee').attr('style', 'display: block !important; height: 45px;');
+    $("#navbar-gradient-red").css("top", "auto");
+    $(window).scroll(function () {
+      var scroll = $(window).scrollTop();
+      if (scroll > 0) {
+        $('#navbar-marquee').attr('style', 'display: none !important; height: 45px;');
+        $("#navbar-gradient-red").css("top", "0");
+      } else {
+        $('#navbar-marquee').attr('style', 'display: block !important; height: 45px;');
+        $("#navbar-gradient-red").css("top", "auto");
+      }
+    });
+  }
+  // ADD PADDING
+  if ($("#row-three_col-12").children().length != 0) {
+    $("#row-three_col-12").css("padding", "1.5em 0");
+  }
+  if ($("#row-ten_col-12").children().length != 0) {
+    $("#row-ten_col-12").css("padding", "1.5em 0");
+  }
+  // FIX RED MENU
+  window.onscroll = function () { onPageScroll(); };
+  window.onresize = function () { onPageResize(); };
+  var originalWidth = $(window).width();
+  var navbarElement = $("#navbar-gradient-red");
+  var contentElement = $("#MainContent");
+  var navbarPosition = navbarElement.offset().top - $("#marquee").outerHeight();
+  var topPosition = navbarPosition;
+  if ($(window).width() < 768) {
+    navbarElement.css({ "position": "absolute" });
+    contentElement.css({ "background-color": "#acaaaa" });
+  }
+  function onPageScroll() {
+    if ($(window).width() >= 768) {
+      if ($(window).scrollTop() >= topPosition) {
+        navbarElement.addClass("sticky");
+        contentElement.addClass("MainContent_smooth");
+      } else {
+        navbarElement.removeClass("sticky");
+        contentElement.removeClass("MainContent_smooth");
+      }
+    } else {
+      if ($(window).scrollTop() >= topPosition) {
+        navbarElement.css({ "position": "", "top": "0" });
+        navbarElement.addClass("sticky");
+      } else {
+        navbarElement.css({ "position": "absolute", "top": "auto" });
+        navbarElement.removeClass("sticky");
+      }
+      // var mobilePosition = Math.floor(-Math.abs($(window).scrollTop()) + 50);
+      // mobilePosition = (mobilePosition < 0) ? 0 : mobilePosition;
+      // navbarElement.css("top", mobilePosition);
+    }
+  }
+  function onPageResize() {
+    // FIX TOP POSITION
+    if ($(window).width() < 768) { topPosition = navbarPosition; }
+    else { topPosition = navbarPosition; navbarElement.css({ "position": "" }); }
+    // FIX STICKY NAVBAR
+    if ($(window).width() >= 768 && $(window).scrollTop() < topPosition) {
+      navbarElement.removeClass("sticky");
+      contentElement.removeClass("MainContent_smooth");
+    }
+  }
+  // แท็บข่าวเว็บ ส.ส.
+  $(document).ready(function () {
+    // GET TAB VALUE
+    var url_string = window.location.href;
+    var url = new URL(url_string);
+    var tabValue = url.searchParams.get("tab");
+    // SHOW ELEMENT
+    if (!tabValue) {
+      showNewsList("div.tabnewsdata:nth(1)");
+    } else {
+      $($("#tabmenu-content > .row").children(".bg-graywhite")).each(function (index, value) {
+        var newsTab = index + 1;
+        if (newsTab == tabValue) { showNewsByClickTab($(this), tabValue); }
+      });
+    }
+    $("#row-three_col-12").css("display", "block");
+  });
+  // FUNCTION NEWS BY TAB
+  function showNewsByClickTab(element, value) {
+    var parentTab = $(element).parent();
+    $($(parentTab).children(".bg-graywhite")).each(function () { $(this).removeClass("activeTab"); });
+    $(element).addClass("activeTab");
+    var elementID = "div.tabnewsdata:nth(" + value + ")";
+    showNewsList($(elementID));
+  }
+  // FUNCTION NEWS LIST
+  function showNewsList(element) {
+    $($("#row-three_col-12").children("div.tabnewsdata")).each(function () {
+      $(this).css("display", "none");
+    });
+    $(element).css("display", "block");
+  }
+</script>         </div>
+        
+        </div>
+        <div id="bottom_content"></div>  
+    </div>
+    
+     
+</div>
+<!-- Google Tag Manager (noscript) -->
+<!-- <noscript>
+    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MVJ6G9W" height="0" width="0" style="display:none;visibility:hidden"></iframe>
+</noscript> -->
+<!-- End Google Tag Manager (noscript) -->
+<script>
+
+    
+    
+    function enterpressalert(e, input){
+            var phrase  =   $("#phrase").val();
+            var code = (e.keyCode ? e.keyCode : e.which);
+            var chCode = ('charCode' in e) ? e.charCode : e.keyCode;
+
+            if(code == 13 || chCode == 13) { //Enter keycode
+                 e.preventDefault();
+                 search_module();  //call function
+                 return false;
+            }
+    } 
+
+    function enterpressalertmb(e, input){
+            var code = (e.keyCode ? e.keyCode : e.which);
+            var chCode = ('charCode' in e) ? e.charCode : e.keyCode;
+
+            if(code == 13 || chCode == 13) { //Enter keycode
+                 e.preventDefault();
+                 search_modulemobile();  //call function
+                 return false;
+            }
+    } 
+
+    //$("#search_form").find('.form-control').attr("onClick","search_module()");
+    $("#search_form").find('.form-control').attr("onKeyPress","enterpressalert(event, this)");
+    $("#search_form").find('.form-control').attr("id","searchtextbox");
+    $("#search_formmb").find('.form-control').attr("onKeyPress","enterpressalertmb(event, this)");
+    $("#search_formmb").find('.form-control').attr("id","searchtextboxmobile");
+    function getSiteEng() {
+        window.location="https://www.parliament.go.th/view/1/representatives/EN-US";
+
+    }
+    
+    function getSiteThai() {
+        //alert('test');
+        var lang = '';
+        if(lang !="TH-TH"){
+            window.location="https://www.parliament.go.th/";
+        }
+      
+
+    }
+    function getSiteEng() {
+        //alert('test');
+       var lang = '';
+        if(lang !="EN-US"){
+            window.location="https://www.parliament.go.th/";
+        }
+      
+
+    }
+    
+    function search_module () {
+
+        window.location="https://www.parliament.go.th/view/"+$('#portal').val()+"/search_result/"+$('#searchtextbox').val()+"/contents/TH-TH";
+      
+    } 
+    
+    function search_modulemobile () {
+
+        window.location="https://www.parliament.go.th/view/"+$('#portal').val()+"/search_result/"+$('#searchtextboxmobile').val()+"/contents/TH-TH";
+
+    } 
+    
+        
+    
+
+    function commaSeparateNumber(val) {
+        while (/(d+)(d{3})/.test(val.toString())) {
+            val = val.toString().replace(/(d)(?=(ddd)+(?!d))/g, "$1,");
+        }
+        return val;
+    }
+
+</script>
+
+<!-- Start Open Web Analytics Tracker -->
+<script>
+
+</script>
+<!-- End Open Web Analytics Code -->
+<script>
+        $(function(){
+            jQuery('#searchtextbox').keydown(function (event) {
+                var keypressed = event.keyCode || event.which;
+                if (keypressed == 13) {
+                    search_module();
+                }
+            })
+
+            $("a").removeClass("active");
+            $('#182').attr('class','active');
+
+            $('a.drop').bind('click', function(event) {
+                var $anchor = $(this);
+                $('html, body').stop().animate({
+                    scrollTop: $($anchor.attr('href')).offset().top
+                }, 1000, 'easeInOutExpo');
+                event.preventDefault();
+            });
+
+            $(".dmtop").click(function() {
+              $("html, body").animate({ scrollTop: 0 }, "slow");
+              return false;
+            });
+            
+
+           
+        });
+
+    </script>     
+</body>
+</html>
+
+

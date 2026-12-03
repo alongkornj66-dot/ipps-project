@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ค้นหา | สถาบันนโยบายศึกษา</title>
+<meta name="description" content="ค้นหาบทความ สิ่งพิมพ์ และสื่อความรู้ของสถาบันนโยบายศึกษา">
+<!--#include file="partials/head.html" -->
+</head>
+<body data-page="search">
+<!--#include file="partials/header.html" -->
+<main id="main-content">
+  <section class="page-hero page-hero--compact">
+    <div class="container"><div class="page-hero__inner" style="max-width:none">
+      <span class="page-hero__eyebrow"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-search"></use></svg> ค้นหา</span>
+      <h1 class="page-hero__title" style="margin-bottom:18px">ค้นหาเนื้อหา</h1>
+      <form class="search-hero" role="search" data-search-form>
+        <label class="sr-only" for="s-q">คำค้นหา</label>
+        <input class="input" id="s-q" name="q" type="search" placeholder="พิมพ์ชื่อเรื่อง คำสำคัญ หรือชื่อผู้เขียน" autocomplete="off">
+        <button class="btn btn--gold btn--lg" type="submit"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-search"></use></svg> ค้นหา</button>
+      </form>
+    </div></div>
+    <nav class="crumbs" aria-label="เส้นทางนำทาง"><div class="container"><ol><li><a href="index.html">หน้าแรก</a></li><li aria-current="page">ค้นหา</li></ol></div></nav>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="filters">
+        <div class="filters__tools">
+          <label class="sr-only" for="s-sec">ส่วนของเว็บไซต์</label><select class="select" id="s-sec" data-s-sec></select>
+          <label class="sr-only" for="s-cat">หมวดหมู่</label><select class="select" id="s-cat" data-s-cat></select>
+          <label class="sr-only" for="s-year">ปีที่เผยแพร่</label><select class="select" id="s-year" data-s-year></select>
+        </div>
+        <button class="btn btn--ghost btn--sm" type="button" data-s-clear><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-x"></use></svg> ล้างตัวกรอง</button>
+      </div>
+      <p class="result-count" data-count aria-live="polite"></p>
+      <div data-results><div class="skeleton" style="height:420px"></div></div>
+      <nav class="pager" data-pager aria-label="เลขหน้า"></nav>
+    </div>
+  </section>
+</main>
+<!--#include file="partials/footer.html" -->
+<script type="module" src="assets/js/pages/search.js"></script>
+</body>
+</html>

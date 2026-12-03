@@ -1,0 +1,112 @@
+  /* thai */
+@font-face {
+  font-family: 'Kanit';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/kanit/v15/nKKU-Go6G5tXcr4-ORWzVaFrNlJzIu4.woff2) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+
+@font-face {
+  font-family: 'Kanit';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/kanit/v15/nKKZ-Go6G5tXcraBGwCKd6xBDFs.woff2) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+
+@font-face {
+  font-family: 'Kanit';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/kanit/v15/nKKU-Go6G5tXcr5mOBWzVaFrNlJzIu4.woff2) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+
+@font-face {
+  font-family: 'Kanit';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/kanit/v15/nKKU-Go6G5tXcr5KPxWzVaFrNlJzIu4.woff2) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+
+@font-face {
+  font-family: 'Kanit';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/kanit/v15/nKKU-Go6G5tXcr4uPhWzVaFrNlJzIu4.woff2) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+
+@font-face {
+  font-family: 'Kanit';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/kanit/v15/nKKU-Go6G5tXcr4yPRWzVaFrNlJzIu4.woff2) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+
+  #row-four_col-two #paging_button, 
+  #row-four_col-two-2 #paging_button {
+    display: none;
+    font-size: 14px;
+    position: absolute;
+    bottom: -0.5em;
+    right: 2.5em;
+  }
+  #row-four_col-two input[type="button"], 
+  #row-four_col-two-2 input[type="button"] {
+    position: absolute;
+    right: 3em;
+    bottom: 2.5px;
+  }
+  #news_parliament_15 .title {
+    font-size: 20px;
+    font-weight: 400;
+    /* height: 45px; */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: initial;
+    -webkit-line-clamp: 4;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    font-family: 'Kanit';
+    margin: 0;
+    line-height: 22.5px;
+  }
+  #news_parliament_15 .news_date {
+    padding-top: 10px;
+    color: #000000;
+    font-size: 18px;
+    /* height: 25px; */
+  }
+  #news_parliament_15 .news_link img {
+    filter: invert(40%) sepia(0%) saturate(0%) hue-rotate(20deg) brightness(100%) contrast(85%);
+  }
+  #news_parliament_15 .news_link:hover img {
+    filter: invert(50%) sepia(100%) saturate(5500%) hue-rotate(335deg) brightness(85%) contrast(95%);
+  }
+  #news_parliament_15 .news_link:hover .row {
+    background-image: linear-gradient(#ffffff, #d5d5d5);
+  }
+  #news_parliament_15 .row-divider {
+    border-bottom: 1px solid #c5c5c5;
+  }
+  #news_parliament_15 .row-divider:after {
+    display: none;
+  }
+  #news_parliament_15 .news_link:hover .title {
+    color: #d43042;
+  }
+  @media (max-width: 991px) {
+    #news_parliament_15 .title {
+      font-size: 18px;
+    }
+  }

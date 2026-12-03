@@ -1,0 +1,100 @@
+/* ==========================================================================
+   Design tokens — change the look of the whole site here.
+   Colours come from the IPPS banner of www.fpps.or.th (indigo, deep teal, green,
+   orange, coral, violet, peach). Never hard-code a colour, shadow or radius in
+   other files: add or reuse a token instead.
+   ========================================================================== */
+:root {
+  /* Typography */
+  --font-head: 'Kanit', 'Leelawadee UI', 'Tahoma', sans-serif;
+  --font-body: 'Sarabun', 'Leelawadee UI', 'Tahoma', sans-serif;
+  --fs-scale: 1;                       /* set by the font-size tool (ก- ก ก+) */
+  --fs-xs: .8125rem; --fs-sm: .9rem; --fs-md: 1rem; --fs-lg: 1.125rem; --fs-xl: 1.375rem;
+  --fs-2xl: 1.75rem; --fs-3xl: 2.25rem; --fs-4xl: clamp(2rem, 4.2vw, 3.1rem);
+  --lh-body: 1.75; --lh-head: 1.35;
+
+  /* Palette — IPPS banner */
+  --brand-950: #0b1330; --brand-900: #141c48; --brand-800: #1f2870; --brand-700: #2d378c;
+  --brand-600: #3a46a3; --brand-500: #5361b8; --brand-400: #7f8bd0; --brand-200: #d6daf2; --brand-100: #eef0fa;
+  --teal-900: #003851; --teal-800: #0b4a66; --teal-600: #1f6f8b;
+  --leaf-600: #138a3f; --leaf-500: #1bb754;
+  --sun-700: #9a4f00; --sun-600: #d9730d; --sun-500: #f7941d; --sun-300: #fbc06b; --sun-100: #fff1dc;
+  --coral-600: #c63a4b; --coral-500: #ef5b6b;
+  --violet-600: #6b3fa0;
+  --sky-500: #2f9ce0;
+  --peach: #fad9a6;
+  --mist-300: #d5dbea; --mist-200: #e8ecf5; --mist-100: #f4f6fb; --stone-500: #7b8499;
+  --white: #ffffff; --black: #000000;
+
+  /* Roles */
+  --bg: var(--white);
+  --surface: var(--mist-100);
+  --surface-2: var(--mist-200);
+  --card: var(--white);
+  --ink: #1a2133;                       /* body text, 15:1 on white */
+  --ink-2: #39425a;
+  --muted: #545e75;                     /* 6.4:1 on white */
+  --heading: var(--brand-800);
+  --line: #dfe4ee;
+  --line-strong: #c4cce0;
+  --primary: var(--brand-700);
+  --primary-hover: var(--brand-800);
+  --on-primary: var(--white);
+  --accent: var(--sun-500);
+  --accent-ink: var(--sun-700);
+  --link: var(--brand-700);
+  --link-hover: var(--brand-900);
+  --focus: var(--sun-500);
+  --success: #1f7a3d; --danger: #b3261e; --warning: #8a5a00; --info: #24527a;
+
+  --topbar-bg: var(--brand-950);
+  --topbar-ink: #e8ecf7;
+  --nav-bg: linear-gradient(90deg, var(--teal-900) 0%, var(--brand-800) 55%, var(--brand-700) 100%);
+  --nav-ink: #f4f6fd;
+  --nav-drop-bg: var(--brand-800);
+  --footer-bg: var(--brand-950);
+  --footer-ink: #dfe4f3;
+  --hero-ink: var(--white);
+  --wood-1: #b98b5a; --wood-2: #a77a4b; --wood-3: #8c6239; --wood-plank: #6f4a29;
+
+  /* Shape & depth */
+  --radius-xs: 4px; --radius-s: 6px; --radius-m: 10px; --radius-l: 16px; --radius-xl: 24px; --radius-pill: 999px;
+  --shadow-1: 0 1px 2px rgb(15 23 58 / .08), 0 2px 10px rgb(15 23 58 / .06);
+  --shadow-2: 0 10px 30px rgb(15 23 58 / .16);
+  --shadow-3: 0 18px 50px rgb(8 12 32 / .3);
+  --ring: 0 0 0 3px var(--focus);
+
+  /* Layout & motion */
+  --container: 1240px;
+  --gutter: clamp(16px, 3vw, 28px);
+  --header-h: 64px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --dur: 220ms;
+  --overlay: rgb(8 12 32 / .62);
+}
+
+/* Font size tool: ก- ก ก+ (stored per visitor) */
+html[data-fs="sm"] { --fs-scale: .9; }
+html[data-fs="lg"] { --fs-scale: 1.15; }
+html[data-fs="xl"] { --fs-scale: 1.3; }
+
+/* Colour tool — high-contrast schemes (solid colours, borders instead of shadows) */
+html[data-theme="dark"],
+html[data-theme="yellow"] {
+  --bg: #000; --surface: #000; --surface-2: #111; --card: #000;
+  --ink: #fff; --ink-2: #fff; --muted: #f2f2f2; --heading: #fff;
+  --line: #fff; --line-strong: #fff;
+  --primary: #000; --primary-hover: #222; --on-primary: #fff;
+  --accent: #fff; --accent-ink: #fff; --link: #fff; --link-hover: #fff; --focus: #ffd400;
+  --topbar-bg: #000; --topbar-ink: #fff; --nav-bg: #000; --nav-ink: #fff; --nav-drop-bg: #000;
+  --footer-bg: #000; --footer-ink: #fff; --overlay: rgb(0 0 0 / .85);
+  --shadow-1: none; --shadow-2: none; --shadow-3: none;
+}
+html[data-theme="yellow"] {
+  --ink: #ffe600; --ink-2: #ffe600; --muted: #ffe600; --heading: #ffe600;
+  --line: #ffe600; --line-strong: #ffe600; --accent: #ffe600; --accent-ink: #ffe600;
+  --link: #ffe600; --link-hover: #fff; --on-primary: #ffe600; --topbar-ink: #ffe600; --nav-ink: #ffe600; --footer-ink: #ffe600;
+}
+
+/* Mourning mode (config.js → mourning: true) */
+html.is-mourning { filter: grayscale(1); }

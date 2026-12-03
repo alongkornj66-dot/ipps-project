@@ -1,0 +1,2163 @@
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="RkbznG33-mciaRNFB89otvRaz15EK6fuVC09mB6GXnU">
+    <link rel="shortcut icon" href="https://www.parliament.go.th/assets/images/icon/favicon.ico">
+
+    <!-- Default favicon -->
+    <link rel="shortcut icon" href="https://www.parliament.go.th/assets/images/icon/favicon.ico" type="image/x-icon">
+    
+    <!-- Widely used favicon -->
+    <link rel="icon" href="https://www.parliament.go.th/assets/images/logo-icon.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="https://www.parliament.go.th/assets/images/logo-icon.png" sizes="16x16" type="image/png">
+    
+    <!-- For Apple mobile devices -->
+    <link rel="apple-touch-icon" href="https://www.parliament.go.th/assets/images/logo-icon.png" sizes="152x152">
+    <link rel="apple-touch-icon" href="https://www.parliament.go.th/assets/images/logo-icon.png" sizes="120x120">
+    <link rel="apple-touch-icon" href="https://www.parliament.go.th/assets/images/logo-icon.png" sizes="180x180">
+    
+    <!-- For Android Chrome -->
+    <link rel="icon" sizes="192x192" href="https://www.parliament.go.th/assets/images/logo-icon.png">
+    <link rel="icon" sizes="512x512" href="https://www.parliament.go.th/assets/images/logo-icon.png">
+
+    <!-- For Windows 8/10 Tiles -->
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/assets/images/logo-icon.png">
+    
+    <!-- For Safari Pinned Tab -->
+    <link rel="mask-icon" href="https://www.parliament.go.th/assets/images/logo-icon.svg" color="#5bbad5">
+    
+    <!-- For Opera Speed Dial -->
+    <link rel="icon" type="image/svg+xml" href="https://www.parliament.go.th/assets/images/logo-icon.svg">
+ 
+    <script src="https://www.parliament.go.th/assets/js/jquery-3.3.1.min.js"></script>
+
+    <script src="https://www.parliament.go.th/assets/js/lazysizes.min.js?v=261110103403"></script>
+<!-- Matomo -->
+<script>
+    document.documentElement.style.filter = "grayscale(70%)";
+  var _paq = window._paq = window._paq || [];
+  var portalid = '18';
+  /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  (function() {
+    var u="//www.parliament.go.th/analytics/";
+    _paq.push(['setTrackerUrl', u+'matomo.php']);
+    _paq.push(['setSiteId', '1']);
+
+    if(portalid == 61){
+        var secondaryTracker = 'https://www.parliament.go.th/analytics/matomo.php';
+        var secondaryWebsiteId = 3;
+        // Also send all of the tracking data to the new Matomo server
+        _paq.push(['addTracker', secondaryTracker, secondaryWebsiteId]);
+    }else if(portalid == 55){
+        var thirdTracker = 'https://www.parliament.go.th/analytics/matomo.php';
+        var thirdWebsiteId = 2;
+        // Also send all of the tracking data to the new Matomo server
+        _paq.push(['addTracker', thirdTracker, thirdWebsiteId]);
+    }else if(portalid == 18){
+        var fothTracker = 'https://www.parliament.go.th/analytics/matomo.php';
+        var fothWebsiteId = 4;
+        // Also send all of the tracking data to the new Matomo server
+        _paq.push(['addTracker', fothTracker, fothWebsiteId]);
+    }else if(portalid == 82){
+        document.documentElement.style.filter = "grayscale(0)";
+        var fiveTracker = 'https://www.parliament.go.th/analytics/matomo.php';
+        var fiveWebsiteId = 5;
+        // Also send all of the tracking data to the new Matomo server
+        _paq.push(['addTracker', fiveTracker, fiveWebsiteId]);
+        _paq.push(['trackPageView']);
+    }else if(portalid == 104){
+        var sixTracker = 'https://www.parliament.go.th/analytics/matomo.php';
+        var sixWebsiteId = 6;
+        // Also send all of the tracking data to the new Matomo server
+        _paq.push(['addTracker', sixTracker, sixWebsiteId]);
+    }else if(portalid == 88){
+        var sevenTracker = 'https://www.parliament.go.th/analytics/matomo.php';
+        var sevenWebsiteId = 7;
+        // Also send all of the tracking data to the new Matomo server
+        _paq.push(['addTracker', sevenTracker, sevenWebsiteId]);
+    }else if(portalid == 97){
+        var eighthTracker = 'https://www.parliament.go.th/analytics/matomo.php';
+        var eighthWebsiteId = 8;
+        // Also send all of the tracking data to the new Matomo server
+        _paq.push(['addTracker', eighthTracker, eighthWebsiteId]);
+    }else if(portalid == 84){
+        var nineTracker = 'https://www.parliament.go.th/analytics/matomo.php';
+        var nineWebsiteId = 9;
+        // Also send all of the tracking data to the new Matomo server
+        _paq.push(['addTracker', nineTracker, nineWebsiteId]);
+    }else if(portalid == 79){
+        var twelveTracker = 'https://www.parliament.go.th/analytics/matomo.php';
+        var twelveWebsiteId = 12;
+        // Also send all of the tracking data to the new Matomo server
+        _paq.push(['addTracker', twelveTracker, twelveWebsiteId]);
+    }else if(portalid == 10){
+        // console.log('portalid Yimsiam' + portalid);
+        var tenTracker = 'https://www.parliament.go.th/analytics/matomo.php';
+        var tenWebsiteId = 10;
+        // Also send all of the tracking data to the new Matomo server
+        _paq.push(['addTracker', tenTracker, tenWebsiteId]);
+        _paq.push(['trackPageView']);
+    }
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.type='text/javascript'; g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+  })();
+</script>
+<!-- End Matomo Code -->
+ <!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-224892951-1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-224892951-1');
+  gtag('config', 'G-Q7PQ042R58');
+</script>
+
+                 <link rel="stylesheet" href="assets/theme/Main_theme/main_visit_parliament.css">
+    <link rel="stylesheet" href="assets/theme/Main_theme/files/css/purchase.css" media="all"><link rel="stylesheet" href="assets/theme/Main_theme/files/css/11fontsheet.css" media="all"><link rel="stylesheet" href="assets/theme/Main_theme/files/css/9style.css" media="all"><link href="https://www.parliament.go.th/assets/theme/Main_theme/files/css/1bootstrap.css?v=261125103403" rel="stylesheet" type="text/css" media="all"><link rel="stylesheet" href="assets/theme/Main_theme/files/css/12widget.css" media="all"><link rel="stylesheet" href="assets/theme/Main_theme/files/css/aresponsive.css" media="all"><link href="https://www.parliament.go.th/assets/theme/Main_theme/files/css/8font-awesome.css?v=261125103403" rel="stylesheet" type="text/css" media="all"><link rel="stylesheet" href="assets/theme/Main_theme/files/css/bbpress.css" media="all"><link href="https://www.parliament.go.th/assets/theme/Main_theme/files/css/5owl.carousel.css?v=261125103403" rel="stylesheet" type="text/css" media="all"><link rel="stylesheet" href="assets/theme/Main_theme/files/css/gallery.css" media="all"><link rel="stylesheet" href="assets/theme/Main_theme/files/css/2fullwidth.css" media="all"><link rel="stylesheet" href="assets/theme/Main_theme/files/css/cardprofile.css" media="all"><link rel="stylesheet" href="assets/theme/Main_theme/files/css/style-custom.css" media="all"><link rel="stylesheet" href="assets/theme/Main_theme/files/css/event_list.css" media="all"><link href="https://www.parliament.go.th/assets/theme/Main_theme/files/css/6owl.theme.css?v=261125103403" rel="stylesheet" type="text/css" media="all"><link href="https://www.parliament.go.th/assets/theme/Main_theme/files/css/7jquery.bxslider.css?v=261125103403" rel="stylesheet" type="text/css" media="all"><link href="https://www.parliament.go.th/assets/theme/Main_theme/files/css/preloader.gif?v=261125103403" rel="stylesheet" type="text/css" media="all"><link rel="stylesheet" href="assets/theme/Main_theme/files/css/stylefont.css" media="all"><link href="https://www.parliament.go.th/assets/theme/Main_theme/files/css/4magnific-popup.css?v=261125103403" rel="stylesheet" type="text/css" media="all"><link rel="stylesheet" href="assets/theme/Main_theme/files/css/bfontsheet.css" media="all"><link href="https://www.parliament.go.th/assets/theme/Main_theme/files/css/clndr.css?v=261125103403" rel="stylesheet" type="text/css" media="all"><link href="https://www.parliament.go.th/assets/theme/Main_theme/files/css/simister.css?v=261125103403" rel="stylesheet" type="text/css" media="all"><link rel="stylesheet" href="assets/theme/Main_theme/files/css/tab-stats.css" media="all"><link rel="stylesheet" href="assets/theme/Main_theme/files/css/custom.css" media="all"><link rel="stylesheet" href="assets/theme/Main_theme/files/css/stylesheet.css" media="all"><link href="https://www.parliament.go.th/assets/theme/Main_theme/files/css/style-custom.css----?v=261125103403" rel="stylesheet" type="text/css" media="all"><link rel="stylesheet" href="assets/theme/Main_theme/files/css/3settings.css" media="all"><link href="https://www.parliament.go.th/assets/theme/Main_theme/files/css/flexslider.css?v=261125103403" rel="stylesheet" type="text/css" media="all"><link rel="stylesheet" href="assets/theme/Main_theme/files/css/cwidget.css" media="all">        <link rel="stylesheet" href="assets/css/style1.css">
+        <link rel="stylesheet" href="assets/css/style3.css">
+    <script src="assets/theme/Main_theme/files/js/player.js"></script><script src="assets/theme/Main_theme/files/js/wcag.js"></script><script src="https://www.parliament.go.th/assets/theme/Main_theme/files/js/gallery.js?v=261125103403"></script><script src="https://www.parliament.go.th/assets/theme/Main_theme/files/js/wow.min.js?v=261125103403"></script><script src="https://www.parliament.go.th/assets/theme/Main_theme/files/js/plugins.js?v=261125103403"></script><script src="https://www.parliament.go.th/assets/theme/Main_theme/files/js/jquery.fancybox.js?v=261125103403"></script><script src="https://www.parliament.go.th/assets/theme/Main_theme/files/js/jquery.magnific-popup.min.js?v=261125103403"></script><script src="https://www.parliament.go.th/assets/theme/Main_theme/files/js/justgage.js?v=261125103403"></script><script src="https://www.parliament.go.th/assets/theme/Main_theme/files/js/canvasjs.min.js?v=261125103403"></script><script src="assets/theme/Main_theme/files/js/line-script.js"></script><script src="assets/theme/Main_theme/files/js/Messenger_pbo.js"></script><script src="https://www.parliament.go.th/assets/theme/Main_theme/files/js/cookie.js?v=261125103403"></script><script src="assets/theme/Main_theme/files/js/carousel.js"></script><script src="assets/theme/Main_theme/files/js/font-script.js"></script><script src="assets/theme/Main_theme/files/js/script.js"></script><script src="https://www.parliament.go.th/assets/theme/Main_theme/files/js/bootstrap.js?v=261125103403"></script><script src="https://www.parliament.go.th/assets/theme/Main_theme/files/js/raphael-2.1.4.min.js?v=261125103403"></script><script src="https://www.parliament.go.th/assets/theme/Main_theme/files/js/jquery.fancybox.min.js?v=261125103403"></script>        <title>วิดีโอ</title>
+    <meta name="description" content="วิดีโอ">
+    <meta name="keywords" content="สำนักงานเลขาธิการสภาผู้แทนราษฎร">
+            <meta property="og:title" content="วิดีโอ">
+        <meta property="og:description" content="วิดีโอ">
+        <meta property="og:image" content="https://www.parliament.go.th/assets/images/logo-icon.png?v=261125103403">
+        
+      <script type='text/javascript' src='https://platform-api.sharethis.com/js/sharethis.js#property=64ec48af0352c00019d167a8&product=sop' async='async'></script>
+</head>
+<body>
+
+<div class="form_content_designs" id="form_content_design" > 
+
+    
+    <div class="bg_contents" id="bg_content">
+        <div class="form_design_pageds" id="form_design_pages" >
+        <input type='hidden' name='portal' id='portal' value='18' >
+
+        <div class="both_contents" id="both_content">    
+
+        
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+<style>
+@import url('https://fonts.googleapis.com/css?family=Kanit:300,400,500,600&subset=thai');
+/* @import url("http://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,400,700,600,300"); */
+
+.font-size-base {
+    font-size: 1rem;
+}
+
+.font-size-sm {
+    font-size: 0.925rem;
+}
+
+.font-size-xs {
+    font-size: 0.8rem;
+}
+
+.font-size-lg {
+    font-size: 1.08rem;
+}
+
+.font-size-h1 {
+    font-size: 2rem !important;
+}
+
+.font-size-h2 {
+    font-size: 1.75rem !important;
+}
+
+.font-size-h3 {
+    font-size: 1.5rem !important;
+}
+
+.font-size-h4 {
+    font-size: 1.35rem !important;
+}
+
+.font-size-h5 {
+    font-size: 1.25rem !important;
+}
+
+.font-size-h6 {
+    font-size: 1.175rem !important;
+}
+
+.display1 {
+    font-size: 5.5rem !important;
+}
+
+.display2 {
+    font-size: 4.5rem !important;
+}
+
+.display3 {
+    font-size: 3.5rem !important;
+}
+
+.display4 {
+    font-size: 2.5rem !important;
+}
+
+.display5 {
+    font-size: 2.25rem !important;
+}
+
+.navbar {
+    margin-bottom: 0px !important; 
+  }
+  /* Font */
+  @font-face {
+    font-family: "Kanit_Medium";
+    src: url("https://www.parliament.go.th/assets/portals/1/images/House_of_Representatives/font/Kanit_Medium.ttf");
+  }
+  @font-face {
+    font-family: "Kanit_Regular";
+    src: url("https://www.parliament.go.th/assets/portals/1/images/House_of_Representatives/font/Kanit_Regular.ttf");
+  }
+  @font-face {
+    font-family: "Kanit_SemiBold";
+    src: url("https://www.parliament.go.th/assets/portals/1/images/House_of_Representatives/font/Kanit_SemiBold.ttf");
+  }
+  /* CSS Element Style */
+  html { min-width: 425px; }
+  @media (max-width: 424px) {
+    html { zoom: calc(100% / 1.2); }
+    #home-btn-mobile { zoom: 1.015; }
+  }
+  body {
+    min-width: 425px;
+    overflow-x: hidden;
+    font-family: "Kanit_Regular";
+  }
+  a { font-family: "Kanit_Regular" !important; }
+  .text-white {
+    color: white;
+    text-decoration: none !important;
+    font-size: 14px;
+  }
+  .navbar-default .nav-pills {
+    display: block;
+    margin-top: 12.5px !important;
+    padding: 0;
+  }
+  .navbar-default .nav-pills > li {
+    margin-left: 10px !important;
+  }
+  #navbar-gradient-red {
+    background-image: linear-gradient(#410808, #820f0f);
+    width: 100%;
+  }
+  #top-content-bg {
+    /* background-image: url("https://www.parliament.go.th/assets/portals/1/images/House_of_Representatives/top_content_bg.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: bottom;
+    background-color: #820f0f; */
+  }
+  #row-two-bg {
+    /* background-image: url("https://www.parliament.go.th/assets/portals/1/images/House_of_Representatives/content1_bg.png");
+    background-repeat: no-repeat;
+    background-size: cover; */
+    /* background-color: #ffffff; */
+    box-shadow: 0 9px 10px -7px rgb(82 63 105 / 23%);
+  }
+  #row-three-bg {
+    background: #ffffff;
+    /* background-image: linear-gradient(#ffffff, #e5dcca); */
+    /* background-image: url("https://www.parliament.go.th/assets/portals/1/images/BG_event_new.webp");
+    background-repeat: no-repeat;
+    background-size: cover; */
+  }
+  /* #row-five-bg {
+    background-image: url("https://www.parliament.go.th/assets/portals/1/images/House_of_Representatives/content2_bg.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: bottom;
+    padding: 35px;
+  } */
+  #row-six-bg {
+    background-color: #ffffff; 
+    padding: 35px;
+  }
+  footer {
+    background-image: url("https://www.parliament.go.th/assets/portals/1/images/footer_bg_new.webp");
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+  .footer-font { font-size: 16px; }
+  @media (max-width: 767px) {
+    .footer-font { font-size: 14px !important; }
+  }
+  @media (min-width: 992px) and (max-width: 1199px) {
+    .footer-font { font-size: 14px !important; }
+  }
+  /* header #server_menu ul.nav.nav-pills li a, 
+  header #server_menu ul.nav.nav-pills li a:hover {
+    background-color: transparent;
+  }
+  header #server_menu ul.nav.nav-pills li a:hover {
+    color: #efe498;
+  } */
+  header #navbar-guildline, header #navbar-guildline ul {
+    background-color: #acaaaa;
+  }
+  /* header #navbar-guildline #guildline-list li:nth-child(odd) {
+    background-image: linear-gradient(#dddcdc, #bcb9b9);
+  } */
+  header #navbar-guildline #guildline-list {
+    text-align: end;
+    padding: 7.5px 0;
+    height: 50px;
+  }
+  header #navbar-guildline ul#guildline-list > div, 
+  header #navbar-guildline ul#guildline-list > div > li {
+    display: inline-block !important;
+  }
+  header #navbar-guildline ul#guildline-list .navi-text-header {
+    display: inline-block;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    padding: 5px;
+    line-height: 12.5px;
+    font-size: 15px !important;
+    text-align: center;
+  }
+  header #navbar-guildline ul#guildline-list #lang_menu:hover #lang_dropdown, 
+  header #sitelink_home:hover #sitelink_dropdown, 
+  header #sitelink_home_mobile:hover #sitelink_dropdown {
+    display: block;
+  }
+  header #navbar-guildline ul#guildline-list #lang_dropdown {
+    position: absolute;
+    z-index: 1;
+    text-align: left;
+    margin-top: 12.5px;
+    display: none;
+  }
+  header #sitelink_dropdown {
+    position: absolute;
+    z-index: 10000;
+    text-align: left;
+    margin-top: 22.5px;
+    display: none;
+    margin-left: -175px;
+  }
+  header #sitelink_home_mobile #sitelink_dropdown {
+    margin-top: 22.5px;
+    margin-left: -175px;
+  }
+  header #navbar-guildline ul#guildline-list #lang_dropdown .lang_list, 
+  header #sitelink_dropdown .site_list {
+    background-color: #d5d5d5 !important;
+    transition: all .25s ease;
+  }
+  header #navbar-guildline ul#guildline-list #lang_dropdown .lang_list:hover, 
+  header #sitelink_dropdown .site_list:hover {
+    background-color: #eae7e7 !important;
+  }
+  header #navbar-guildline ul#guildline-list #lang_dropdown .lang_list > a {
+    padding: 11px 15px;
+    font-size: 12px;
+    font-weight: bold;
+    width: 150px;
+    display: block;
+    border-bottom: 1px solid rgba(150, 150, 150, 0.15);
+  }
+  header #sitelink_dropdown .site_list > a {
+    padding: 11px 15px;
+    font-size: 12px;
+    font-weight: bold;
+    width: 210px;
+    display: block;
+    border-bottom: 1px solid rgba(150, 150, 150, 0.15);
+    text-decoration: none;
+    color: #555;
+  }
+  header #navbar-guildline ul#guildline-list #lang_dropdown .lang_list:hover > a, 
+  header #sitelink_dropdown .site_list:hover > a {
+    color: #aa0000 !important;
+  }
+  .blindness li {
+    border-left: 0px !important;
+  }
+  .navbar-toggle .icon-bar {
+    background-color: white;
+  }
+  #button-open-navbar {
+    background-color: #800000;
+  }
+  #search_form:after {
+    /* line-height: 50px;
+    margin-top: -50px; */
+    display: none;
+  }
+  #search_form > input {
+    height: 50px;
+    border: 0;
+    border-radius: 0;
+    background-image: linear-gradient(#dddcdc, #bcb9b9);
+  }
+  #server_menu_new {
+    display: flex;
+    margin: 22.5px 0px 0px;
+    justify-content: center;
+  }
+  #server_menu_new > div {
+    width: 100%;
+  }
+  #server_menu_new #cssmenu, #cssmenu ul li:hover {
+    background-color: transparent !important;
+  }
+  /* #server_menu_new #cssmenu > div {
+    display: none !important;
+  }
+  #server_menu_new #cssmenu > ul {
+    display: block !important;
+    padding-left: 15px;
+  } */
+  #server_menu_new #cssmenu > ul > li > a {
+    color: white !important;
+  }
+  #server_menu_new #cssmenu > ul > li:hover > a {
+    color: #efe498 !important;
+  }
+  #server_menu_new #cssmenu > ul > li:hover > ul li {
+    background-color: #d5d5d5 !important;
+  }
+  #server_menu_new #cssmenu > ul > li:hover > ul li:hover {
+    background-color: #eae7e7 !important;
+  }
+  #server_menu_new #cssmenu > ul li ul li a {
+    /* color: #AA0000; */
+    color: #666666;
+    font-weight: bold;
+  }
+  #server_menu_new #cssmenu > ul li ul li:hover > a {
+    color: #aa0000 !important;
+  }
+  #server_menu_new #search_form {
+    display: none;
+  }
+  .bt { background-color: transparent !important; }
+  #cssmenu > ul > li.has-sub > a:before,
+  #cssmenu > ul > li.has-sub > a:after {
+    /* background-color: white !important; */
+    border-top: 4px solid white !important;
+  }
+  #cssmenu ul li { border-top: 0 !important; }
+  #cssmenu .submenu-button { border-left: 0 !important; }
+  #cssmenu .button:before, #cssmenu .button:after {
+    background-color: white !important;
+    border-bottom: 0 !important;
+  }
+  #row-six_col-12 .owl-item img.img-responsive {
+    filter: grayscale(0.75) opacity(0.9) drop-shadow(0 0 0 red);
+  }
+  #row-six_col-12 .owl-item:hover img.img-responsive {
+    filter: unset;
+  }
+  #row-six_col-12 .owl-dots > .owl-dot.active > span {
+    background-color: #820f0f;
+  }
+  #row-six_col-12 .owl-dots > .owl-dot > span {
+    background-color: #acaaaa;
+  }
+  .owl-carousel .owl-dots .owl-dot {
+    margin-top: 15px;
+  }
+  .bottom-left {
+    position: absolute;
+    bottom: 0px;
+    left: 0px;
+    width: 100%;
+    height: auto;
+  }
+  .bottom-right {
+    position: absolute;
+    bottom: 0px;
+    right: 0px;
+    width: 100%;
+    height: auto;
+  }
+  .tiva-timetable {
+    font-family: 'Kanit_Regular' !important;
+    margin: 15px 0 !important;
+    float: unset !important;
+  }
+  .time-navigation {
+    text-shadow: 0px 2px 5px rgb(51 51 51 / 20%);
+  }
+  .calendar-daycounter {
+    font-size: 1.5em !important;
+    color: #7f7f7f;
+  }
+  body .tiva-timetable table.timetable-month td.calendar-day {
+    height: 50px !important;
+    padding: 10px 7.5px !important;
+  }
+  th.timetable-header {
+    background-color: #820f0f !important;
+  }
+  .popup-header {
+    font-size: 1.5em !important;
+    font-family: 'Kanit_SemiBold';
+  }
+  .popup-body {
+    font-family: 'Kanit_Regular';
+  }
+  .popup-body > .timetable-desc > p {
+    font-size: 1.25em;
+  }
+  .tiva-timetable table.timetable-month, .tiva-timetable table.timetable-month th, .tiva-timetable table.timetable-month td {
+    border: 1px solid #ffffff00;
+  }
+  .tiva-timetable .timetable-month .today .calendar-daycounter {
+    background: #820f0f !important;
+    margin: -5px -2.5px !important;
+    line-height: 20px !important;
+    border-radius: 1em !important;
+  }
+  .tiva-timetable .timetable-month .calendar-day .timetable-item {
+    padding-left: 15px !important;
+  }
+  .tiva-timetable .timetable-month .calendar-day .timetable-item .timetable-title > div {
+    min-width: 10px !important;
+    border-radius: 1em;
+  }
+  .tiva-timetable .time-navigation .navi-icon, .tiva-timetable .time-navigation .navi-time {
+    color: #6a6a6a !important;
+    width: 150px;
+  }
+  .sticky {
+    position: fixed;
+    top: 0;
+    width: 100%;
+  }
+  .mfp-container {
+    background: unset !important;
+  }
+  .mfp-bg.my-mfp-zoom-in.mfp-ready, .mfp-wrap.mfp-close-btn-in.mfp-auto-cursor.my-mfp-zoom-in.mfp-ready {
+    min-width: 425px;
+  }
+  /* Start::Search */
+  header #search_form #searchtextbox:focus {
+    box-shadow: none !important;
+  }
+  header #search_form .fa.fa-search {
+    color: #fff;
+    font-size: 14px;
+    height: 35px;
+    position: absolute;
+    width: 35px;
+    right: 50px;
+    line-height: 50px;
+    margin-top: -50px;
+  }
+  header #search_form .fa.fa-search:hover {
+    cursor: pointer;
+  }
+
+  .logo-video img{
+    position: absolute;
+    width: 170px;
+    margin: 15px 20px;
+    right: 0;
+  }
+
+  /* End::Search */
+  @media (max-width: 767px) {
+    header #server_menu ul.nav.nav-pills {
+      margin-bottom: 12.5px;
+      overflow-x: hidden;
+    }
+    #header_logo_reponsive {
+      padding: 10px 20px !important;
+    }
+    #button-open-navbar {
+      top: 5px; right: 10px; position: relative;
+    }
+    #header-navbar-collapse {
+      display: block !important;
+    }
+  }
+  @media only screen 
+  and (min-device-width: 270px) 
+  and (max-device-width: 768px)
+  and (-webkit-min-device-pixel-ratio: 2) {
+      #video_home{
+        height: calc(100vh - 325px);
+        object-position: 46.5%;
+      }
+      .logo-video img{
+        top: 65px;
+        width: 90px;
+      }
+  }
+  @media (min-width: 768px) and (max-width: 991px) {
+    .navbar-default .nav-pills { margin-bottom: 12.5px; }
+  }
+  @media (min-width: 768px) {
+    .navbar-default .nav-pills { margin-left: 50px; }
+  }
+  @media (min-width: 992px) {
+    .footer-detail {
+      height: 280px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .between_col { display: none !important; }
+    .row-three-bg {
+      justify-content: center;
+      align-items: center;
+    }
+    .row-six-bg {
+      justify-content: center;
+      align-items: center;
+    }
+  }
+  @media (min-width: 1200px) {
+    .card_box .bottom-left:hover, .card_box .bottom-right:hover {
+      bottom: 0.35em !important;
+    }
+  }
+  @media (max-width: 767px) {
+    #server_menu_new #cssmenu {
+      overflow: scroll;
+      max-height: calc(100vh - 115px);
+    }
+    #server_menu_new #cssmenu > div { display: none !important; }
+    #server_menu_new #cssmenu > ul { display: block !important; }
+    #server_menu_new #cssmenu > form { width: 100%; }
+    #server_menu_new #cssmenu > form > input#searchtextboxmobile {
+      width: 85% !important;
+      margin-left: 5px;
+    }
+  }
+  @media (min-width: 768px) and (max-width: 1000px) {
+    #cssmenu > .button { display: block; }
+    #server_menu_new #cssmenu > div { display: block; }
+    #server_menu_new #cssmenu > ul { display: none; }
+  }
+  @media (max-width: 1000px) {
+    #cssmenu .submenu-button.submenu-opened { background: transparent !important; }
+    #cssmenu ul ul li a { background: #d5d5d5 !important; }
+    #cssmenu ul ul li:hover > a { background: #ffffff !important; }
+    #cssmenu > ul > li > .submenu-button:before,
+    #cssmenu > ul > li > .submenu-button:after {
+      /* background-color: white !important; */
+      border-top: 4px solid white !important;
+    }
+  }
+  @media (min-width: 1001px) {
+    #server_menu_new #cssmenu > ul li ul li a { width: 250px; }
+    #server_menu_new #cssmenu > div { display: none !important; }
+    #server_menu_new #cssmenu > ul { display: block !important; }
+  }
+  /* OPTION */
+  .card_box .bottom-left {
+    position: absolute;
+    bottom: 0px;
+    left: 0px;
+    width: 100%;
+    height: auto;
+  }
+  .card_box .bottom-right {
+    position: absolute;
+    bottom: 0px;
+    right: 0px;
+    width: 100%;
+    height: auto;
+  }
+  .card_box .bottom-left:hover, .card_box .bottom-right:hover {
+    bottom: 0.25em;
+  }
+  /* Home */
+  #home-background {
+    width: 100%;
+    object-fit: cover;
+    max-height: 85vh;
+    min-width: 30vh;
+    display: block;
+  }
+  .default-none {
+    width: 100%;
+    display: none;
+  }
+  .card_box .bottom-left.feature_box2 {
+    max-width: 25%;
+    height: auto;
+  }
+  .card_box .bottom-right.feature_box2 {
+    max-width: 25%;
+    height: auto;
+  }
+  .card_box .feature_box2 {
+    height: auto;
+    /* transition: ease all 0.5s; */
+  }
+  .feature_box2:hover img.default-block,
+  .feature_box2:focus img.default-block {
+    display: none;
+  }
+  .feature_box2:hover img.default-none,
+  .feature_box2:focus img.default-none {
+    display: inline;
+  }
+  .card_box:hover > .feature_box2:not(:hover) img.default-block {
+    display: none;
+  }
+  .card_box:hover > .feature_box2:not(:hover) img.default-none {
+    display: none;
+  }
+  .card_box .top-list-one {
+    margin-bottom: 2.5%;
+    position: relative;
+  }
+  .card_box .top-list-two {
+    margin-bottom: 5%;
+    position: relative;
+  }
+  /* #row-three_col-12 {
+    padding: 15px;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 3px 9px #ffff;
+  } */
+  @media (max-width: 575px) {
+    .card_box .bottom-left.feature_box2 {
+      max-width: 47.5%;
+      height: auto;
+    }
+    .card_box .bottom-right.feature_box2 {
+      max-width: 47.5%;
+      height: auto;
+    }
+  }
+  @media (min-width: 576px) and (max-width: 767px) {
+    .card_box .bottom-left.feature_box2 {
+      max-width: 45%;
+      height: auto;
+    }
+    .card_box .bottom-right.feature_box2 {
+      max-width: 45%;
+      height: auto;
+    }
+  }
+  /* Tooltip */
+  #line_icon .tooltip-text,
+  #footer_line_icon .tooltip-text,
+  #header_logo_reponsive .tooltip-text {
+    visibility: hidden;
+    background-color: black;
+    color: #fff;
+    text-align: center;
+    border-radius: 5px;
+    padding: 5px;
+    position: absolute;
+    z-index: 1;
+  }
+  #line_icon .tooltip-text {
+    margin-top: -10px;
+  }
+  #footer_line_icon .tooltip-text {
+    margin-top: 45px;
+    margin-left: -67.5px;
+  }
+  #header_logo_reponsive .tooltip-text {
+    margin-left: 10px;
+  }
+  #line_icon .tooltip-text::after,
+  #footer_line_icon .tooltip-text::after,
+  #header_logo_reponsive .tooltip-text::after {
+    content: "";
+    position: absolute;
+    border-width: 5px;
+    border-style: solid;
+  }
+  #line_icon .tooltip-text::after {
+    bottom: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-color: transparent transparent black transparent;
+  }
+  #footer_line_icon .tooltip-text::after {
+    bottom: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-color: transparent transparent black transparent;
+  }
+  #header_logo_reponsive .tooltip-text::after {
+    top: 50%;
+    right: 100%;
+    margin-top: -5px;
+    border-color: transparent black transparent transparent;
+  }
+  #line_icon:hover .tooltip-text,
+  #footer_line_icon:hover .tooltip-text,
+  #header_logo_reponsive:hover .tooltip-text {
+    visibility: visible;
+  }
+</style>
+
+<!-- Home Button Mobile -->
+<style type="text/css">
+  #home-btn-mobile:hover .btn-mobile:not(:hover) img.btn-mobile-img {
+    display: none;
+  }
+  #home-btn-mobile #btn-left-mobile:hover #senate-menu {
+    display: block !important;
+  }
+  #home-btn-mobile #btn-right-mobile:hover #representatives-menu {
+    display: block !important;
+  }
+  #home-btn-mobile .home-menu-mobile {
+    z-index: 1;
+    height: 7.5vw;
+    min-height: 31.875px;
+    position: absolute;
+    bottom: 0;
+  }
+  #home-btn-mobile {
+    width: 100vw !important;
+  }
+  #home-btn-mobile .btn-mobile {
+    width: unset !important;
+  }
+  #home-btn-mobile .btn-mobile-img {
+    height: 18.5vw !important;
+  }
+  #home-btn-mobile .hmm-left {
+    left: 28.5vw !important;
+  }
+  #home-btn-mobile .hmm-right {
+    right: 28.5vw !important;
+  }
+  #home-btn-mobile .hmm-top {
+    bottom: 11vw !important;
+  }
+  #home-btn-mobile .hmm-bottom {
+    bottom: 2vw !important;
+  }
+  @media (max-width: 424px) {
+    #home-btn-mobile {
+      width: unset !important;
+    }
+    #home-btn-mobile .btn-mobile {
+      width: 45% !important;
+    }
+    #home-btn-mobile .btn-mobile-img {
+      height: unset !important;
+      width: 100% !important;
+    }
+    #home-btn-mobile .hmm-left {
+      left: 35vw !important;
+    }
+    #home-btn-mobile .hmm-right {
+      right: 35vw !important;
+    }
+    #home-btn-mobile .hmm-top {
+      bottom: 45px !important;
+    }
+    #home-btn-mobile .hmm-bottom {
+      bottom: 7.5px !important;
+    }
+  }
+
+#navbar-grayline { margin-right: -60px; }
+  .li-navbar-space { padding: 0 5px; }
+  #lang-button { padding-left: 15px; }
+  #blindness_icon { /* position: absolute; */ z-index: 1; /* left: 90px; */ width: fit-content; }
+  #btn-return-mobile {
+    background-color: #fff;
+    padding: 5px;
+    border-radius: 15px;
+    margin: 10px auto;
+    width: 160px;
+    text-align: center;
+  }
+  @media (max-width: 767px) {
+    header #navbar-guildline ul#guildline-list .d-none-sm { display: none !important; }
+    #navbar-grayline { margin-right: 0px; }
+    #facebook_icon { display: none; }
+    #line_icon { display: none; }
+    #lang-button { padding-left: 0px; }
+    #sitelink_home_mobile {
+      position: absolute;
+      padding: 22.5px 0;
+      right: 95px;
+      display: block !important;
+    }
+  }
+  @media (min-width: 768px) and (max-width: 991px) {
+    header #navbar-guildline ul#guildline-list .d-none-md { display: none !important; }
+    #navbar-grayline { margin-right: -60px; }
+    #facebook_icon { display: none; }
+    #line_icon { display: none; }
+    #lang-button { padding-left: 0px; }
+    .li-navbar-space { padding: 0 5px; }
+    #form_search_box { width: 160px !important; }
+    header #search_form .fa.fa-search { right: 255px; }
+    #btn-return-mobile { display: none; }
+  }
+  @media (min-width: 992px) and (max-width: 1199px) {
+    header #navbar-guildline ul#guildline-list .d-none-lg { display: none !important; }
+    #navbar-grayline { margin-right: -65px; }
+    #link_for_disable { position: absolute; left: 85px; }
+    #lang-button { padding-left: 10px; }
+    .li-navbar-space { padding: 0 5px; }
+    #form_search_box { width: 160px !important; }
+    header #search_form .fa.fa-search { right: 255px; }
+    #btn-return-mobile { display: none; }
+  }
+  @media (min-width: 1200px) {
+    #link_for_disable { position: absolute; left: 85px; }
+    .li-navbar-space { padding: 0 5px; }
+    #btn-return-mobile { display: none; }
+  }
+</style>
+<header class="clearfix" style="z-index: 100; width: 100%;">
+  <div class="navbar navbar-fixed-top" style="min-height: 50px;">
+    <div class="top-line visible-lg visible-md hidden-sm hidden-xs" id="navbar-marquee" style="display: none !important;">
+      <div id="marquee" ></div>
+    </div>
+    <!-- MENU ROW 1 -->
+    <div class="top-line visible-lg visible-md visible-sm visible-xs" id="navbar-guildline" style="height: 50px;">
+      <div class="container">
+        <div class="row" id="navbar-grayline">
+          <!-- LEFT -->
+          <!-- <div class="col-sm-1" style="padding: 12.5px 12.5px 12.5px 30px; font-weight: bold;">
+            <a href="javascript:toggleForDisabled();" id="blindness_icon">
+              <img style="width: 25px;" src="/assets/portals/1/images/House_of_Representatives/icon/blindness.png" alt="สำหรับผู้พิการ" title="สำหรับผู้พิการ">
+            </a>
+          </div> -->
+          <!-- RIGHT -->
+          <div class="col-sm-12">
+            <ul id="guildline-list">
+              <!-- Start::Link -->
+              <!-- <div class="li-display">
+                <li id="link_for_disable">
+                  <a href="javascript:toggleForDisabled();">Link to Main Content</a>
+                </li>
+                <li class="li-navbar-space"></li>
+              </div> -->
+              <!-- End::Link -->
+              <!-- Start::Link -->
+              <div class="li-display" style="display: none !important;">
+                <li class>
+                  <a href="javascript:toggleForDisabled();" id="blindness_icon">
+                    <img style="width: 25px;" src="https://www.parliament.go.th/assets/portals/1/images/House_of_Representatives/icon/blindness.png" alt="สำหรับผู้พิการ" title="สำหรับผู้พิการ">
+                  </a>
+                </li>
+                <li class="li-navbar-space"></li>
+              </div>
+              <!-- End::Link -->
+              <div class="li-display">
+                <li class>
+                  <span class="d-none-sm d-none-md">รูปแบบสี</span>
+                  <a href="#" class="color_style" id="style2">
+                    <span class="navi-text-header" style="background-color: white !important; color: black !important;" title="สีปกติ">ก</span>
+                    <!-- <img src="/assets/portals/1/images/color-default.png" title="สีปกติ" /> -->
+                  </a>
+                  <a href="#" class="color_style" id="style1">
+                    <span class="navi-text-header" style="background-color: black !important; color: white !important;" title="สีดำ ขาว">ก</span>
+                    <!-- <img src="/assets/portals/1/images/color-blackwhite.png" title="สีดำ ขาว" /> -->
+                  </a>
+                  <a href="#" class="color_style" id="style3">
+                    <span class="navi-text-header" style="background-color: black !important; color: yellow !important;" title="สีดำ เหลือง">ก</span>
+                    <!-- <img src="/assets/portals/1/images/color-blackyellow.png" title="สีเหลือง ดำ" /> -->
+                  </a>
+                </li>
+                <li class="li-navbar-space"></li>
+              </div>
+              <!--  -->
+              <div class="li-display">
+                <li class>
+                  <span class="d-none-sm d-none-md">ขนาดตัวอักษร</span>
+                  <a href="#" class="font_style" id="smaller">
+                    <span class="navi-text-header" style="background-color: white !important; color: black !important;">-ก</span>
+                    <!-- <img alt="smaller" src="/assets/portals/1/images/font-smaller.png" title="ย่อ" /> -->
+                  </a>
+                  <a href="#" class="font_style" id="font-default">
+                    <span class="navi-text-header" style="background-color: white !important; color: black !important;">ก</span>
+                    <!-- <img alt="default" src="/assets/portals/1/images/font-default.png" title="ขนาดปกติ" /> -->
+                  </a>
+                  <a href="#" class="font_style" id="larger">
+                    <span class="navi-text-header" style="background-color: white !important; color: black !important;">+ก</span>
+                    <!-- <img alt="bigger" src="/assets/portals/1/images/font-bigger.png" title="ขยาย" /> -->
+                  </a>
+                </li>
+                <li class="li-navbar-space"></li>
+              </div>
+              <!--  -->
+              <div class="li-display">
+                <li class>
+                  <a href="https://www.facebook.com/Sara.Infor.visit" id="facebook_icon" target="_blank" style="padding: 0 2px;">
+                    <img style="height: 25px;" src="https://www.parliament.go.th/assets/portals/1/images/House_of_Representatives/icon/fb.png" alt="Facebook">
+                  </a>
+                  <a href="line://ti/p/@nxl8270h" id="line_icon" target="_blank" style="padding: 0 2px;">
+                    <img style="height: 25px;" src="https://www.parliament.go.th/assets/portals/1/images/House_of_Representatives/icon/line.png" alt="LINE">
+                    <div class="tooltip-text">สาระน่ารู้คู่ ส.ส.</div>
+                  </a>
+                   <span id="server_linkcopy" ></span>
+                  <span id="lang-button" style="display: none;">
+                    <a href="https://www.parliament.go.th/view/7/nationalassembly/TH-TH" target="_self" style="padding: 0 2px; font-size: 18px; color: white;">ไทย</a>
+                    <span style="font-size: 18px; color: white;"> | </span>
+                    <a href="https://www.parliament.go.th/view/7/nationalassembly/EN-US" target="_self" style="padding: 0 2px; font-size: 18px; color: white;">EN</a>
+                  </span>
+                  <span id="lang_menu" style="padding: 0 2px; display: inline-block;"><div style="height: 40px; display: block;"><a href="javascript:;" title="เลือกภาษา"><img class="lang-tooltip-text" width="140" height="25" style="padding:0 15px; cursor: pointer;" src="https://www.parliament.go.th/assets/portals/1/images/House_of_Representatives/icon/weblang.png" alt="Language"></a><ul id="lang_dropdown"><li class="lang_list"><a style="display: block;" href="https://www.parliament.go.th/view/7/nationalassembly/TH-TH" target="_self">ภาษาไทย</a></li><li class="lang_list"><a style="display: block;" href="https://www.parliament.go.th/view/7/nationalassembly/EN-US" target="_self">English</a></li><li class="lang_list"><a style="display: block;" href="https://www.parliament.go.th/view/7/nationalassembly/AR-AR" target="_self">العربية</a></li><li class="lang_list"><a style="display: block;" href="https://www.parliament.go.th/view/7/nationalassembly/KR-KR" target="_self">한국어</a></li><li class="lang_list"><a style="display: block;" href="https://www.parliament.go.th/view/7/nationalassembly/JP-JP" target="_self">日本語</a></li><li class="lang_list"><a style="display: block;" href="https://www.parliament.go.th/view/7/nationalassembly/DE-DE" target="_self">Deutsch</a></li><li class="lang_list"><a style="display: block;" href="https://www.parliament.go.th/view/7/nationalassembly/ES-ES" target="_self">Español</a></li></ul></div></span>
+                </li>
+                <li class="li-navbar-space"></li>
+              <style>
+#tooltip {
+  position: absolute;
+  margin-top:5px;
+  width: 80px;
+  background-color: rgb(0, 0, 0, 0.7);
+  color: #fff;
+  text-align: center;
+  border-radius: 6px;
+  padding: 5px;
+}
+#linkcopy {
+    /* background-color: #e9ecef; */
+    border: none;
+    color: white;
+    padding: 3px;
+    text-align: center;
+    text-decoration: none;
+    justify-content: center;
+    display: inline-block;
+    width: 90px;
+    border-radius: 5px;
+    transition: opacity 0.2s ease-in, top 0.2s ease-in;
+}
+img.ls-is-cached.lazyloadedlink{
+  display: inline-block;
+  height: 20px;
+  width: 20px;
+  position: relative;
+  top: 0px;
+  vertical-align: top;
+}
+.text-copylink{
+color:#000; 
+font-size:12px;
+}
+
+@media (max-width: 767px) {
+  #tooltip { display: none; }
+  .text-copylink { display: none; }
+  #linkcopy{width: 30px;margin-left:5px;}
+  .icon-social-mini-nav{ display: none; }
+}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.11/clipboard.min.js"></script>
+
+  <a id='linkcopy' style='cursor:pointer;margin-bottom:5px;' class="copyButton" data-clipboard-target="#originalUrl" title="copy link">
+    <img title="copy link" alt="copy link" data-src="https://www.parliament.go.th/assets/images/link-pngrepo-com.png" class=" ls-is-cached lazyloadedlink" src="https://www.parliament.go.th/assets/images/link-pngrepo-com.png">
+    <span class="text-copylink">Copy link</span>
+</a>
+  <tooltip id='tooltip' style='display:none'>
+    Copied!
+  </tooltip>
+  <input type="hidden" id="originalUrl" readonly>
+
+<script>
+
+const btn = document.getElementById('linkcopy'),
+      tooltip = document.getElementById('tooltip');
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  // Get the current URL, decode it, and set it to the input field
+  var currentUrl = decodeURIComponent(window.location.href);
+  document.getElementById("originalUrl").value = currentUrl;
+
+  // Initialize Clipboard.js
+  var clipboard = new ClipboardJS('.copyButton');
+
+  // Success message
+  clipboard.on('success', function(e) {
+
+        if (tooltip.style.display === "none") { 
+            // Hide the tooltip after 2 seconds
+            tooltip.style.display = "block";
+            setTimeout(function() {
+              tooltip.style.display  = "none";
+            }, 200);
+        }
+        else{
+          tooltip.style.display  = "none";
+        }
+
+      e.clearSelection(); // Clear selection after copying
+  });
+
+  // Error handling
+  clipboard.on('error', function(e) {
+      console.error('Failed to copy: ', e.action);
+  });
+
+});
+
+</script></div>
+              <!--  -->
+              <div class="li-display d-none-sm">
+                <li id="form_search_box" style="width: 200px;">
+                  <div id="server_search" style="margin-top: -10px;">
+                    <form action="#" id="search_form" role="search" onsubmit="clickSearchButton(); return false;">
+                      <input type="text" class="form-control" id="searchtextbox" name="searchtextbox" onkeypress="enterpressalert(event, this)" title="ค้นหา" aria-label="ค้นหา" />
+                      <i class="fa fa-search" title="ปุ่มค้นหา" aria-label="ปุ่มค้นหา" role="button" tabindex="0"
+                          onclick="clickSearchButton()"
+                          onkeypress="if(event.key==='Enter'||event.key===' '){event.preventDefault();clickSearchButton();}"></i>
+                      <input type="submit" value="ค้นหา" tabindex="-1" aria-hidden="true"
+                          style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;" />
+                    </form>
+                    <script type="text/javascript">
+                      function clickSearchButton() {
+                        if ($("#searchtextbox").val() !== "") { search_module(); }
+                      }
+                    </script>
+                  </div>
+                </li>
+                <li class="li-navbar-space"></li>
+              </div>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- MENU ROW 2 -->
+    <div id="navbar-gradient-red">
+      <div class="container">
+        <div class="navbar-header">
+          <p id="header-navbar-collapse" style="display: none; font-size: 14px; font-weight: 700;">
+            <div id="sitelink_home_mobile" style="display: none;">
+              <img src="https://www.parliament.go.th/assets/portals/1/images/House_of_Representatives/icon/home.png" alt="เว็บไซต์อื่นๆ" style="width: 25px;">
+              <ul id="sitelink_dropdown">
+                <li class="site_list">
+                  <a href="https://www.parliament.go.th/view/7/nationalassembly/TH-TH" target="_self">รัฐสภา</a>
+                </li>
+                <li class="site_list">
+                  <a href="https://www.parliament.go.th/view/1/representatives/TH-TH" target="_self">สภาผู้แทนราษฎร</a>
+                </li>
+                <li class="site_list">
+                  <a href="https://www.senate.go.th/view/1/หน้าแรก/TH-TH" target="_blank">วุฒิสภา</a>
+                </li>
+                <li class="site_list">
+                  <a href="https://www.parliament.go.th/view/9/secretariat/TH-TH" target="_self">สำนักงานเลขาธิการสภาผู้แทนราษฎร</a>
+                </li>
+                <li class="site_list">
+                  <a href="https://www.senate.go.th/view/1/หน้าหลักสำนักงานเลขาธิการวุฒิสภา/TH-TH" target="_blank">สำนักงานเลขาธิการวุฒิสภา</a>
+                </li>
+              </ul>
+            </div>
+            <button class="navbar-toggle" data-target=".navbar-collapse" data-toggle="collapse" type="button" id="button-open-navbar"
+              aria-label="เปิด/ปิดเมนูนำทาง" title="เปิด/ปิดเมนูนำทาง" aria-expanded="false" aria-controls="navbar-collapse">
+              <span class="icon-bar" aria-hidden="true"></span>
+              <span class="icon-bar" aria-hidden="true"></span>
+              <span class="icon-bar" aria-hidden="true"></span>
+            </button>
+          </p>
+          <!-- <p style="display: block; font-size: 14px; font-weight: 700;">
+            <button class="close-toggle" data-target=".navbar-collapse" data-toggle="collapse" type="button" id="button-close-navbar">close</button>
+          </p> -->
+          <div style="padding: 10px;" id="header_logo_reponsive">
+            <a href="https://www.parliament.go.th/view/7/nationalassembly/TH-TH" target="_self">
+              <img src="https://www.parliament.go.th/assets/portals/7/images/parliament-logo-01.png" alt="logo" class="img-responsive" style="height: 50px; margin: 0;">
+              <!-- <span class="tooltip-text">รัฐสภาไทย<br/>National Assembly of Thailand</span> -->
+            </a>
+          </div>
+        </div>
+        <div class="navbar-collapse collapse">
+          <div id="server_menu_new" ><link rel="stylesheet" href="assets/css/news_parliament_style/cssmenu.css">
+
+<div class="container-fuild bt">
+  <!-- Menu -->
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="header header-md">
+          <nav id="cssmenu">
+            <div id="head-mobile"></div>
+            <div class="button"></div>
+            <form class="form-inline my-2 my-lg-0" action="#" id="search_formmb">
+              <label style="display:none;" for="searchtextboxmobile">searchtextbox_mobile</label>
+              <input class="form-control mr-sm-2 fs-16 mt-2" style="width: 70%; font-size: 14px; display: inline-block;" type="text" id="searchtextboxmobile" name="searchtextbox" onkeypress="enterpressalertmb(event, this)" placeholder="ค้นหา" aria-label="Search">
+              <label style="display:none;"> bntsearch </label>
+              <button class="btn btn-outline-danger mt-3 fs-16" type="submit" id="bntsearch" onclick="search_modulemobile()" style="border-color: #dc3545; background: #cd4335; font-size: 14px; display: inline-block;" title="ปุุ่มค้นหา">
+                  <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-search mb-1" fill="#fff" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" d="M10.442 10.442a1 1 0 0 1 1.415 0l3.85 3.85a1 1 0 0 1-1.414 1.415l-3.85-3.85a1 1 0 0 1 0-1.415z"></path>
+                  <path fill-rule="evenodd" d="M6.5 12a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11zM13 6.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0z"></path>
+                </svg>
+              </button>
+            </form>
+            <ul class="mb-0">
+              <li><a href="https://www.parliament.go.th/view/18/visit/TH-TH" title="เยี่ยมชมรัฐสภา" id="10">เยี่ยมชมรัฐสภา</a></li></li><li><a href="https://www.parliament.go.th/view/18/ข้อมูลคณะบุคคลและภาพ/TH-TH" title="ข้อมูลคณะบุคคลและภาพ" id="11">ข้อมูลคณะบุคคลและภาพ</a></li><li><a href="https://www.parliament.go.th/view/18/เอกสารเผยแพร่ความรู้/TH-TH" title="เอกสารเผยแพร่ความรู้" id="12">เอกสารเผยแพร่ความรู้</a></li><li><a href="https://www.parliament.go.th/assets/portals/18/files/v-form.pdf" title="แบบฟอร์มขออนุญาต" target="_blank" id="13">แบบฟอร์มขออนุญาต</a></li><li><a href="https://www.parliament.go.th/view/18/ห้องแสดงภาพ/TH-TH" title="ห้องแสดงภาพ" id="14">ห้องแสดงภาพ</a></li><li><a href="https://www.parliament.go.th/view/18/แบบฟอร์มระเบียบ/TH-TH" title="แบบฟอร์มระเบียบ" id="15">แบบฟอร์มระเบียบ</a></li><li><a href="https://www.parliament.go.th/view/18/คำถาม-คำตอบ/TH-TH" title="คำถาม-คำตอบ" id="16">คำถาม-คำตอบ</a></li><li><a href="https://www.parliament.go.th/view/18/surveyform/TH-TH" title="แบบประเมินความพึงพอใจ" id="48">แบบประเมินความพึงพอใจ</a></li>            </ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- <style>
+@media screen and (min-width:768px) and (max-width:991px) {
+  
+#navbar-gradient-red #server_menu_new .button-open-ul ul{
+ display: block !important;
+}
+#navbar-gradient-red #server_menu_new .button-closed-ul ul{
+  display: none !important;
+}
+
+#navbar-gradient-red .server_menu_css #cssmenu ul li {
+    width: 100% !important;
+}
+#navbar-gradient-red #server_menu_new .button-open-ul ul li ul{
+  display: none;
+}
+
+#navbar-gradient-red #server_menu_new ul li.has-sub ul {
+  display: none !important;
+}
+}
+</style> -->
+<!-- script menu -->
+<!-- <script>
+  function toggleMenu() {
+    var cssMenu = document.getElementById("cssmenu");
+    if (cssMenu.classList.contains("button-open-ul")) {
+      // เมื่อเปิดแล้ว
+      cssMenu.classList.remove("button-open-ul");
+      cssMenu.classList.add("button-closed-ul");
+    } else {
+      // เมื่อปิด
+      cssMenu.classList.remove("button-closed-ul");
+      cssMenu.classList.add("button-open-ul");
+    }
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+            var button = document.querySelector('#navbar-gradient-red .server_menu_css #cssmenu > .button');
+            if (button) {
+                button.addEventListener('click', toggleMenu);
+            }
+        });
+</script> -->
+
+<script>
+  (function($) {
+    $.fn.menumaker = function(options) {
+      var cssmenu = $(this),
+        settings = $.extend({ format: "dropdown", sticky: false }, options);
+      return this.each(function() {
+        $(this).find(".button").on('click', function() {
+          $(this).toggleClass('menu-opened');
+          var mainmenu = $(this).next('ul');
+          if (mainmenu.hasClass('open')) {
+            mainmenu.slideToggle().removeClass('open');
+          } else {
+            mainmenu.slideToggle().addClass('open');
+            if (settings.format === "dropdown") { mainmenu.find('ul').show(); }
+          }
+        });
+        cssmenu.find('li ul').parent().addClass('has-sub');
+        multiTg = function() {
+          cssmenu.find(".has-sub").prepend('<span class="submenu-button"></span>');
+          cssmenu.find('.submenu-button').on('click', function() {
+            $(this).toggleClass('submenu-opened');
+            if ($(this).siblings('ul').hasClass('open')) {
+              $(this).siblings('ul').removeClass('open').slideToggle();
+            } else {
+              $(this).siblings('ul').addClass('open').slideToggle();
+            }
+          });
+        };
+        if (settings.format === 'multitoggle') multiTg();
+        else cssmenu.addClass('dropdown');
+        if (settings.sticky === true) cssmenu.css('position', 'fixed');
+        resizeFix = function() {
+          var mediasize = 1000;
+          if ($(window).width() > mediasize) { cssmenu.find('ul').show(); }
+          if ($(window).width() <= mediasize) { cssmenu.find('ul').hide().removeClass('open'); }
+        };
+        resizeFix();
+        return $(window).on('resize', resizeFix);
+      });
+    };
+  })(jQuery);
+
+  (function($) {
+    $(document).ready(function() { $("#cssmenu").menumaker({ format: "multitoggle" }); });
+  })(jQuery);
+  
+
+</script>
+<!-- script menu -->
+
+<script>
+  // Hamberger (768px ~ 1000px)
+  $("#cssmenu > .button").click(function() {
+    $("#cssmenu > ul").slideToggle(500);
+  });
+</script>
+</div>
+        </div>
+        <!-- LARGE -->
+        <style type="text/css">
+          @media (min-width: 768px) and (max-width: 1000px) {
+            header #sitelink_dropdown {
+              margin-top: 22.5px;
+              margin-left: -175px;
+            }
+            #sitelink_home {
+              position: absolute;
+              display: block !important;
+              padding: 22.5px;
+              right: 10px;
+              bottom: 0px;
+            }
+          }
+          @media (min-width: 1001px) {
+            #sitelink_home {
+              position: absolute;
+              right: 170px;
+              margin-top: -72.5px;
+              display: block !important;
+              padding: 25px;
+            }
+          }
+        </style>
+        <div id="sitelink_home" style="display: none;">
+          <img src="https://www.parliament.go.th/assets/portals/1/images/House_of_Representatives/icon/home.png" alt="เว็บไซต์อื่นๆ" style="width: 25px;">
+          <ul id="sitelink_dropdown">
+            <li class="site_list">
+              <a href="https://www.parliament.go.th/view/7/nationalassembly/TH-TH" target="_self">รัฐสภา</a>
+            </li>
+            <li class="site_list">
+              <a href="https://www.parliament.go.th/view/1/representatives/TH-TH" target="_self">สภาผู้แทนราษฎร</a>
+            </li>
+            <li class="site_list">
+              <a href="https://www.senate.go.th/view/1/หน้าแรก/TH-TH" target="_blank">วุฒิสภา</a>
+            </li>
+            <li class="site_list">
+              <a href="https://www.parliament.go.th/view/9/secretariat/TH-TH" target="_self">สำนักงานเลขาธิการสภาผู้แทนราษฎร</a>
+            </li>
+            <li class="site_list">
+              <a href="https://www.senate.go.th/view/1/หน้าหลักสำนักงานเลขาธิการวุฒิสภา/TH-TH" target="_blank">สำนักงานเลขาธิการวุฒิสภา</a>
+            </li>
+          </ul>
+        </div>
+        <!-- END::LARGE -->
+      </div>
+    </div>
+  </div>
+</header>
+
+<style type="text/css">
+  @media (max-width: 767px) {
+    /* #content { padding-top: 10px; } */
+    .MainContent_smooth { padding-top: 0; }
+  }
+  @media (min-width: 768px) and (max-width: 1000px) {
+    .MainContent_smooth { padding-top: 70px; }
+  }
+  @media (min-width: 1001px) and (max-width: 1199px) {
+    .MainContent_smooth { padding-top: 120px; }
+  }
+  @media (min-width: 1200px) {
+    .MainContent_smooth { padding-top: 70px; }
+  }
+</style>
+
+
+<!-- CONTENT -->
+<div id="MainContent">
+  <div id="content_row">
+    <a name="MainContent"></a>
+
+    <div id="top-content-bg">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div id="top-content" ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="row-two-bg">
+        <div class="container">
+        <div class="row">
+          <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div id="row-two_col-12" ><style>
+  .swal2-popup.swal2-modal.swal2-show{
+    height: 500px;
+  }
+  .swal2-actions{
+    display: none;
+  }
+  .swal2-container.swal2-backdrop-show {
+    background: rgb(0 0 0 / 72%) !important;
+  }
+  .swal2-popup.swal2-modal.swal2-show {
+    background: #000 !important;
+  }
+  #news_parliament_2 .news_date {
+      color: #acaaaa;
+      padding: 0px !important;
+      font-size: 15px;
+  }
+  button.swal2-close{
+    color:#FFFFFF !important;
+  }
+  .swal2-close:hover {
+    transform: none;
+    background: 0 0;
+    color: #f27474 !important;
+  }
+  .card {
+    display: inline-block;
+    width: 270px;
+    padding: 0px;
+    overflow: hidden;
+    background-color: #FFFFFF;
+    transition: background-color 0.4s;
+    cursor: pointer;
+    border: solid 0px #ffffff1f !important;
+    border-radius: 5px;
+    box-shadow: 0px 0px 11px 1px #e1e1e1;
+    margin: 24px 5px;
+}
+#news_parliament_2 .news_img_link {
+    height: 250px !important;
+    width: 100%;
+    object-fit: fill !important;
+}
+.card:hover {
+  background-color: #ffffff;
+}
+
+.play-icon {
+    position: absolute;
+    right: 0;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 237px;
+    color: #fafafa;
+    background-color: #29292999;
+    box-shadow: 0 4px 16px -4px #121212;
+    opacity: 0;
+    transition: 0.4s, transform 0.1s;
+  }
+  
+.cover {
+  position: relative;
+  margin-bottom: 0px;
+}
+
+/* .cover img {
+    height: 100%;
+    width: 100%;
+    display: table !important;
+} */
+.cover {
+    object-fit: cover;
+    height: 250px;
+}
+
+.play-icon:hover {
+  transform: scale(1.1);
+}
+.card-news:hover .play-icon {
+  bottom: 50px;
+  opacity: 1;
+}
+.fa-play {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    left: 50%;
+    top: 50%;
+    width: 65px;
+    border-radius: 50%;
+    height: 65px;
+    padding: 19px 25px;
+    color: #ffffff;
+    background: #d22014;
+    text-align: center;
+    display: inline-block;
+    font-size: 3rem;
+}
+
+</style>
+<link rel="stylesheet" href="assets/css/news_parliament_style/news_viewstyle2.css">
+<div class="container" id="news_parliament_2" style="padding: 15px 0;">
+  <div class="row mt-3">
+                      <div class="col-12 col-md-4 mb-5" style="margin-top: 15px; padding: 0 7.5px;">
+        <div class="card-news">
+          <a class="news_link" href="javascript:;" onclick="javascript:showpop_video('1218837902');">
+          <div class="cover">
+            <img class="news_img_link" src="https://www.parliament.go.th/assets/portals/18/videothumb/8_20260817153600.jpg" alt="The National Assembly of Thailand 2026">
+            <div class="play-icon">
+            <i class="fa fa-play"></i>
+            </div>
+          </div>
+          </a>
+          <div style="height: 100px;">
+            <a class="news_link" href="javascript:;" onclick="javascript:showpop_video('1218837902');">
+              <div style="display: inline-flex; align-items: center; padding: 22px 0px; max-height: 125px;">
+              <img class="img_icon_title" src="https://www.parliament.go.th/assets/portals/61/images/logoplay2.png" style="width:56px; margin-right:15px;" alt="img_icon">
+              <div style="display: flex; flex-direction: column;"> 
+              <h5 class="news_title">The National Assembly of Thailand 2026</h5>
+                <div class="news_date">
+                  17 สิงหาคม 2569                </div>
+              </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+                            <div class="col-12 col-md-4 mb-5" style="margin-top: 15px; padding: 0 7.5px;">
+        <div class="card-news">
+          <a class="news_link" href="javascript:;" onclick="javascript:showpop_video('1218837081');">
+          <div class="cover">
+            <img class="news_img_link" src="https://www.parliament.go.th/assets/portals/18/videothumb/7_20260817152404.jpg" alt="รัฐสภาไทย 2569">
+            <div class="play-icon">
+            <i class="fa fa-play"></i>
+            </div>
+          </div>
+          </a>
+          <div style="height: 100px;">
+            <a class="news_link" href="javascript:;" onclick="javascript:showpop_video('1218837081');">
+              <div style="display: inline-flex; align-items: center; padding: 22px 0px; max-height: 125px;">
+              <img class="img_icon_title" src="https://www.parliament.go.th/assets/portals/61/images/logoplay2.png" style="width:56px; margin-right:15px;" alt="img_icon">
+              <div style="display: flex; flex-direction: column;"> 
+              <h5 class="news_title">รัฐสภาไทย 2569</h5>
+                <div class="news_date">
+                  17 สิงหาคม 2569                </div>
+              </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+                            <div class="col-12 col-md-4 mb-5" style="margin-top: 15px; padding: 0 7.5px;">
+        <div class="card-news">
+          <a class="news_link" href="javascript:;" onclick="javascript:showpop_video('1117665355');">
+          <div class="cover">
+            <img class="news_img_link" src="https://www.parliament.go.th/assets/portals/18/videothumb/6_20250911110630.png" alt="รัฐสภาไทย ๒๕๖๘">
+            <div class="play-icon">
+            <i class="fa fa-play"></i>
+            </div>
+          </div>
+          </a>
+          <div style="height: 100px;">
+            <a class="news_link" href="javascript:;" onclick="javascript:showpop_video('1117665355');">
+              <div style="display: inline-flex; align-items: center; padding: 22px 0px; max-height: 125px;">
+              <img class="img_icon_title" src="https://www.parliament.go.th/assets/portals/61/images/logoplay2.png" style="width:56px; margin-right:15px;" alt="img_icon">
+              <div style="display: flex; flex-direction: column;"> 
+              <h5 class="news_title">รัฐสภาไทย ๒๕๖๘</h5>
+                <div class="news_date">
+                  11 กันยายน 2568                </div>
+              </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+                            <div class="col-12 col-md-4 mb-5" style="margin-top: 15px; padding: 0 7.5px;">
+        <div class="card-news">
+          <a class="news_link" href="javascript:;" onclick="javascript:showpop_video('1117664595');">
+          <div class="cover">
+            <img class="news_img_link" src="https://www.parliament.go.th/assets/portals/18/videothumb/5_20250911110046.png" alt="The National Assembly of Thailand 2025">
+            <div class="play-icon">
+            <i class="fa fa-play"></i>
+            </div>
+          </div>
+          </a>
+          <div style="height: 100px;">
+            <a class="news_link" href="javascript:;" onclick="javascript:showpop_video('1117664595');">
+              <div style="display: inline-flex; align-items: center; padding: 22px 0px; max-height: 125px;">
+              <img class="img_icon_title" src="https://www.parliament.go.th/assets/portals/61/images/logoplay2.png" style="width:56px; margin-right:15px;" alt="img_icon">
+              <div style="display: flex; flex-direction: column;"> 
+              <h5 class="news_title">The National Assembly of Thailand 2025</h5>
+                <div class="news_date">
+                  11 กันยายน 2568                </div>
+              </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+                            <div class="col-12 col-md-4 mb-5" style="margin-top: 15px; padding: 0 7.5px;">
+        <div class="card-news">
+          <a class="news_link" href="javascript:;" onclick="javascript:showpop_video('1078588295');">
+          <div class="cover">
+            <img class="news_img_link" src="https://www.parliament.go.th/assets/portals/18/videothumb/4_20250425144815.jpg" alt="พาน้องชมรัฐสภา">
+            <div class="play-icon">
+            <i class="fa fa-play"></i>
+            </div>
+          </div>
+          </a>
+          <div style="height: 100px;">
+            <a class="news_link" href="javascript:;" onclick="javascript:showpop_video('1078588295');">
+              <div style="display: inline-flex; align-items: center; padding: 22px 0px; max-height: 125px;">
+              <img class="img_icon_title" src="https://www.parliament.go.th/assets/portals/61/images/logoplay2.png" style="width:56px; margin-right:15px;" alt="img_icon">
+              <div style="display: flex; flex-direction: column;"> 
+              <h5 class="news_title">พาน้องชมรัฐสภา</h5>
+                <div class="news_date">
+                  25 เมษายน 2568                </div>
+              </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+                            <div class="col-12 col-md-4 mb-5" style="margin-top: 15px; padding: 0 7.5px;">
+        <div class="card-news">
+          <a class="news_link" href="javascript:;" onclick="javascript:showpop_video('1031829907');">
+          <div class="cover">
+            <img class="news_img_link" src="https://www.parliament.go.th/assets/portals/18/videothumb/3_20241120155904.jpg" alt="The National Assembly of Thailand 2024">
+            <div class="play-icon">
+            <i class="fa fa-play"></i>
+            </div>
+          </div>
+          </a>
+          <div style="height: 100px;">
+            <a class="news_link" href="javascript:;" onclick="javascript:showpop_video('1031829907');">
+              <div style="display: inline-flex; align-items: center; padding: 22px 0px; max-height: 125px;">
+              <img class="img_icon_title" src="https://www.parliament.go.th/assets/portals/61/images/logoplay2.png" style="width:56px; margin-right:15px;" alt="img_icon">
+              <div style="display: flex; flex-direction: column;"> 
+              <h5 class="news_title">The National Assembly of Thailand 2024</h5>
+                <div class="news_date">
+                  20 พฤศจิกายน 2567                </div>
+              </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+                            <div class="col-12 col-md-4 mb-5" style="margin-top: 15px; padding: 0 7.5px;">
+        <div class="card-news">
+          <a class="news_link" href="javascript:;" onclick="javascript:showpop_video('1031832713');">
+          <div class="cover">
+            <img class="news_img_link" src="https://www.parliament.go.th/assets/portals/18/videothumb/2_20240405121852.jpg" alt="รัฐสภาไทย ๒๕๖๗">
+            <div class="play-icon">
+            <i class="fa fa-play"></i>
+            </div>
+          </div>
+          </a>
+          <div style="height: 100px;">
+            <a class="news_link" href="javascript:;" onclick="javascript:showpop_video('1031832713');">
+              <div style="display: inline-flex; align-items: center; padding: 22px 0px; max-height: 125px;">
+              <img class="img_icon_title" src="https://www.parliament.go.th/assets/portals/61/images/logoplay2.png" style="width:56px; margin-right:15px;" alt="img_icon">
+              <div style="display: flex; flex-direction: column;"> 
+              <h5 class="news_title">รัฐสภาไทย ๒๕๖๗</h5>
+                <div class="news_date">
+                  5 เมษายน 2567                </div>
+              </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+                            <div class="col-12 col-md-4 mb-5" style="margin-top: 15px; padding: 0 7.5px;">
+        <div class="card-news">
+          <a class="news_link" href="javascript:;" onclick="javascript:showpop_video('1033417507');">
+          <div class="cover">
+            <img class="news_img_link" src="https://www.parliament.go.th/assets/portals/18/videothumb/1_20240308114835.jpg" alt="นำชมรัฐสภาไทย">
+            <div class="play-icon">
+            <i class="fa fa-play"></i>
+            </div>
+          </div>
+          </a>
+          <div style="height: 100px;">
+            <a class="news_link" href="javascript:;" onclick="javascript:showpop_video('1033417507');">
+              <div style="display: inline-flex; align-items: center; padding: 22px 0px; max-height: 125px;">
+              <img class="img_icon_title" src="https://www.parliament.go.th/assets/portals/61/images/logoplay2.png" style="width:56px; margin-right:15px;" alt="img_icon">
+              <div style="display: flex; flex-direction: column;"> 
+              <h5 class="news_title">นำชมรัฐสภาไทย</h5>
+                <div class="news_date">
+                  8 มีนาคม 2567                </div>
+              </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+            </div>
+</div>
+<div class='clearfix pb-20'></div>
+<link rel="stylesheet" href="assets/css/pagination_module.css"><div class="clear"></div>
+<div id="paging_button">
+    <div id='page_selected'>1</div>     
+</div><script src="https://cdn.jsdelivr.net/npm/sweetalert2@9"></script>
+<script type="text/javascript">
+  function showpop_video(url) {
+  //  alert(url);
+    const swalWithBootstrapButtons = Swal.mixin({
+        customClass: {
+            confirmButton: 'btn btn-danger  btn-lg',
+        },
+        buttonsStyling: false
+    })
+
+    swalWithBootstrapButtons.fire({
+        width: 1000,
+        height:500,
+        html:
+            '<iframe allow="autoplay; fullscreen; picture-in-picture" allowfullscreen frameborder="0" src="https://player.vimeo.com/video/'+url+'?title=0&autoplay=1&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" style="position: absolute; top: 0; left: 0; width: 100%; height: 500px;"></iframe>',
+        showCloseButton: true,
+        confirmButtonText: 'ปิดหน้าจอ',
+    })
+  }
+ </script></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="row-one-bg">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+            <div id="row-one_col-one" ></div>
+          </div>
+          <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+            <div id="row-one_col-two" ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="row-three-bg">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div id="row-three_col-12" ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="row-seven-bg">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div id="row-seven_col-12" ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="row-four-bg">
+      <div class="container-fluid" style="padding: 30px 15px;">
+        <div class="row">
+          <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+            <div id="row-four_col-one" ></div>
+          </div>
+          <br class="between_col" style="display: block;">
+          <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+            <div id="row-four_col-two" ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- <div id="row-five-bg">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+            <div id="row-five_col-one"></div>
+          </div>
+          <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+            <div id="row-five_col-two"></div>
+          </div>
+        </div>
+      </div>
+    </div> -->
+
+    <div id="row-six-bg">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div id="row-six_col-12" ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="row-default_pane">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div id="default_pane" ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="pt-20 pb-20" id="footer">
+  <div class="container-fluid">
+    <div class="container">
+      <div class="row mt-5 mb-5">
+        <div class="col-md-4 footer-detail" style="padding: 15px;">
+          <div style="width: fit-content; margin: auto;">
+            <p class="text-white fs-sitemap footer-font" style="padding-bottom: 10px;">
+              สำนักงานเลขาธิการสภาผู้แทนราษฎร 1111 ถ.สามเสน<br/>แขวงถนนนครไชยศรี เขตดุสิต กรุงเทพฯ 10300
+            </p>
+            <p class="text-white fs-sitemap footer-font" style="padding-bottom: 10px;">
+              <a href="https://old.parliament.go.th/ewtadmin/ewt/parliament_parcy/ewt_dl_link.php?nid=73620" target="_blank">
+                <span class="footer-font" style="display: inline-block;  color: white;">Call Center 1743</u>
+              </a> <br>
+              โทรศัพท์ 0 22525900 ต่อ 5451 ถึง 5454
+              <br/><a href="mailto:saraban@parliament.go.th"><span style="display: inline-block;">webmaster@parliament.go.th (แจ้งปัญหาการใช้งาน)</span></a> 
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4" style="padding: 15px; height: 280px;">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3874.718892292785!2d100.515093814831!3d13.795812190319026!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30e29bf1c8e071c1%3A0xda0e4c7bd949537a!2z4Liq4Lix4Lib4Lib4Liy4Lii4Liw4Liq4Lig4Liy4Liq4LiW4Liy4LiZICjguKPguLHguJDguKrguKDguLIp!5e0!3m2!1sth!2sth!4v1615369070996!5m2!1sth!2sth" title="แผนที่ที่ตั้งสัปปายะสภาสถาน (รัฐสภา)" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+        <div class="col-md-4 footer-detail text-center" style="padding: 15px;">
+          <div style="width: fit-content; margin: auto;">
+            <p class="bg-sitemap text-white text-center p-2 mt-3">
+              <a id="footer_facebook_icon" style="text-decoration: none;" href="https://www.facebook.com/Sara.Infor.visit" target="_blank">
+                <img src="https://www.parliament.go.th/assets/portals/1/images/icon/fb_w.png" alt="facebook" style="width: 40px;">
+              </a>
+               
+              <a id="footer_line_icon" style="text-decoration: none;" href="line://ti/p/@nxl8270h" target="_blank">
+                <img src="https://www.parliament.go.th/assets/portals/1/images/icon/line_w.png" alt="line" style="width: 40px;">
+                <span class="tooltip-text">สาระน่ารู้คู่ ส.ส.</span>
+              </a>
+
+            </p>
+            <div id="server_counter_new" ><p class="footer-font text-white mt-3" style="margin: 15px 0; font-family: 'Kanit'; text-align: center;">
+  จำนวนผู้เข้าชมเว็บไซต์ <span class="title-sitemap ml-3">005352</span>
+  <br>(ตั้งแต่ปี พ.ศ. 2566)
+</p></div>
+            <div id="sitemap_button" style="padding-top: 35px;">
+              <a href="javascript:toggleSitemap();" class="bg-sitemap text-white text-center p-2 mt-3">
+                <span class="mr-2"><img src="https://www.parliament.go.th/assets/portals/1/images/House_of_Representatives/icon/sitemap.png" alt="sitemap" style="width: 40px;"></span>
+                <span style="font-size: 1.25em;">แผนผังเว็บไซต์</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div id="sitemap-bg" style="background-color: #820f0f; padding: 15px 0;">
+  <style type="text/css">
+    #sitemap-bg { display: none; }
+    #sitemap-bg #server_sitemap a { color: white; }
+    #sitemap-bg #server_sitemap .title-sitemap {     display: flex; color: white; font-family: 'Kanit_SemiBold'; }
+    @media (max-width: 991px) {
+      #sitemap-bg #server_sitemap { width: fit-content; margin: auto; }
+    }
+  </style>
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+        <div id="server_sitemap" ><!-- <link href='/assets/css/sitemap_.css' rel='stylesheet' type='text/css' /> -->
+
+<div class="clearfix"></div>
+
+<!-- Sitemap -->
+<div class="col-md-4 mb-4" style="padding: 0px 10px 0px 10px;"><a href="https://www.parliament.go.th/view/18/visit/TH-TH"><p class="title-sitemap link mb-4" style="color: #ffffff; background-color: #821f18;">เยี่ยมชมรัฐสภา</p></a></div><div class="col-md-4 mb-4" style="padding: 0px 10px 0px 10px;"><a href="https://www.parliament.go.th/view/18/ข้อมูลคณะบุคคลและภาพ/TH-TH"><p class="title-sitemap link mb-4" style="color: #ffffff; background-color: #821f18;">ข้อมูลคณะบุคคลและภาพ</p></a></div><div class="col-md-4 mb-4" style="padding: 0px 10px 0px 10px;"><a href="https://www.parliament.go.th/view/18/เอกสารเผยแพร่ความรู้/TH-TH"><p class="title-sitemap link mb-4" style="color: #ffffff; background-color: #821f18;">เอกสารเผยแพร่ความรู้</p></a></div><div class="col-md-4 mb-4" style="padding: 0px 10px 0px 10px;"><a href="https://www.parliament.go.th/assets/portals/18/files/v-form.pdf"><p class="title-sitemap link mb-4" style="color: #ffffff; background-color: #821f18;">แบบฟอร์มขออนุญาต</p></a></div><div class="col-md-4 mb-4" style="padding: 0px 10px 0px 10px;"><a href="https://www.parliament.go.th/view/18/ห้องแสดงภาพ/TH-TH"><p class="title-sitemap link mb-4" style="color: #ffffff; background-color: #821f18;">ห้องแสดงภาพ</p></a></div><div class="col-md-4 mb-4" style="padding: 0px 10px 0px 10px;"><a href="https://www.parliament.go.th/view/18/แบบฟอร์มระเบียบ/TH-TH"><p class="title-sitemap link mb-4" style="color: #ffffff; background-color: #821f18;">แบบฟอร์มระเบียบ</p></a></div><div class="col-md-4 mb-4" style="padding: 0px 10px 0px 10px;"><a href="https://www.parliament.go.th/view/18/คำถาม-คำตอบ/TH-TH"><p class="title-sitemap link mb-4" style="color: #ffffff; background-color: #821f18;">คำถาม-คำตอบ</p></a></div><div class="col-md-4 mb-4" style="padding: 0px 10px 0px 10px;"><a href="https://www.parliament.go.th/view/18/surveyform/TH-TH"><p class="title-sitemap link mb-4" style="color: #ffffff; background-color: #821f18;">แบบประเมินความพึงพอใจ</p></a></div><br />
+<!-- End Sitemap -->
+
+<style type="text/css">
+  #server_sitemap {
+    padding-bottom: 30px;
+  }
+  p.title-sitemap.mb-4 {
+    color: #ffffff !important;
+    background-color: #821f18 !important;
+    font-size: 20px;
+    font-family: "Kanit_SemiBold";
+    text-align: left;
+  }
+  p.title-sitemap.link.mb-4 {
+      color: #ffffff !important;
+      background-color: #821f18;
+      font-size: 20px;
+      font-family: "Kanit_SemiBold";
+      text-align: left;
+  }
+  p.sub-sitemap.mb-4 {
+    color: #ffffff !important;
+    background-color: #821f18 !important;
+    font-size: 16px;
+    font-family: "Kanit";
+    text-align: left;
+  }
+  .footer-font > span.title-sitemap{
+    background-color: transparent;
+    color: #ffffff !important;
+  }
+  .title-sitemap,.sub-sitemap{
+    color: #ffffff !important;
+    background-color: #821f18;
+  }
+</style>
+
+<div class="clearfix">&nbsp;</div>
+
+<script type="text/javascript">
+  $('.foot-site ul li').each(function(i) {
+    if ($(this).hasClass("topic-sitemap") == false) {
+      $(this).addClass("subsitemap");
+    }
+  });
+</script></div>
+      </div>
+    </div>
+  </div>
+  <script type="text/javascript">
+    function toggleSitemap() {
+      var getStartPosition = function() {
+        if (window.innerWidth <= 767) { return 70; }
+        else if (window.innerWidth >= 768 && window.innerWidth < 992) { return 70; }
+        else if (window.innerWidth >= 992 && window.innerWidth < 1001) { return 70; }
+        else if (window.innerWidth >= 1001 && window.innerWidth < 1200) { return 120; }
+        else { return 70; }
+      }
+      var startTop = getStartPosition();
+      $("#sitemap-bg").slideToggle(1000);
+      $('html, body').animate({
+        scrollTop: $("#sitemap-bg").offset().top + $('window').height() - startTop
+      }, 1000);
+    }
+    function toggleForDisabled() {
+      var getStartPosition = function() {
+        if (window.innerWidth <= 767) { return 70; }
+        else if (window.innerWidth >= 768 && window.innerWidth < 992) { return 70; }
+        else if (window.innerWidth >= 992 && window.innerWidth < 1001) { return 70; }
+        else if (window.innerWidth >= 1001 && window.innerWidth < 1200) { return 120; }
+        else { return 70; }
+      }
+      var startTop = getStartPosition();
+      $('html, body').animate({
+        scrollTop: $("#MainContent").offset().top + $('window').height() - startTop
+      }, 1000);
+    }
+  </script>
+</div>
+
+<script type="text/javascript">
+  // Video Changer
+  var video = $("#video_home");
+  var currTime = new Date();
+  var morningTime = new Date(); morningTime.setHours(6); morningTime.setMinutes(0); morningTime.setSeconds(0);
+  var eveningTime = new Date(); eveningTime.setHours(18); eveningTime.setMinutes(45); eveningTime.setSeconds(0);
+//   setVideoSource();
+//   // Function
+//   function setVideoSource() {
+//     // Set CSS depends on width
+//     if ($(window).width() >= 768) {
+//       $("#video_home").css({ "height": "unset", "max-height": "60vh", "object-position": "45.5% 30%" });
+//       if (currTime.getTime() >= morningTime.getTime() && currTime.getTime() < eveningTime.getTime()) {
+//         $("#video_home").html("<source id='video_source' src='https://player.vimeo.com/external/554541824.hd.mp4?s=67ad393248badf8976ebc04d3b55999409675512&profile_id=175' type='video/mp4'>");
+//       } else {
+//         $("#video_home").html("<source id='video_source' src='https://player.vimeo.com/external/554542040.hd.mp4?s=86ee48474e364c57f4b4bcf09d486fd7259bbfa1&profile_id=175' type='video/mp4'>");
+//       }
+//     } else {
+//       $("#video_home").css({ "height": "calc(100vh - 325px)", "max-height": "unset", "object-position": "45.5% 30%" });
+//       if (currTime.getTime() >= morningTime.getTime() && currTime.getTime() < eveningTime.getTime()) {
+//         $("#video_home").html("<source id='video_source' src='https://player.vimeo.com/external/554651412.hd.mp4?s=364d6e2ecba67ac52b445960a0f2cca6f0ac65ce&profile_id=175' type='video/mp4'>");
+//       } else {
+//         $("#video_home").html("<source id='video_source' src='https://player.vimeo.com/external/554651613.hd.mp4?s=f0d80a182af830c2e116183c0b6eed4c8fec2201&profile_id=175' type='video/mp4'>");
+//       }
+//     }
+//   }
+  // FIX RED MENU
+  window.onscroll    = function() { onPageScroll(); };
+  window.onresize    = function() { onPageResize(); };
+  var originalWidth  = $(window).width();
+  var navbarElement  = $("#navbar-gradient-red");
+  var contentElement = $("#content");
+  var navbarPosition = navbarElement.offset().top - $("#marquee").outerHeight();
+  var topPosition    = navbarPosition;
+  if ($(window).width() < 768) {
+    navbarElement.css({ "position": "absolute" });
+    contentElement.css({ "background-color": "#acaaaa" });
+  }
+  function onPageScroll() {
+    if ($(window).width() >= 768) {
+      if ($(window).scrollTop() >= topPosition) {
+        navbarElement.addClass("sticky");
+        contentElement.addClass("MainContent_smooth");
+      } else {
+        navbarElement.removeClass("sticky");
+        contentElement.removeClass("MainContent_smooth");
+      }
+    } else {
+      if ($(window).scrollTop() >= topPosition) {
+        navbarElement.css({ "position": "", "top": "0" });
+        navbarElement.addClass("sticky");
+      } else {
+        navbarElement.css({ "position": "absolute", "top": "auto" });
+        navbarElement.removeClass("sticky");
+      }
+      // var mobilePosition = Math.floor(-Math.abs($(window).scrollTop()) + 50);
+      // mobilePosition = (mobilePosition < 0) ? 0 : mobilePosition;
+      // navbarElement.css("top", mobilePosition);
+    }
+  }
+  function onPageResize() {
+    // FIX TOP POSITION
+    if ($(window).width() < 768) { topPosition = navbarPosition; }
+    else { topPosition = navbarPosition; navbarElement.css({ "position": "" }); }
+    // FIX STICKY NAVBAR
+    if ($(window).width() >= 768 && $(window).scrollTop() < topPosition) {
+      navbarElement.removeClass("sticky");
+      contentElement.removeClass("MainContent_smooth");
+    }
+  }
+</script>         </div>
+        
+        </div>
+        <div id="bottom_content"></div>  
+    </div>
+    
+     
+</div>
+<!-- Google Tag Manager (noscript) -->
+<!-- <noscript>
+    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MVJ6G9W" height="0" width="0" style="display:none;visibility:hidden"></iframe>
+</noscript> -->
+<!-- End Google Tag Manager (noscript) -->
+<script>
+
+    
+    
+    function enterpressalert(e, input){
+            var phrase  =   $("#phrase").val();
+            var code = (e.keyCode ? e.keyCode : e.which);
+            var chCode = ('charCode' in e) ? e.charCode : e.keyCode;
+
+            if(code == 13 || chCode == 13) { //Enter keycode
+                 e.preventDefault();
+                 search_module();  //call function
+                 return false;
+            }
+    } 
+
+    function enterpressalertmb(e, input){
+            var code = (e.keyCode ? e.keyCode : e.which);
+            var chCode = ('charCode' in e) ? e.charCode : e.keyCode;
+
+            if(code == 13 || chCode == 13) { //Enter keycode
+                 e.preventDefault();
+                 search_modulemobile();  //call function
+                 return false;
+            }
+    } 
+
+    //$("#search_form").find('.form-control').attr("onClick","search_module()");
+    $("#search_form").find('.form-control').attr("onKeyPress","enterpressalert(event, this)");
+    $("#search_form").find('.form-control').attr("id","searchtextbox");
+    $("#search_formmb").find('.form-control').attr("onKeyPress","enterpressalertmb(event, this)");
+    $("#search_formmb").find('.form-control').attr("id","searchtextboxmobile");
+    function getSiteEng() {
+        window.location="https://www.parliament.go.th/view/18/หน้าหลักเยี่ยมชมรัฐสภา/EN-US";
+
+    }
+    
+    function getSiteThai() {
+        //alert('test');
+        var lang = 'TH-TH';
+        if(lang !="TH-TH"){
+            window.location="https://www.parliament.go.th/";
+        }
+      
+
+    }
+    function getSiteEng() {
+        //alert('test');
+       var lang = 'TH-TH';
+        if(lang !="EN-US"){
+            window.location="https://www.parliament.go.th/";
+        }
+      
+
+    }
+    
+    function search_module () {
+
+        window.location="https://www.parliament.go.th/view/"+$('#portal').val()+"/search_result/"+$('#searchtextbox').val()+"/contents/TH-TH";
+      
+    } 
+    
+    function search_modulemobile () {
+
+        window.location="https://www.parliament.go.th/view/"+$('#portal').val()+"/search_result/"+$('#searchtextboxmobile').val()+"/contents/TH-TH";
+
+    } 
+    
+        
+    
+
+    function commaSeparateNumber(val) {
+        while (/(d+)(d{3})/.test(val.toString())) {
+            val = val.toString().replace(/(d)(?=(ddd)+(?!d))/g, "$1,");
+        }
+        return val;
+    }
+
+</script>
+
+<!-- Start Open Web Analytics Tracker -->
+<script>
+
+</script>
+<!-- End Open Web Analytics Code -->
+<script>
+        $(function(){
+            jQuery('#searchtextbox').keydown(function (event) {
+                var keypressed = event.keyCode || event.which;
+                if (keypressed == 13) {
+                    search_module();
+                }
+            })
+
+            $("a").removeClass("active");
+            $('#49').attr('class','active');
+
+            $('a.drop').bind('click', function(event) {
+                var $anchor = $(this);
+                $('html, body').stop().animate({
+                    scrollTop: $($anchor.attr('href')).offset().top
+                }, 1000, 'easeInOutExpo');
+                event.preventDefault();
+            });
+
+            $(".dmtop").click(function() {
+              $("html, body").animate({ scrollTop: 0 }, "slow");
+              return false;
+            });
+            
+
+           
+        });
+
+    </script>     
+</body>
+</html>
+
+

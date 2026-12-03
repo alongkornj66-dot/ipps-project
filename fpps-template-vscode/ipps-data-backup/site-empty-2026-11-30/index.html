@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<script>
+  /* หน้า Intro ก่อนเข้าเว็บ (แบบเว็บต้นแบบ) — แสดงครั้งแรกของการเข้าชมแต่ละรอบ
+     ปิดได้โดยเปลี่ยน INTRO = true เป็น false */
+  (function () { var INTRO = true;
+    try { if (INTRO && !sessionStorage.getItem('ipps:intro-seen') && !/[?&]nointro\b/.test(location.search)) location.replace('intro.html'); } catch (e) {} })();
+</script>
+<title>หน้าแรก | สถาบันนโยบายศึกษา</title>
+<meta name="description" content="สถาบันนโยบายศึกษา (IPPS) เผยแพร่บทความ สิ่งพิมพ์ กิจกรรม และสื่อการศึกษา">
+<!--#include file="partials/head.html" -->
+</head>
+<body data-page="home" data-nav="home">
+<!--#include file="partials/header.html" -->
+
+<main id="main-content">
+  <h1 class="sr-only">สถาบันนโยบายศึกษา Institute of Public Policy Studies</h1>
+  <!-- Home page in the layout of the parliament portal (parliament.go.th). The boxes are filled from data/*.json by
+       assets/js/pages/home.js; a box with no data yet shows empty slots ("ยังไม่มีข้อมูล") so its effect can still be seen. -->
+
+  <!-- Hero slider -->
+  <section class="hero-home" aria-label="เรื่องเด่น">
+    <div class="swiper" data-hero>
+      <div class="swiper-wrapper" data-hero-slides></div>
+      <div class="swiper-pagination"></div>
+    </div>
+    <div class="hero-ctrl">
+      <button type="button" data-hero-prev aria-label="สไลด์ก่อนหน้า"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-chevron-left"></use></svg></button>
+      <button type="button" data-hero-toggle aria-label="หยุดเลื่อนสไลด์อัตโนมัติ" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-pause"></use></svg></button>
+      <button type="button" data-hero-next aria-label="สไลด์ถัดไป"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-chevron-right"></use></svg></button>
+    </div>
+  </section>
+
+  <!-- Promotion banners (reference: banner row of the parliament portal) -->
+  <section class="promo" aria-label="ประชาสัมพันธ์">
+    <div class="container">
+      <div class="swiper" data-promo>
+        <div class="swiper-wrapper">
+          <div class="swiper-slide"><a class="promo-card promo-card--1" href="register.html"><span class="promo-card__icon"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-user-plus"></use></svg></span><span><span class="promo-card__kicker">สมาชิก</span><h3>สมัครสมาชิกฟรี</h3><p>ดาวน์โหลดเอกสาร สิ่งพิมพ์ และสื่อการศึกษาได้ทันที</p></span></a></div>
+          <div class="swiper-slide"><a class="promo-card promo-card--2" href="publications.html"><span class="promo-card__icon"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-book-open"></use></svg></span><span><span class="promo-card__kicker">e-Library</span><h3>อ่านสิ่งพิมพ์แบบ e-Book</h3><p>พลิกหน้า ซูม และค้นหาข้อความในเล่มได้</p></span></a></div>
+          <div class="swiper-slide"><a class="promo-card promo-card--3" href="videos.html"><span class="promo-card__icon"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-video"></use></svg></span><span><span class="promo-card__kicker">สื่อการศึกษา</span><h3>วิดีโอเพื่อการศึกษา</h3><p>ชมวิดีโอได้ในหน้าเว็บ</p></span></a></div>
+          <div class="swiper-slide"><a class="promo-card promo-card--4" href="survey.html"><span class="promo-card__icon"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-clipboard-check"></use></svg></span><span><span class="promo-card__kicker">แบบประเมิน</span><h3>ประเมินความพึงพอใจ</h3><p>ช่วยบอกเราว่าเว็บไซต์นี้ใช้งานง่ายเพียงใด</p></span></a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service icons (reference: บริการรัฐสภา) -->
+  <section class="section section--tight services" aria-labelledby="svc-h">
+    <div class="container">
+      <div class="sec-head"><h2 class="sec-title" id="svc-h">บริการข้อมูลของสถาบัน</h2></div>
+      <div class="services__wrap">
+        <button class="sw-btn sw-prev" type="button" data-svc-prev aria-label="รายการก่อนหน้า"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-chevron-left"></use></svg></button>
+        <div class="swiper" data-services>
+          <div class="swiper-wrapper">
+            <div class="swiper-slide"><a class="service" href="articles.html"><span class="service__icon"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-file-text"></use></svg></span><span class="service__label">บทความ</span></a></div>
+            <div class="swiper-slide"><a class="service" href="publications.html"><span class="service__icon"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-book-open"></use></svg></span><span class="service__label">สิ่งพิมพ์</span></a></div>
+            <div class="swiper-slide"><a class="service" href="publications.html?cat=educational-media"><span class="service__icon"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-book"></use></svg></span><span class="service__label">สื่อการศึกษา</span></a></div>
+            <div class="swiper-slide"><a class="service" href="publications.html?cat=recommended-media"><span class="service__icon"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-star"></use></svg></span><span class="service__label">แนะนำ<br>สื่อความรู้</span></a></div>
+            <div class="swiper-slide"><a class="service" href="videos.html"><span class="service__icon"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-video"></use></svg></span><span class="service__label">วิดีโอ</span></a></div>
+            <div class="swiper-slide"><a class="service" href="radio.html"><span class="service__icon"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-radio"></use></svg></span><span class="service__label">รายการวิทยุ</span></a></div>
+            <div class="swiper-slide"><a class="service" href="activities.html"><span class="service__icon"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-image"></use></svg></span><span class="service__label">กิจกรรม</span></a></div>
+            <div class="swiper-slide"><a class="service" href="ipps-last-year.html"><span class="service__icon"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-calendar"></use></svg></span><span class="service__label">IPPS in<br>last year</span></a></div>
+            <div class="swiper-slide"><a class="service" href="links.html"><span class="service__icon"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-link"></use></svg></span><span class="service__label">เว็บไซต์แนะนำ</span></a></div>
+            <div class="swiper-slide"><a class="service" href="english.html" lang="en"><span class="service__icon"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-globe"></use></svg></span><span class="service__label">English</span></a></div>
+            <div class="swiper-slide"><a class="service" href="search.html"><span class="service__icon"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-search"></use></svg></span><span class="service__label">ค้นหาข้อมูล</span></a></div>
+            <div class="swiper-slide"><a class="service" href="contact.html"><span class="service__icon"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-phone"></use></svg></span><span class="service__label">ติดต่อเรา</span></a></div>
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+        <button class="sw-btn sw-next" type="button" data-svc-next aria-label="รายการถัดไป"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-chevron-right"></use></svg></button>
+      </div>
+      <div class="sec-more" style="margin-top:4px"><a class="btn btn--ghost" href="sitemap.html">ดูทั้งหมด <svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"></use></svg></a></div>
+    </div>
+  </section>
+
+  <!-- Featured slider + latest list on a photo background (reference: ข่าวเด่น) -->
+  <section class="news-zone" aria-label="เรื่องเด่นและเรื่องล่าสุด">
+    <div class="news-zone__bg" data-news-bg></div>
+    <div class="container">
+      <div class="news-panel" data-reveal>
+        <div class="news-feature">
+          <h2>เรื่องเด่น</h2>
+          <div class="swiper" data-news-feature><div class="swiper-wrapper"></div><div class="swiper-pagination"></div></div>
+          <div class="panel-more"><a href="articles.html">อ่านทั้งหมด <svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"></use></svg></a></div>
+        </div>
+        <div>
+          <h2>เรื่องล่าสุด</h2>
+          <div class="news-list" data-latest></div>
+          <div class="panel-more"><a href="search.html">ดูทั้งหมด <svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-right"></use></svg></a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Activity calendar + videos | latest activities (reference: ปฏิทินกิจกรรม) -->
+  <section class="section" aria-label="ปฏิทินกิจกรรมและกิจกรรมล่าสุด">
+    <div class="container cal-zone">
+      <div data-reveal>
+        <h2>ปฏิทินกิจกรรม</h2>
+        <div data-calendar></div>
+        <div class="vtiles" data-vtiles></div>
+      </div>
+      <div class="issues-col" data-reveal>
+        <h2>กิจกรรมล่าสุด</h2>
+        <div class="dblist" data-acts></div>
+        <div class="sec-more" style="justify-content:flex-end"><a class="btn btn--outline btn--sm" href="activities.html">ดูทั้งหมด</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest content by tab (reference: ข่าวเด่น tabs + slider) -->
+  <section class="section section--alt" aria-labelledby="tab-h">
+    <div class="container">
+      <div class="sec-head sec-head--split"><h2 class="sec-title" id="tab-h">เนื้อหาล่าสุด</h2><span class="sec-en">Latest</span></div>
+      <div class="filters" style="margin-top:18px"><div class="tabs" role="tablist" aria-label="ประเภทเนื้อหา" data-tabs></div></div>
+      <div class="swiper" data-tab-swiper><div class="swiper-wrapper"></div></div>
+      <div class="swiper-nav-row" style="margin-top:20px">
+        <a class="btn btn--outline" href="articles.html" data-tab-all>ดูทั้งหมด</a>
+        <div style="display:flex;gap:8px">
+          <button class="sw-btn" type="button" data-tab-prev aria-label="เรื่องก่อนหน้า"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-chevron-left"></use></svg></button>
+          <button class="sw-btn" type="button" data-tab-next aria-label="เรื่องถัดไป"><svg class="ic" aria-hidden="true"><use href="assets/img/icons.svg#i-chevron-right"></use></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- e-Book shelf (reference: Ebook) -->
+  <section class="section" aria-labelledby="pub-h">
+    <div class="container">
+      <div class="sec-head"><h2 class="sec-title" id="pub-h">สิ่งพิมพ์</h2><p class="sec-sub">IPPS e-Library</p></div>
+      <div data-shelf data-reveal></div>
+      <div class="sec-more"><a class="btn btn--outline" href="publications.html">ดูสิ่งพิมพ์ทั้งหมด</a></div>
+    </div>
+  </section>
+
+  <!-- Numbers + about cards -->
+  <section class="section section--alt" aria-labelledby="know-h">
+    <div class="container">
+      <div class="sec-head"><h2 class="sec-title" id="know-h">รู้จักสถาบันนโยบายศึกษา</h2></div>
+      <div class="stats" data-stats data-reveal></div>
+      <div class="about-cards" style="margin-top:26px">
+        <a class="about-card" href="about.html" data-reveal><span class="about-card__bg" data-about-bg="0"></span><div><h3>เกี่ยวกับ IPPS</h3><p data-about-text="0">ยังไม่มีข้อมูล</p><span class="btn btn--light btn--sm">อ่านต่อ</span></div></a>
+        <a class="about-card" href="ipps-last-year.html" data-reveal><span class="about-card__bg" data-about-bg="1"></span><div><h3>IPPS in last year</h3><p data-about-text="1">ยังไม่มีข้อมูล</p><span class="btn btn--light btn--sm">ดูทั้งหมด</span></div></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!--#include file="partials/footer.html" -->
+<script type="module" src="assets/js/pages/home.js"></script>
+</body>
+</html>
