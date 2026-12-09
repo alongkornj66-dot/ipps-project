@@ -19,3 +19,6 @@ dist/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# output of fpps_mirror.py (a full copy of fpps.or.th, large)
+mirror_*/
