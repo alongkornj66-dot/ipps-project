@@ -22,3 +22,10 @@ desktop.ini
 
 # output of fpps_mirror.py (a full copy of fpps.or.th, large)
 mirror_*/
+
+# ISO 29110 document builder: local libraries, scratch output and run log (rebuilt by update-docs.ps1)
+เอกสาร-ISO29110/_เครื่องมือสร้างเอกสาร/.pylib/
+เอกสาร-ISO29110/_เครื่องมือสร้างเอกสาร/_work/
+เอกสาร-ISO29110/_เครื่องมือสร้างเอกสาร/update.log
+เอกสาร-ISO29110/_เครื่องมือสร้างเอกสาร/_work.lock
+เอกสาร-ISO29110/_เครื่องมือสร้างเอกสาร/_again

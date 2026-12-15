@@ -1,0 +1,6 @@
+{
+  "name": "ipps-iso-docs",
+  "private": true,
+  "description": "Builds the ISO/IEC 29110 documents (run update-docs.ps1)",
+  "dependencies": { "docx": "9.16.2" }
+}
