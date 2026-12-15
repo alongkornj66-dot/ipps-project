@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600&family=Sarabun:wght@400;500;700&display=swap">
+<style>
+  :root { --ink: #141c48; --pri: #2d378c; --brand: #3a46a3; --soft: #eef0fa; --line: #c9cfe3; --sun: #f7941d; --grey: #5a6380; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; font-family: 'Sarabun', 'Leelawadee UI', sans-serif; color: var(--ink); }
+  .fig { width: 1400px; padding: 36px 40px 40px; }
+  h1 { margin: 0 0 4px; font: 600 30px 'Kanit', sans-serif; color: var(--ink); }
+  .sub { margin: 0 0 26px; color: var(--grey); font-size: 19px; }
+  /* sitemap */
+  .root { margin: 0 auto 0; width: 360px; padding: 14px 18px; border-radius: 12px; background: var(--ink); color: #fff; text-align: center; font: 500 22px 'Kanit', sans-serif; }
+  .bus { position: relative; height: 34px; }
+  .bus::before { content: ""; position: absolute; left: 50%; top: 0; height: 17px; border-left: 2px solid var(--line); }
+  .bus::after { content: ""; position: absolute; left: calc(100% / 12); right: calc(100% / 12); top: 17px; border-top: 2px solid var(--line); }
+  .cols { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+  .col { position: relative; }
+  .col::before { content: ""; position: absolute; left: 50%; top: -17px; height: 17px; border-left: 2px solid var(--line); }
+  .menu { padding: 11px 10px; border-radius: 10px; background: var(--pri); color: #fff; text-align: center; font: 500 19px 'Kanit', sans-serif; }
+  .menu small { display: block; font: 400 13px 'Sarabun', sans-serif; color: #dce0f5; }
+  ul.kids { margin: 10px 0 0; padding: 0 0 0 14px; list-style: none; border-left: 2px solid var(--line); }
+  ul.kids li { position: relative; margin: 0 0 8px; padding: 7px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); font-size: 16.5px; line-height: 1.3; }
+  ul.kids li::before { content: ""; position: absolute; left: -15px; top: 50%; width: 14px; border-top: 2px solid var(--line); }
+  ul.kids li.req { border-color: var(--brand); background: #fff; box-shadow: inset 4px 0 0 var(--sun); }
+  ul.kids li.page { background: #fff; color: var(--grey); font-style: italic; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 26px; }
+  .box { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; }
+  .box h2 { margin: 0 0 10px; font: 500 19px 'Kanit', sans-serif; color: var(--pri); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips span { padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--soft); font-size: 16px; }
+  .legend { display: flex; gap: 26px; margin-top: 20px; color: var(--grey); font-size: 16px; }
+  .legend i { display: inline-block; width: 26px; height: 16px; margin-right: 7px; vertical-align: -2px; border: 1px solid var(--line); border-radius: 4px; background: var(--soft); }
+  .legend i.req { border-color: var(--brand); background: #fff; box-shadow: inset 4px 0 0 var(--sun); }
+  .legend i.page { background: #fff; }
+  /* architecture */
+  .arch { display: grid; grid-template-columns: 250px 86px 1fr 86px 300px; align-items: center; }
+  .node { padding: 16px; border: 2px solid var(--line); border-radius: 14px; background: #fff; }
+  .node h3 { margin: 0 0 6px; font: 500 20px 'Kanit', sans-serif; color: var(--ink); }
+  .node p { margin: 0; color: var(--grey); font-size: 16px; line-height: 1.45; }
+  .node.server { border-color: var(--pri); background: var(--soft); }
+  .parts { display: grid; gap: 10px; margin-top: 12px; }
+  .parts div { padding: 10px 12px; border-radius: 10px; background: #fff; border: 1px solid var(--line); font-size: 16.5px; }
+  .parts b { font-family: 'Kanit', sans-serif; font-weight: 500; color: var(--pri); }
+  .arrow { position: relative; height: 2px; background: var(--grey); margin: 0 6px; }
+  .arrow::after { content: ""; position: absolute; right: -2px; top: -6px; border: 7px solid transparent; border-left: 10px solid var(--grey); border-right: 0; }
+  .arrow span { position: absolute; left: 50%; top: -30px; transform: translateX(-50%); white-space: nowrap; color: var(--grey); font-size: 15px; }
+  .stack { display: grid; gap: 14px; }
+  .ext { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 26px; }
+  .ext .node { border-style: dashed; }
+</style>
+</head>
+<body>
+<div class="fig" id="sitemap">
+  <h1>ผังเว็บไซต์ (Sitemap) เว็บไซต์สถาบันนโยบายศึกษา (IPPS)</h1>
+  <p class="sub">เมนูหลัก 6 เมนูตาม REQ-MENU-01 · เมนูย่อยตาม REQ-MENU-02 ถึง 05 · หน้าที่เปิดจากรายการ (หน้าอ่าน) แสดงตัวเอียง</p>
+  <div class="root">เว็บไซต์ IPPS<br><span style="font:400 15px Sarabun">เว็บไซต์ใหม่ของสถาบันนโยบายศึกษา</span></div>
+  <div class="bus"></div>
+  <div class="cols">
+    <div class="col"><div class="menu">หน้าแรก<small>REQ-HOME-01</small></div><ul class="kids"><li>หน้าเปิด (Intro)</li><li>ป้ายประชาสัมพันธ์ (สไลด์)</li><li>เนื้อหาล่าสุด: บทความ จดหมายข่าว สิ่งพิมพ์</li></ul></div>
+    <div class="col"><div class="menu">เกี่ยวกับ IPPS<small>REQ-MENU-02</small></div><ul class="kids"><li>เกี่ยวกับสถาบัน</li><li class="req">IPPS in last year</li><li class="req">เว็บไซต์แนะนำ</li><li>กิจกรรม</li></ul></div>
+    <div class="col"><div class="menu">จดหมายข่าว<small>REQ-MENU-03</small></div><ul class="kids"><li class="req">จากสถาบันนโยบายศึกษา</li><li class="req">ติดตามประชาธิปไตย</li><li class="req">ฉบับย้อนหลัง (223 ฉบับ)</li><li class="page">จดหมายข่าวรายฉบับ</li></ul></div>
+    <div class="col"><div class="menu">บทความ<small>REQ-MENU-04</small></div><ul class="kids"><li class="req">ปฏิรูปสังคม</li><li class="req">ปฏิรูปการเมือง</li><li class="req">ปุจฉา-วิสัชนา</li><li>บทความทั่วไป</li><li class="page">หน้าอ่านเรื่อง</li></ul></div>
+    <div class="col"><div class="menu">สิ่งพิมพ์<small>REQ-MENU-05</small></div><ul class="kids"><li>สิ่งพิมพ์ของสถาบัน</li><li class="req">สื่อการศึกษา</li><li class="req">แนะนำสื่อความรู้</li><li>รายการวิทยุ · วิดีโอ</li><li class="page">หน้าหนังสือ + e-Book</li></ul></div>
+    <div class="col"><div class="menu">ติดต่อเรา<small>REQ-CONT-01</small></div><ul class="kids"><li>ข้อมูลติดต่อ + แผนที่</li><li>แบบฟอร์มส่งข้อความ</li><li>แบบประเมินความพึงพอใจ</li></ul></div>
+  </div>
+  <div class="row2">
+    <div class="box"><h2>หน้าที่เปิดได้จากทุกหน้า (แถบบนสุดและท้ายเว็บ)</h2><div class="chips"><span>ค้นหา (REQ-SRCH-01)</span><span>ผังเว็บไซต์</span><span>English</span><span>เข้าสู่ระบบ</span><span>สมัครสมาชิก</span><span>ลืมรหัสผ่าน</span><span>โปรไฟล์สมาชิก (REQ-AUTH-03)</span><span>หน้าไม่พบ (404)</span></div></div>
+    <div class="box"><h2>ระบบหลังบ้าน /admin/ (สำหรับเจ้าหน้าที่)</h2><div class="chips"><span>ภาพรวม</span><span>รายงาน</span><span>เนื้อหาทั้งหมด</span><span>แก้ไขเนื้อหา</span><span>หน้าเกี่ยวกับเรา</span><span>วิดีโอ</span><span>ไฟล์ให้ดาวน์โหลด</span><span>ถังขยะ</span><span>สมาชิก</span><span>กล่องข้อความ</span><span>ผู้ดูแลระบบ</span><span>อีเมลจากระบบ</span><span>บันทึกการใช้งาน</span><span>บัญชีของฉัน</span></div></div>
+  </div>
+  <div class="legend"><span><i class="req"></i>เมนูย่อยที่ SRS กำหนด</span><span><i></i>หน้าที่เพิ่มจากข้อมูลเว็บเดิม</span><span><i class="page"></i>หน้าที่เปิดจากรายการ</span></div>
+</div>
+
+<div class="fig" id="arch">
+  <h1>สถาปัตยกรรมระบบ (System Architecture)</h1>
+  <p class="sub">โปรแกรมเดียว (Node.js) ให้บริการทั้งหน้าเว็บ API และระบบหลังบ้าน เก็บข้อมูลในไฟล์ฐานข้อมูล SQLite บนเซิร์ฟเวอร์</p>
+  <div class="arch">
+    <div class="stack">
+      <div class="node"><h3>ผู้เข้าชม / สมาชิก</h3><p>เว็บเบราว์เซอร์บนคอมพิวเตอร์ แท็บเล็ต มือถือ</p></div>
+      <div class="node"><h3>เจ้าหน้าที่</h3><p>ผู้ดูแลระบบสูงสุด และผู้แก้ไขเนื้อหา เปิด /admin/</p></div>
+    </div>
+    <div class="arrow"><span>HTTPS</span></div>
+    <div class="node server"><h3>เซิร์ฟเวอร์ Node.js (server.mjs)</h3><p>ตัวรับหน้า (nginx หรือ IIS) ด้านหน้าทำ HTTPS แล้วส่งต่อมาที่โปรแกรมนี้</p>
+      <div class="parts">
+        <div><b>หน้าเว็บ</b> · HTML CSS JavaScript ไม่ใช้เฟรมเวิร์ก แสดงผลตามขนาดจอ</div>
+        <div><b>API /api/v1</b> · เนื้อหา ค้นหา สมาชิก ดาวน์โหลด (ตรวจสิทธิ์ก่อนส่งไฟล์) ข้อความติดต่อ</div>
+        <div><b>ระบบหลังบ้าน /admin/</b> · จัดการเนื้อหา ไฟล์ สมาชิก ข้อความ สิทธิ์ รายงาน ส่งออก Excel/CSV</div>
+      </div>
+    </div>
+    <div class="arrow"><span>อ่าน/เขียน</span></div>
+    <div class="stack">
+      <div class="node"><h3>ฐานข้อมูล SQLite</h3><p>server/data/ipps.sqlite · เนื้อหา 1,803 รายการ จดหมายข่าว 223 ฉบับ ผู้ใช้ สิทธิ์ ประวัติดาวน์โหลด ข้อความ บันทึกการใช้งาน</p></div>
+      <div class="node"><h3>โฟลเดอร์ไฟล์ uploads/</h3><p>PDF e-Book รูปภาพ และไฟล์ที่อัปโหลดจากหลังบ้าน (เปิดตรงไม่ได้ถ้าเป็นไฟล์เฉพาะสมาชิก)</p></div>
+    </div>
+  </div>
+  <div class="ext">
+    <div class="node"><h3>เซิร์ฟเวอร์อีเมล (SMTP)</h3><p>ส่งลิงก์ยืนยันอีเมลและลิงก์ตั้งรหัสผ่านใหม่ (ยังไม่ได้ตั้ง: เก็บเป็นไฟล์ .eml)</p></div>
+    <div class="node"><h3>Google reCAPTCHA</h3><p>ป้องกันข้อความขยะในหน้าติดต่อเรา (รอคีย์ของสถาบัน)</p></div>
+    <div class="node"><h3>YouTube</h3><p>เล่นวิดีโอของสถาบันในหน้าวิดีโอ หรืออัปโหลดไฟล์ MP4 เอง</p></div>
+    <div class="node"><h3>สำรองข้อมูล</h3><p>npm run backup ทำสำเนาฐานข้อมูลทั้งไฟล์ ควรเก็บสำเนาไว้นอกเซิร์ฟเวอร์</p></div>
+  </div>
+</div>
+</body>
+</html>

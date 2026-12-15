@@ -1,0 +1,580 @@
+// Builds the ISO/IEC 29110 project documents (DOC-00 … DOC-05) as Word files.
+// usage: node build-iso.js <out-dir>     DOCFONT picks the font (TH SarabunPSK for the PDF pass on this PC)
+const fs = require('fs');
+const path = require('path');
+const d = require('docx');
+const { Document, Packer, Paragraph, TextRun, ImageRun, Table, TableRow, TableCell, WidthType, ShadingType, BorderStyle,
+  AlignmentType, HeadingLevel, Header, Footer, PageNumber, VerticalAlign, TableLayoutType, PageOrientation, LevelFormat,
+  TabStopType } = d;
+
+const DIR = __dirname;
+const OUT = process.argv[2] || path.join(DIR, 'out');
+fs.mkdirSync(OUT, { recursive: true });
+const FONT = process.env.DOCFONT || 'TH Sarabun New';
+const SZ = 32; // 16 pt body
+const SM = 28; // 14 pt in tables
+const XS = 26; // 13 pt in dense tables
+const TW = 9746; // A4 portrait text width (0.75" margins)
+const TWL = 14400; // A4 landscape text width
+const INDIGO = '141C48', PRI = '2D378C', SUN = 'F7941D', SOFT = 'EEF0FA', SOFT2 = 'F6F7FB', LINE = 'C9CFE3', GREY = '5A6380', GREEN = '1F7A3D', RED = 'B3261E', AMBER = '8A5A00', TODO = 'C2410C';
+const TODAY = '15 ธันวาคม 2569';
+const VERSION = '1.0';
+const PROJECT = 'โครงการพัฒนาเว็บไซต์ใหม่ สถาบันนโยบายศึกษา (IPPS)';
+const SITE = 'd:/ฝึกงานดินสอ/fpps-template-vscode/ipps-website';
+const UAT = JSON.parse(fs.readFileSync(path.join(DIR, 'uat-results.json'), 'utf8'));
+const SCREENS = require('./data.json');
+
+// ---------- helpers ----------
+const r = (text, o = {}) => new TextRun({ text: String(text), font: FONT, size: o.size || SZ, ...o });
+const todo = (text) => r(`[รอข้อมูล: ${text}]`, { color: TODO, bold: true });
+const runs = (kids, o = {}) => (Array.isArray(kids) ? kids : [kids]).map((k) => (typeof k === 'string' ? r(k, o) : k));
+const P = (kids, o = {}) => new Paragraph({ children: runs(kids, o.run), spacing: { after: o.after ?? 120, before: o.before ?? 0, line: o.line }, alignment: o.align, keepNext: o.keepNext ?? (typeof kids === 'string' && /[:：]\s*$/.test(kids)), pageBreakBefore: o.pageBreakBefore, indent: o.indent });
+const H1 = (t, o = {}) => new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun({ text: t, font: FONT })], pageBreakBefore: o.pageBreakBefore });
+const H2 = (t) => new Paragraph({ heading: HeadingLevel.HEADING_2, children: [new TextRun({ text: t, font: FONT })] });
+const bullets = (arr, o = {}) => arr.map((t) => new Paragraph({ children: runs(t, o.run), numbering: { reference: 'dot', level: 0 }, spacing: { after: 40 } }));
+let numInst = 0;
+const nums = (arr, ref = 'num') => { const inst = ++numInst; return arr.map((t) => new Paragraph({ children: runs(t), numbering: { reference: ref, level: 0, instance: inst }, spacing: { after: 40 } })); };
+const NONE = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
+const line = (c = LINE, s = 4) => ({ style: BorderStyle.SINGLE, size: s, color: c });
+const BOX = { top: line(), bottom: line(), left: line(), right: line() };
+const fill = (c) => (c ? { type: ShadingType.CLEAR, color: 'auto', fill: c } : undefined);
+const cellPara = (c, o) => (c instanceof Paragraph || c instanceof Table ? c
+  : new Paragraph({ children: runs(c, { size: o.size || SM, bold: o.bold, color: o.color }), alignment: o.align, spacing: { after: 0 } }));
+const cell = (content, w, o = {}) => new TableCell({
+  width: { size: w, type: WidthType.DXA }, borders: o.borders || BOX, columnSpan: o.span,
+  margins: { top: 40, bottom: 40, left: 100, right: 100 }, verticalAlign: o.va || VerticalAlign.TOP, shading: fill(o.fill),
+  children: cellKids(content, o),
+});
+// a cell holds: a string · an array of runs (one paragraph) · an array of paragraphs/tables · one paragraph
+function cellKids(content, o) {
+  if (Array.isArray(content) && content.some((x) => x instanceof TextRun)) return [new Paragraph({ children: runs(content, { size: o.size || SM }), alignment: o.align, spacing: { after: 0 } })];
+  if (Array.isArray(content)) return content.length ? content.map((c) => cellPara(c, o)) : [cellPara('', o)];
+  return [cellPara(content ?? '', o)];
+}
+/** rows: arrays of cells; a cell is a string, an array of runs ([r(..), r(..)]) or a list of paragraphs. */
+const table = (cols, rows, o = {}) => new Table({
+  width: { size: cols.reduce((a, b) => a + b, 0), type: WidthType.DXA }, columnWidths: cols, layout: TableLayoutType.FIXED,
+  rows: rows.map((row, i) => new TableRow({ tableHeader: i === 0 && o.head !== false, cantSplit: true,
+    children: row.map((c, j) => {
+      const head = i === 0 && o.head !== false;
+      const extra = o.cellOpt ? o.cellOpt(i, j, c) || {} : {};
+      return cell(c, cols[j], head ? { fill: INDIGO, color: 'FFFFFF', bold: true, size: o.size, ...extra } : { size: o.size, fill: o.zebra && i % 2 === 0 ? SOFT2 : undefined, ...extra });
+    }) })),
+});
+// a "label | value" table
+const kv = (rows, w = [2800, TW - 2800]) => table(w, rows.map(([k, v]) => [[r(k, { bold: true, size: SM, color: PRI })], typeof v === 'string' ? v : v]), { head: false, cellOpt: (i, j) => (j === 0 ? { fill: SOFT } : {}) });
+const pngSize = (file) => { const b = fs.readFileSync(path.join(DIR, 'img', file)); return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) }; };
+const imgP = (file, wPx) => { const s = pngSize(file); return new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 80 }, children: [new ImageRun({ type: 'png', data: fs.readFileSync(path.join(DIR, 'img', file)), transformation: { width: wPx, height: Math.round(wPx * s.h / s.w) } })] }); };
+const caption = (t) => P(r(t, { size: 26, color: GREY, italics: true }), { align: AlignmentType.CENTER, after: 200 });
+const note = (kids) => new Table({ width: { size: TW, type: WidthType.DXA }, columnWidths: [TW], layout: TableLayoutType.FIXED,
+  rows: [new TableRow({ children: [new TableCell({ width: { size: TW, type: WidthType.DXA }, shading: fill('FFF4E5'), borders: { top: NONE, bottom: NONE, right: NONE, left: line(SUN, 24) }, margins: { top: 80, bottom: 80, left: 160, right: 120 },
+    children: (Array.isArray(kids[0]) || typeof kids[0] === 'string' ? kids : [kids]).map((k) => new Paragraph({ children: runs(k, { size: SM }), spacing: { after: 40 } })) })] })] });
+const gap = (after = 120) => new Paragraph({ children: [], spacing: { after } });
+const sign = (people) => table(people.map(() => Math.floor(TW / people.length)), [people.map((p) => [
+  P(r(' ', { size: SM }), { after: 600 }),
+  P(r('ลงชื่อ ......................................................', { size: SM }), { align: AlignmentType.CENTER, after: 40 }),
+  P(r(`( ${p.name || '......................................................'} )`, { size: SM }), { align: AlignmentType.CENTER, after: 40 }),
+  P(r(p.role, { size: SM, bold: true, color: PRI }), { align: AlignmentType.CENTER, after: 40 }),
+  P(r('วันที่ ........ / ........ / ............', { size: SM }), { align: AlignmentType.CENTER, after: 0 }),
+])], { head: false });
+const resultTH = { pass: 'ผ่าน', partial: 'ผ่านบางส่วน', fail: 'ไม่ผ่าน', na: 'ทดสอบที่นี่ไม่ได้' };
+const resultColor = { pass: GREEN, partial: AMBER, fail: RED, na: GREY };
+
+// ---------- document frame ----------
+function titleBlock(code, title, en, lead) {
+  return [
+    new Paragraph({ children: [new ImageRun({ type: 'png', data: fs.readFileSync(path.join(DIR, 'img/logo.png')), transformation: { width: 248, height: 36 } })], spacing: { after: 240 } }),
+    new Table({ width: { size: TW, type: WidthType.DXA }, columnWidths: [TW], layout: TableLayoutType.FIXED,
+      rows: [new TableRow({ children: [new TableCell({ width: { size: TW, type: WidthType.DXA }, shading: fill(INDIGO), borders: { top: NONE, left: NONE, right: NONE, bottom: line(SUN, 30) }, margins: { top: 260, bottom: 260, left: 340, right: 340 },
+        children: [
+          P(r(`ISO/IEC 29110 · ${code}`, { size: 28, bold: true, color: SUN }), { after: 60 }),
+          P(r(title, { size: 56, bold: true, color: 'FFFFFF' }), { after: 0 }),
+          P(r(en, { size: 34, color: 'DCE0F5' }), { after: 100 }),
+          P(r(PROJECT, { size: 30, color: 'DCE0F5' }), { after: 0 }),
+        ] })] })] }),
+    gap(160),
+    ...(lead ? [P(r(lead, { color: GREY }), { after: 200 })] : []),
+  ];
+}
+function control(code, title, file, extra = []) {
+  return [
+    H2('ข้อมูลควบคุมเอกสาร'),
+    kv([
+      ['รหัสเอกสาร', `IPPS-${code}`], ['ชื่อเอกสาร', title], ['ชื่อไฟล์', file], ['เวอร์ชัน', VERSION], ['วันที่', TODAY],
+      ['ผู้จัดทำ', [todo('ชื่อ-นามสกุล นักศึกษาฝึกงาน'), r(' นักศึกษาฝึกงาน บริษัท ดินสอ แอดเวอร์ไทซิ่ง จำกัด', { size: SM })]],
+      ['ผู้ตรวจทาน', [todo('ชื่อพี่เลี้ยง'), r(' พี่เลี้ยง', { size: SM })]],
+      ['สถานะ', 'ฉบับร่างเพื่อตรวจทาน (รอพี่เลี้ยงตรวจและลงนาม)'],
+      ...extra,
+    ]),
+    gap(80),
+    table([1300, 1900, 4246, 2300], [['เวอร์ชัน', 'วันที่', 'รายละเอียดการแก้ไข', 'ผู้แก้ไข'], [VERSION, TODAY, 'จัดทำครั้งแรก', 'นักศึกษาฝึกงาน']]),
+  ];
+}
+const styles = {
+  default: { document: { run: { font: FONT, size: SZ } } },
+  paragraphStyles: [
+    { id: 'Heading1', name: 'Heading 1', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: FONT, size: 44, bold: true, color: INDIGO }, paragraph: { spacing: { before: 300, after: 140 }, keepNext: true, border: { bottom: { style: BorderStyle.SINGLE, size: 12, color: SUN, space: 4 } } } },
+    { id: 'Heading2', name: 'Heading 2', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: FONT, size: 36, bold: true, color: PRI }, paragraph: { spacing: { before: 220, after: 100 }, keepNext: true } },
+  ],
+};
+const numbering = { config: [
+  { reference: 'dot', levels: [{ level: 0, format: LevelFormat.BULLET, text: '•', alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 540, hanging: 300 } } } }] },
+  { reference: 'num', levels: [{ level: 0, format: LevelFormat.DECIMAL, text: '%1.', alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 540, hanging: 340 } } } }] },
+] };
+function header(code) {
+  return new Header({ children: [new Paragraph({ tabStops: [{ type: TabStopType.RIGHT, position: 9746 }], border: { bottom: line(LINE, 6) }, spacing: { after: 0 },
+    children: [r('บริษัท ดินสอ แอดเวอร์ไทซิ่ง จำกัด', { size: 24, color: GREY }), r(`\tIPPS-${code} · เวอร์ชัน ${VERSION}`, { size: 24, color: GREY })] })] });
+}
+function footer(title) {
+  return new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 0 },
+    children: [r(`${title} · ${PROJECT} · หน้า `, { size: 24, color: GREY }), new TextRun({ children: [PageNumber.CURRENT], font: FONT, size: 24, color: GREY }), r(' / ', { size: 24, color: GREY }), new TextRun({ children: [PageNumber.TOTAL_PAGES], font: FONT, size: 24, color: GREY })] })] });
+}
+const portrait = { page: { size: { width: 11906, height: 16838 }, margin: { top: 1000, bottom: 900, left: 1080, right: 1080, header: 500, footer: 450 } } };
+const landscape = { page: { size: { width: 11906, height: 16838, orientation: PageOrientation.LANDSCAPE }, margin: { top: 1000, bottom: 900, left: 1080, right: 1080, header: 500, footer: 450 } } };
+async function save(file, code, short, sections) {
+  const doc = new Document({ creator: 'บริษัท ดินสอ แอดเวอร์ไทซิ่ง จำกัด', title: `${short} – ${PROJECT}`, styles, numbering,
+    sections: sections.map((s) => ({ properties: s.landscape ? landscape : portrait, headers: { default: header(code) }, footers: { default: footer(short) }, children: s.children })) });
+  fs.writeFileSync(path.join(OUT, file), await Packer.toBuffer(doc));
+  console.log('wrote', file);
+}
+
+// ---------- facts used in several documents ----------
+const people = [
+  ['ผู้พัฒนา (นักศึกษาฝึกงาน)', [todo('ชื่อ-นามสกุล'), r(' · บริษัท ดินสอ แอดเวอร์ไทซิ่ง จำกัด', { size: SM })], 'วิเคราะห์ความต้องการ ออกแบบ เขียนโค้ด ทดสอบ จัดทำเอกสาร'],
+  ['พี่เลี้ยง', [todo('ชื่อ-นามสกุล ตำแหน่ง')], 'กำหนดแนวทาง ตรวจทานเอกสารและโค้ด ช่วยปรับความสวยงามของ UI อนุมัติการเปลี่ยนแปลง'],
+  ['ผู้ดูแลเอกสารกลาง', [r('พี่ก็อต ', { size: SM }), todo('ชื่อ-นามสกุล')], 'รวบรวมและอัปโหลดเอกสารทั้งหมดขึ้น Google Drive ของทีม'],
+  ['ผู้ว่าจ้าง / ผู้ตรวจรับงาน', [r('สถาบันนโยบายศึกษา มูลนิธิส่งเสริมนโยบายศึกษา · ', { size: SM }), todo('ชื่อผู้แทน ตำแหน่ง')], 'ยืนยันขอบเขต ให้ข้อมูลที่รอยืนยัน ทดสอบ UAT และลงนามตรวจรับ'],
+  ['อาจารย์ที่ปรึกษา', [todo('ชื่อ-นามสกุล สถานศึกษา')], 'รับการนำเสนอและประเมินผลการฝึกงาน'],
+];
+const pendingClient = [
+  'เมนูเว็บบอร์ดเดิม (ลิงก์เสีย 404) จะตัดออกถาวรหรือทำใหม่',
+  'หน้าภาษาอังกฤษ หน้ากิจกรรม และ IPPS e-Library อยู่ในขอบเขตหรือไม่ (ระบบมีให้แล้วจากข้อมูลเว็บเดิม)',
+  'ช่องข้อมูลที่ต้องเก็บตอนสมัครสมาชิกเพิ่มเติม (ตอนนี้: ชื่อ นามสกุล หน่วยงาน อาชีพ อีเมล รหัสผ่าน)',
+  'ผู้แก้ไขเนื้อหา (Editor) เผยแพร่ได้เองหรือไม่ และลบได้หรือไม่ (ตอนนี้: เผยแพร่ได้ ลบไม่ได้ ตั้งค่าได้)',
+  'NFR-SEC-04 แถบคุกกี้และหน้านโยบายความเป็นส่วนตัว (เอาออกระหว่างพัฒนา) จะตัดออกจาก SRS หรือให้ใส่กลับ',
+  'เกณฑ์ความเร็ว (NFR-PERF-01) และเบราว์เซอร์ที่ต้องรองรับ (NFR-USE-01)',
+  'บัญชีเซิร์ฟเวอร์อีเมล (SMTP) คีย์ reCAPTCHA เซิร์ฟเวอร์และโดเมนที่จะใช้จริง',
+];
+
+// =====================================================================================================
+// DOC-01 Agreement
+// =====================================================================================================
+async function doc01() {
+  const file = '01_Agreement_v1.0.docx';
+  const inScope = [
+    ['ระบบสมาชิก', 'สมัครสมาชิก ยืนยันอีเมล เข้าสู่ระบบ ลืมรหัสผ่าน หน้าโปรไฟล์ ประวัติดาวน์โหลด', 'REQ-AUTH-01 – 03'],
+    ['หน้าแรกและเมนู', 'ป้ายประชาสัมพันธ์ เนื้อหาล่าสุด เมนูหลัก 6 เมนูและเมนูย่อยตามผังเว็บไซต์ใหม่', 'REQ-HOME-01, REQ-MENU-01 – 05'],
+    ['ดาวน์โหลดเฉพาะสมาชิก', 'หน้าต่างให้เข้าสู่ระบบ กลับหน้าเดิมหลังเข้าสู่ระบบ บันทึกประวัติดาวน์โหลด ป้องกันลิงก์ตรง', 'REQ-DL-01 – 03, NFR-SEC-03'],
+    ['ค้นหา แชร์ ติดต่อ', 'ค้นหาและกรองตามหมวด/ปี ปุ่มแชร์ Facebook LINE X คัดลอกลิงก์ หน้าติดต่อเรา แผนที่ แบบฟอร์ม reCAPTCHA', 'REQ-SRCH-01, REQ-SHARE-01, REQ-CONT-01'],
+    ['ระบบจัดการเนื้อหาและไฟล์', 'เพิ่ม แก้ไข ลบ เผยแพร่/ฉบับร่าง เครื่องมือแก้ไขข้อความพร้อมรูปและวิดีโอ อัปโหลดไฟล์ ตั้งไฟล์เฉพาะสมาชิกรายไฟล์', 'REQ-CMS-01 – 02, REQ-FILE-01 – 02'],
+    ['สมาชิก ข้อความ สิทธิ์', 'จัดการสมาชิก (ค้นหา ระงับ ลบ) กล่องข้อความ สิทธิ์ผู้ดูแลระบบสูงสุดและผู้แก้ไขเนื้อหา', 'REQ-MEM-01, REQ-ADM-01 – 02'],
+    ['แดชบอร์ดและรายงาน', 'สถิติสมาชิกและการดาวน์โหลด อันดับไฟล์ยอดนิยม ส่งออก Excel/CSV', 'REQ-RPT-01 – 02'],
+    ['นำเข้าข้อมูลเดิม', 'บทความ จดหมายข่าว สิ่งพิมพ์ และไฟล์จากเว็บไซต์ www.fpps.or.th', 'REQ-MIG-01'],
+    ['คุณภาพ', 'แสดงผลตามขนาดจอ HTTPS เข้ารหัสรหัสผ่าน ควบคุมเวอร์ชันของโค้ดและเอกสาร', 'NFR-USE-01, NFR-SEC-01 – 03, NFR-MAINT-01'],
+    ['เอกสารส่งมอบ', 'เอกสาร 5 รายการตาม ISO/IEC 29110 เอกสาร Wireframe และคำอธิบายระบบ คู่มือติดตั้ง (DEPLOY.md)', '–'],
+  ];
+  const outScope = [
+    'ค่าเช่าเซิร์ฟเวอร์ โดเมน และใบรับรอง SSL (ผู้ว่าจ้างเป็นผู้จัดหา ทีมพัฒนาช่วยติดตั้งตามคู่มือ DEPLOY.md)',
+    'บัญชีเซิร์ฟเวอร์อีเมล (SMTP) และคีย์ Google reCAPTCHA ของสถาบัน (ผู้ว่าจ้างเป็นผู้สมัคร ทีมพัฒนาช่วยตั้งค่า)',
+    'การผลิตเนื้อหาใหม่ ถ่ายภาพ หรือหาไฟล์ต้นฉบับที่เว็บไซต์เดิมไม่มี (เช่น ไฟล์ MP4 ของวิดีโอ ภาพจริงแทนภาพหน้าจอเว็บเดิม)',
+    'แอปพลิเคชันบนมือถือ (ระบบเป็นเว็บที่แสดงผลตามขนาดจอ)',
+    'งานที่เสนอไว้แต่ยังไม่ได้ตกลง: เข้าสู่ระบบสองขั้นตอน ตอบกลับข้อความจากในระบบ ตั้งเวลาเผยแพร่',
+    'การดูแลระบบหลังส่งมอบ (Maintenance) ถ้าต้องการ ให้ทำข้อตกลงแยก',
+  ];
+  await save(file, 'DOC-01', 'ข้อตกลงโครงการ', [{ children: [
+    ...titleBlock('DOC-01', 'ข้อตกลงโครงการ', 'Project Agreement', 'เอกสารนี้ระบุชื่อโครงการ วัตถุประสงค์ ขอบเขตงาน (ทำ / ไม่ทำ) ระยะเวลา และผู้รับผิดชอบ เพื่อให้ทุกฝ่ายเข้าใจตรงกันก่อนส่งมอบ และใช้เป็นฐานของการขอเปลี่ยนแปลงงาน'),
+    ...control('DOC-01', 'ข้อตกลงโครงการ (Agreement)', file, [['เอกสารอ้างอิง', 'SRS เว็บไซต์ใหม่ของสถาบันนโยบายศึกษา (ISO/IEC 29110 Basic Profile) 25 FR + 7 NFR พร้อม RTM']]),
+
+    H1('1. ชื่อโครงการ', { pageBreakBefore: true }),
+    kv([['ชื่อโครงการ (ไทย)', PROJECT], ['ชื่อโครงการ (อังกฤษ)', 'New Website Development for the Institute of Public Policy Studies (IPPS)'], ['รหัสโครงการ', [todo('รหัสโครงการ (SRS 1.3 ยังรอข้อมูล)')]],
+      ['ผู้ว่าจ้าง', 'สถาบันนโยบายศึกษา มูลนิธิส่งเสริมนโยบายศึกษา (เว็บไซต์เดิม www.fpps.or.th)'], ['ผู้พัฒนา', 'บริษัท ดินสอ แอดเวอร์ไทซิ่ง จำกัด (พัฒนาโดยนักศึกษาฝึกงาน ภายใต้การดูแลของพี่เลี้ยง)']]),
+
+    H1('2. วัตถุประสงค์'),
+    ...nums([
+      'พัฒนาเว็บไซต์ใหม่ของสถาบันนโยบายศึกษาให้เป็นแหล่งเผยแพร่องค์ความรู้ บทความ จดหมายข่าว สิ่งพิมพ์ และสื่อการศึกษา ตามผังเว็บไซต์ใหม่ของสถาบัน',
+      'ให้ใช้งานได้ดีบนคอมพิวเตอร์ แท็บเล็ต และโทรศัพท์มือถือ (Responsive)',
+      'มีระบบสมาชิก เพื่อให้ดาวน์โหลดเอกสารและสื่อความรู้ได้ และสถาบันรู้สถิติการใช้งาน',
+      'มีระบบหลังบ้าน (CMS) ให้เจ้าหน้าที่จัดการเนื้อหา ไฟล์ สมาชิก ข้อความ และดูรายงานได้เอง',
+      'ย้ายข้อมูลเดิมทั้งหมดจากเว็บไซต์ www.fpps.or.th เข้าสู่ระบบใหม่',
+    ]),
+
+    H1('3. ขอบเขตงาน'),
+    H2('3.1 สิ่งที่ทำ (In-Scope)'),
+    table([2300, 5146, 2300], [['งาน', 'รายละเอียด', 'อ้างอิง SRS'], ...inScope], { zebra: true }),
+    H2('3.2 สิ่งที่ไม่ทำ (Out-of-Scope)'),
+    ...bullets(outScope),
+    H2('3.3 เรื่องที่รอยืนยันกับผู้ว่าจ้าง'),
+    P('เรื่องต่อไปนี้ SRS ระบุว่า "รอยืนยันกับลูกค้า" หรือมีการเปลี่ยนแปลงระหว่างพัฒนา ต้องได้คำตอบก่อนลงนามตรวจรับ (DOC-05):', { after: 60 }),
+    ...nums(pendingClient),
+
+    H1('4. ระยะเวลาดำเนินงาน'),
+    kv([['วันเริ่มโครงการ', '25 พฤศจิกายน 2569 (วันที่ได้รับ SRS และเริ่มพัฒนา)'], ['ช่วงฝึกงาน', [todo('วันเริ่มฝึกงาน – วันสิ้นสุดฝึกงาน')]], ['วันสิ้นสุดโครงการ (ตรวจรับ)', [todo('วันที่ตกลงตรวจรับงาน ต้องอยู่ในช่วงฝึกงาน')]], ['แผนงานละเอียด', 'ดู DOC-02 แผนการดำเนินงาน']]),
+    gap(60),
+    table([3400, 3400, 2946], [['ระยะ', 'ช่วงเวลา', 'ผลงานที่ส่งมอบ'],
+      ['1. วิเคราะห์ ออกแบบ นำเข้าข้อมูล', '25 พ.ย. – 1 ธ.ค. 2569', 'โครงหน้าเว็บ ข้อมูลเดิมครบ'],
+      ['2. พัฒนาหน้าเว็บและระบบหลังบ้าน', '2 – 11 ธ.ค. 2569', 'เว็บไซต์ + ระบบหลังบ้าน 3 ช่วง'],
+      ['3. เอกสารและทดสอบ', '8 – 15 ธ.ค. 2569', 'Wireframe เอกสาร ISO 5 รายการ ผลทดสอบ'],
+      ['4. ตรวจรับ ติดตั้ง และนำเสนอ', [todo('วันที่')], 'UAT ลงนาม ติดตั้งจริง นำเสนออาจารย์']]),
+
+    H1('5. ผู้รับผิดชอบ'),
+    table([2400, 3346, 4000], [['บทบาท', 'ชื่อ', 'หน้าที่'], ...people.map(([a, b, c]) => [a, b, c])], { zebra: true }),
+
+    H1('6. การเปลี่ยนแปลงขอบเขตงาน (Change Request)'),
+    P('ตาม NFR-MAINT-01 การเปลี่ยนความต้องการหรือผลงานหลังลงนามเอกสารนี้ ให้ทำดังนี้:', { after: 60 }),
+    ...nums([
+      'ผู้ขอแจ้งเรื่องที่ต้องการเปลี่ยน พร้อมเหตุผล (ในที่ประชุมหรือเป็นลายลักษณ์อักษร)',
+      'ผู้พัฒนาประเมินผลกระทบต่อขอบเขต เวลา และ REQ ที่เกี่ยวข้อง แล้วบันทึกใน DOC-03 (บันทึกการประชุม / ทะเบียนการเปลี่ยนแปลง)',
+      'พี่เลี้ยงอนุมัติ ถ้ากระทบขอบเขตที่ผู้ว่าจ้างตกลงไว้ ต้องได้ความเห็นชอบจากผู้ว่าจ้างก่อน',
+      'ผู้พัฒนาแก้งาน บันทึกใน Git และปรับเวอร์ชันเอกสารที่เกี่ยวข้อง (เช่น v1.0 → v1.1)',
+    ]),
+
+    H1('7. เอกสารและผลงานที่ส่งมอบ'),
+    table([1500, 4846, 3400], [['รหัส', 'ผลงาน', 'ไฟล์'],
+      ['DOC-01', 'ข้อตกลงโครงการ (ฉบับนี้)', '01_Agreement_v1.0'],
+      ['DOC-02', 'แผนการดำเนินงาน', '02_ProjectPlan_v1.0'],
+      ['DOC-03', 'บันทึกการประชุม และทะเบียนการเปลี่ยนแปลง', '03_MeetingRecord_20261215'],
+      ['DOC-04', 'การออกแบบระบบและผังเว็บไซต์ + เอกสาร Wireframe', '04_SoftwareDesign_Sitemap_v1.0 · 04_SoftwareDesign_Wireframe_v1.0'],
+      ['DOC-05', 'การทดสอบและบันทึกการตรวจรับงาน', '05_UAT_AcceptanceRecord_v1.0'],
+      ['ซอฟต์แวร์', 'ซอร์สโค้ดเว็บไซต์และระบบหลังบ้าน คู่มือติดตั้ง DEPLOY.md', 'ที่เก็บ Git ส่วนตัว ipps-website'],
+    ]),
+
+    H1('8. ลงนามรับทราบข้อตกลง'),
+    P('ผู้ลงนามด้านล่างรับทราบและเห็นชอบชื่อโครงการ ขอบเขตงาน ระยะเวลา และผู้รับผิดชอบตามเอกสารนี้', { after: 200 }),
+    sign([{ role: 'ผู้พัฒนา (นักศึกษาฝึกงาน)' }, { role: 'พี่เลี้ยง' }, { role: 'ผู้ว่าจ้าง / ผู้ตรวจรับงาน' }]),
+  ] }]);
+}
+
+// =====================================================================================================
+// DOC-02 Project Plan
+// =====================================================================================================
+async function doc02() {
+  const file = '02_ProjectPlan_v1.0.docx';
+  const st = (s) => [r(s, { size: XS, bold: true, color: s === 'เสร็จ' ? GREEN : s === 'กำลังทำ' ? AMBER : GREY })];
+  const weeks = [
+    ['สัปดาห์ที่ 1', '23 – 29 พ.ย. 2569', 'วิเคราะห์', ['อ่านและวิเคราะห์ SRS (25 FR + 7 NFR) จัดโครงหน้าเว็บตามผังเว็บไซต์ใหม่', 'คัดลอกเว็บไซต์เดิมเก็บไว้ในเครื่อง (fpps-template) เพื่อนำข้อมูลมาใช้', 'นำลูกเล่นจากเทมเพลตต้นแบบมาใช้ โดยคงอัตลักษณ์ IPPS (แบนเนอร์ โลโก้ สี)'], 'เสร็จ'],
+    ['สัปดาห์ที่ 2', '30 พ.ย. – 6 ธ.ค. 2569', 'ออกแบบ + พัฒนา', ['นำเข้าข้อมูลเดิมครบทุกหมวด 1,803 รายการ (1,559 เรื่อง) จดหมายข่าว 223 ฉบับ', 'กฎรูปภาพ (กรอบเท่ารูปจริง) e-Book 85 เล่ม หน้า Intro หน้าอ่านจัดกลาง ลูกเล่น 7 อย่าง', 'ระบบหลังบ้านช่วงที่ 1–3: API + SQLite เนื้อหา ไฟล์ ผู้ดูแล สมาชิก อีเมล กล่องข้อความ รายงาน Excel', 'คู่มือติดตั้ง DEPLOY.md เก็บโค้ดใน GitHub ส่วนตัว'], 'เสร็จ'],
+    ['สัปดาห์ที่ 3', '7 – 13 ธ.ค. 2569', 'ออกแบบ + เอกสาร', ['เอกสาร Wireframe และคำอธิบายระบบ 121 หน้า ข้อมูลการออกแบบสำหรับ Figma สไลด์นำเสนอ 36 หน้า', 'แถบเครื่องมือบนสุดแบบสัญลักษณ์ ส่วนหัวทุกหน้าแบบสไลด์หน้าแรก เติมข้อมูลที่ขาดจากเว็บเดิม', 'เว็บตัวอย่างบน Vercel ปุ่มลบสมาชิก ปรับระบบหลังบ้านทั้งระบบ'], 'เสร็จ'],
+    ['สัปดาห์ที่ 4', '14 – 20 ธ.ค. 2569', 'ทดสอบ + เอกสาร', ['จัดทำเอกสาร ISO/IEC 29110 ครบ 5 รายการ', 'ทดสอบก่อนส่งตรวจรับ 28 กรณี (15 ธ.ค. 2569) บันทึกใน DOC-05', 'สรุปเรื่องที่รอยืนยันกับผู้ว่าจ้าง'], 'กำลังทำ'],
+    ['ระยะถัดไป', [todo('วันที่')], 'ส่งมอบ', ['ผู้ว่าจ้างทดสอบ UAT แก้ไขตามผล', 'ติดตั้งเซิร์ฟเวอร์จริง: HTTPS อีเมล (SMTP) reCAPTCHA สำรองข้อมูลอัตโนมัติ', 'สร้างผู้ดูแลระบบคนแรกด้วยรหัสตั้งค่า อบรมเจ้าหน้าที่', 'ลงนามตรวจรับ (DOC-05) และนำเสนออาจารย์ที่ปรึกษา'], 'ยังไม่เริ่ม'],
+  ];
+  const tech = [
+    ['หน้าเว็บ', 'HTML5, CSS3, JavaScript (ES Modules) ไม่ใช้เฟรมเวิร์ก', 'โหลดเร็ว ดูแลง่าย ไม่ต้องติดตั้งเครื่องมือสร้างเว็บ'],
+    ['เซิร์ฟเวอร์และ API', 'Node.js 22.13 ขึ้นไป (พัฒนาด้วย 24.12) โมดูลมาตรฐาน http, crypto', 'โปรแกรมเดียวให้บริการหน้าเว็บ API /api/v1 และหลังบ้าน'],
+    ['ฐานข้อมูล', 'SQLite ผ่าน node:sqlite (ไฟล์เดียว server/data/ipps.sqlite) + migrations', 'ไม่ต้องติดตั้งเซิร์ฟเวอร์ฐานข้อมูล สำรองได้ทั้งไฟล์'],
+    ['เครื่องมือแก้ไขข้อความ', 'Jodit 4.20.1 (เมนูภาษาไทย)', 'REQ-CMS-02 รองรับรูปภาพและวิดีโอ'],
+    ['ความปลอดภัย', 'scrypt (เข้ารหัสรหัสผ่าน) session ฝั่งเซิร์ฟเวอร์ ตรวจ Origin จำกัดจำนวนครั้ง', 'NFR-SEC-02, NFR-SEC-03'],
+    ['อีเมลและรายงาน', 'ตัวส่งอีเมล SMTP และตัวสร้างไฟล์ Excel (.xlsx) เขียนเอง', 'ไม่ต้องพึ่งไลบรารีภายนอก'],
+    ['ควบคุมเวอร์ชัน', 'Git + GitHub (ที่เก็บส่วนตัว 2 ที่: ipps-website, ipps-project)', 'NFR-MAINT-01'],
+    ['ทดสอบ', 'Chrome แบบไม่มีหน้าจอ (DevTools Protocol) axe-core (การเข้าถึง) สคริปต์ทดสอบ UAT', 'DOC-05'],
+    ['ออกแบบและเอกสาร', 'Figma, Microsoft Word, PowerPoint', 'DOC-04 และเอกสารนำเสนอ'],
+    ['เครื่องมือพัฒนา', 'Visual Studio Code + Claude Code, Python 3.12 (สคริปต์คัดลอกเว็บเดิม)', '–'],
+    ['เว็บตัวอย่าง', 'Vercel (เฉพาะหน้าเว็บ ไม่มีหลังบ้าน) ipps-website-ivory.vercel.app', 'ให้ลูกค้าดูระหว่างพัฒนา'],
+  ];
+  const goals = [
+    ['ระยะ 1 วิเคราะห์', 'เข้าใจ SRS ครบ โครงหน้าเว็บตามผัง ข้อมูลเดิมพร้อมใช้', 'เสร็จ'],
+    ['ระยะ 2 พัฒนา', 'หน้าเว็บทุกหน้า + ระบบหลังบ้านครบทุก REQ ที่อยู่ในขอบเขต', 'เสร็จ'],
+    ['ระยะ 3 เอกสารและทดสอบ', 'เอกสาร 5 รายการ เอกสาร Wireframe ผลทดสอบทุก REQ', 'กำลังทำ'],
+    ['ระยะ 4 ส่งมอบ', 'ผ่าน UAT ของผู้ว่าจ้าง ติดตั้งจริง ลงนามตรวจรับ นำเสนออาจารย์', 'ยังไม่เริ่ม'],
+  ];
+  await save(file, 'DOC-02', 'แผนการดำเนินงาน', [
+    { children: [
+      ...titleBlock('DOC-02', 'แผนการดำเนินงาน', 'Project Plan', 'ไทม์ไลน์ตั้งแต่เริ่มโครงการจนส่งมอบ เทคโนโลยีที่ใช้ และเป้าหมายการส่งมอบแต่ละระยะ ใช้ติดตามความคืบหน้าและเป็นแผนหลักในการนำเสนอ'),
+      ...control('DOC-02', 'แผนการดำเนินงาน (Project Plan)', file),
+      H1('1. ภาพรวมแผนงาน', { pageBreakBefore: true }),
+      P('โครงการเริ่มวันที่ 25 พฤศจิกายน 2569 แบ่งเป็น 4 ระยะ: วิเคราะห์ → ออกแบบและพัฒนา → ทดสอบและจัดทำเอกสาร → ส่งมอบ แต่ละระยะจบด้วยผลงานที่ตรวจได้ งานพัฒนาและเอกสารเกือบทั้งหมดเสร็จแล้ว ที่เหลือคือการทดสอบโดยผู้ว่าจ้าง การติดตั้งบนเซิร์ฟเวอร์จริง และการลงนามตรวจรับ'),
+      kv([['สถานะ ณ ' + TODAY, 'ระยะ 1–2 เสร็จ · ระยะ 3 กำลังทำ (เอกสารครบ ทดสอบก่อนส่งตรวจรับแล้ว) · ระยะ 4 รอนัดผู้ว่าจ้าง'], ['ผลทดสอบล่าสุด', 'ผ่าน 24 · ผ่านบางส่วน 1 · ทดสอบบนเครื่องผู้พัฒนาไม่ได้ 3 · ไม่ผ่าน 0 (จาก 28 กรณี ดู DOC-05)'], ['วันสิ้นสุด', [todo('วันสิ้นสุดฝึกงาน / วันตรวจรับ')]]]),
+    ] },
+    { landscape: true, children: [
+      H1('2. ตารางไทม์ไลน์รายสัปดาห์'),
+      table([1700, 2300, 1900, 6900, 1600], [['สัปดาห์', 'ช่วงวันที่', 'ระยะ', 'งานหลัก', 'สถานะ'], ...weeks.map(([a, b, c, list, s]) => [a, b, c, list.map((t) => new Paragraph({ children: [r('• ' + t, { size: XS })], spacing: { after: 20 } })), st(s)])], { size: XS, zebra: true }),
+      P(r('หมายเหตุ: สัปดาห์ที่ 1–3 บันทึกตามงานที่ทำจริง (ยืนยันได้จากประวัติ Git และไฟล์งาน) · สัปดาห์ที่ 4 เป็นต้นไปเป็นแผน', { size: 26, color: GREY }), { before: 100 }),
+    ] },
+    { children: [
+      H1('3. เทคโนโลยีและเครื่องมือที่ใช้'),
+      table([2300, 4300, 3146], [['ส่วน', 'เทคโนโลยี / เครื่องมือ', 'เหตุผล / อ้างอิง'], ...tech], { zebra: true }),
+      H1('4. เป้าหมายการส่งมอบแต่ละระยะ'),
+      table([2600, 5346, 1800], [['ระยะ', 'เป้าหมาย / ผลงาน', 'สถานะ'], ...goals.map(([a, b, s]) => [a, b, st(s)])], { zebra: true }),
+      H1('5. การติดตามความคืบหน้า'),
+      ...bullets([
+        'ประชุมกับพี่เลี้ยงเป็นระยะ และบันทึกทุกครั้งใน DOC-03',
+        'ทุกการเปลี่ยนแปลงความต้องการบันทึกในทะเบียนการเปลี่ยนแปลง (DOC-03 ส่วนที่ 2) และอ้างอิง REQ ที่กระทบ',
+        'โค้ดทุกช่วงงานบันทึกใน Git พร้อมข้อความภาษาไทยอธิบายสิ่งที่เปลี่ยน',
+        'ปรับเวอร์ชันเอกสารนี้เมื่อแผนเปลี่ยน (v1.1, v1.2 …) และส่งให้พี่ก็อตอัปโหลดขึ้น Google Drive',
+      ]),
+      note([[r('ความเสี่ยงที่กระทบแผน', { bold: true, size: SM })], 'ยังไม่มีวันสิ้นสุดโครงการและเซิร์ฟเวอร์จริง และยังรอคำตอบจากผู้ว่าจ้างหลายเรื่อง (DOC-01 ข้อ 3.3) รายละเอียดและวิธีรับมืออยู่ในตารางประเมินความเสี่ยง DOC-05 ส่วนที่ 4']),
+    ] },
+  ]);
+}
+
+// =====================================================================================================
+// DOC-03 Meeting Record
+// =====================================================================================================
+async function doc03() {
+  const file = '03_MeetingRecord_20261215.docx';
+  const form = (n) => [
+    H2(`บันทึกการประชุมครั้งที่ ${n}`),
+    kv([['วันที่ / เวลา', '..................................................'], ['สถานที่ / ช่องทาง', '..................................................'], ['ผู้เข้าร่วมประชุม', '..................................................'], ['ผู้จดบันทึก', '..................................................']]),
+    gap(60),
+    table([700, 5246, 3800], [['ข้อ', 'ประเด็นที่หารือ', 'ข้อสรุป / มติ'], ['1', '', ''], ['2', '', ''], ['3', '', '']].map((row, i) => (i ? row.map((c) => [P(r(c || ' ', { size: SM }), { after: 360 })]) : row))),
+    gap(60),
+    table([700, 4846, 2300, 1900], [['ข้อ', 'สิ่งที่ต้องดำเนินการต่อ (Action Item)', 'ผู้รับผิดชอบ', 'กำหนดเสร็จ'], ['1', '', '', ''], ['2', '', '', '']].map((row, i) => (i ? row.map((c) => [P(r(c || ' ', { size: SM }), { after: 260 })]) : row))),
+    gap(60),
+    kv([['REQ / เอกสารที่กระทบ', '..................................................'], ['ลงชื่อผู้จดบันทึก', '..................................................   ลงชื่อพี่เลี้ยง ..................................................']]),
+  ];
+  const changes = [
+    ['25 พ.ย. 69', 'ที่มาของข้อมูลและลูกเล่น', 'ลูกเล่นและฟีเจอร์นำมาจากเทมเพลตต้นแบบ ข้อมูลมาจากเว็บไซต์ www.fpps.or.th เท่านั้น คงอัตลักษณ์ IPPS (แบนเนอร์ โลโก้ สี)', 'REQ-MIG-01'],
+    ['25 พ.ย. 69', 'เอาหน้านโยบายความเป็นส่วนตัว แถบคุกกี้ และช่องยินยอมออก', 'ตัดออกจากเว็บ ต้องยืนยันกับผู้ว่าจ้างว่าจะแก้ SRS หรือใส่กลับ', 'NFR-SEC-04, REQ-AUTH-01'],
+    ['26 → 30 พ.ย. 69', 'เนื้อหาการเมือง', 'เดิมให้เอาออก ต่อมาให้แสดงข้อมูลทั้งหมด มีสวิตช์ hiddenCats ซ่อนหมวดได้ทั้งเว็บโดยไม่ลบข้อมูล', 'REQ-MENU-04, REQ-MIG-01'],
+    ['30 พ.ย. 69', 'แยกเนื้อหาตามหมวด', 'แบ่งหมวดตามรายการหัวข้อของเว็บเดิม สิ่งพิมพ์ของสถาบันกับสื่อการศึกษาแยกกัน', 'REQ-MENU-01 – 05'],
+    ['30 พ.ย. – 1 ธ.ค. 69', 'การแสดงรูปภาพ', 'ทุกกรอบเท่ารูปจริง ไม่ครอป ไม่ยืด ไม่มีที่ว่างหรือสีเติม', 'NFR-USE-01'],
+    ['1 ธ.ค. 69', 'e-Book และหน้าอ่าน', 'ใส่ PDF ฉบับเต็ม 85 เล่มที่เว็บเดิมเปิดให้ หนังสือที่ไม่มีไฟล์เต็มมีแผ่นข้อมูลระบุชัด หน้าอ่านจัดกลาง หน้า Intro ใหม่', 'REQ-MIG-01, REQ-DL-01'],
+    ['2 ธ.ค. 69', 'ลูกเล่นใหม่ 7 อย่าง', 'ทุกอย่างเปิด/ปิดได้ใน config.js และปิดเองเมื่อผู้ใช้ตั้งลดการเคลื่อนไหว', 'NFR-USE-01'],
+    ['2 ธ.ค. 69', 'ทำระบบหลังบ้านเอง', 'เว็บเดิมไม่มี API จึงทำ API + SQLite เอง ครบทุกข้อของ SRS แบ่ง 3 ช่วง ตรวจทานทุกช่วง', 'REQ-CMS, REQ-FILE, REQ-MEM, REQ-ADM, REQ-RPT'],
+    ['2 ธ.ค. 69', 'ไฟล์เฉพาะสมาชิก', 'ต้องเข้าสู่ระบบก่อนทั้งดาวน์โหลดและอ่านแบบ e-Book (NFR-SEC-03 ห้ามดาวน์โหลดผ่านลิงก์ตรง) ต้องแจ้งผู้ว่าจ้าง', 'REQ-FILE-02, NFR-SEC-03'],
+    ['2 ธ.ค. 69', 'วิดีโอ YouTube ใน VS Code', 'เบราว์เซอร์ใน VS Code เล่นภาพ YouTube ไม่ได้ (จอดำ) แต่ Chrome เล่นได้ปกติ ทางแก้คืออัปโหลด MP4 จากสถาบัน', 'REQ-CMS-02'],
+    ['3 ธ.ค. 69', 'จัดไฟล์หน้าเว็บเป็นโฟลเดอร์ภาษาไทย', 'แยกโฟลเดอร์ตามหมวด ที่อยู่เว็บไม่เปลี่ยน เก็บโค้ดใน GitHub ส่วนตัว', 'NFR-MAINT-01'],
+    ['4 ธ.ค. 69', 'ภาพหน้าจอเว็บเดิม', 'เรื่องที่ไม่มีรูปเคยซ่อนภาพหน้าจอเว็บเดิม แล้วกลับมาแสดงตามเดิม รอภาพจริงจากสถาบัน', 'REQ-MIG-01'],
+    ['8 ธ.ค. 69', 'แถบเครื่องมือบนสุดและเมนู', 'แถบบนสุดเหลือแต่สัญลักษณ์ ปุ่มหน้าแรกย้ายมาเป็นเมนูแรก', 'REQ-MENU-01'],
+    ['8 ธ.ค. 69', 'เอกสาร Wireframe', 'ใช้เฉพาะโลโก้ดินสอ ตัวอักษร TH Sarabun New 16 แยกทุกหน้าจอ', 'DOC-04'],
+    ['9 ธ.ค. 69', 'ส่วนหัวทุกหน้าและข้อมูลที่ขาด', 'ส่วนหัวทุกหน้าแบบสไลด์หน้าแรก เติมกล่องข่าวและไฟล์ที่ขาดจากเว็บเดิม (ไม่ลบของที่มีอยู่)', 'REQ-HOME-01, REQ-MIG-01'],
+    ['11 ธ.ค. 69', 'ลบสมาชิก', 'เพิ่มปุ่มลบรายคนและลบหลายคน เพื่อกันบัญชีปลอม', 'REQ-MEM-01'],
+    ['11 ธ.ค. 69', 'ปรับระบบหลังบ้านทั้งระบบ', 'ค้นหาทั้งระบบ เก็บร่างที่ยังไม่บันทึก แก้หลายเรื่องพร้อมกัน ตารางบนมือถือ ใช้ระบบทดสอบให้ลูกค้าดู ไม่ใส่สมาชิกตัวอย่าง', 'REQ-CMS-01, REQ-ADM-01'],
+    ['15 ธ.ค. 69', 'รูปในส่วนหัวหน้าย่อย', 'ขยายรูปให้สมดุลกับข้อความ (เดิมเล็กเกินไป)', 'NFR-USE-01'],
+  ];
+  await save(file, 'DOC-03', 'บันทึกการประชุม', [
+    { children: [
+      ...titleBlock('DOC-03', 'บันทึกการประชุม', 'Meeting Record', 'ส่วนที่ 1 คือแบบบันทึกการประชุมสำหรับกรอกทุกครั้งที่ประชุมคุยงาน ส่วนที่ 2 คือทะเบียนข้อตกลงและการเปลี่ยนแปลงระหว่างพัฒนา ใช้เป็นหลักฐานอ้างอิงเมื่อความต้องการของระบบเปลี่ยน'),
+      ...control('DOC-03', 'บันทึกการประชุม (Meeting Record)', file, [['การตั้งชื่อไฟล์', 'บันทึกครั้งใหม่ตั้งชื่อตามวันที่ประชุม (ปี ค.ศ. เดือน วัน) เช่น ประชุม 20 ธ.ค. 2569 ใช้ชื่อ 03_MeetingRecord_20261220.docx']]),
+      note([[r('สิ่งที่ยังต้องเติม', { bold: true, size: SM })], 'เอกสารนี้ไม่ได้แต่งรายละเอียดการประชุมขึ้นเอง ให้ผู้เข้าร่วมกรอกแบบบันทึกในส่วนที่ 1 ตามการประชุมจริง (วันที่ ผู้เข้าร่วม ประเด็น ข้อสรุป สิ่งที่ต้องทำต่อ) ส่วนที่ 2 รวบรวมจากบันทึกการทำงานและประวัติ Git ให้พี่เลี้ยงตรวจทานและลงชื่อยืนยัน']),
+      H1('ส่วนที่ 1 แบบบันทึกการประชุม', { pageBreakBefore: true }),
+      P('คัดลอกหน้านี้ 1 ชุดต่อการประชุม 1 ครั้ง บันทึกสั้น กระชับ แต่ครบประเด็น', { after: 120 }),
+      ...form(1),
+    ] },
+    { children: [...form(2)] },
+    { landscape: true, children: [
+      H1('ส่วนที่ 2 ทะเบียนข้อตกลงและการเปลี่ยนแปลงระหว่างพัฒนา'),
+      P(r('รวบรวมจากบันทึกการทำงานและประวัติ Git ตั้งแต่ 25 พ.ย. 2569 · คอลัมน์ "ยืนยันโดย" ให้พี่เลี้ยงหรือผู้ว่าจ้างลงชื่อ', { size: SM, color: GREY }), { after: 100 }),
+      table([1700, 2800, 5700, 2300, 1900], [['วันที่', 'เรื่อง', 'ข้อตกลง / การเปลี่ยนแปลง', 'REQ ที่กระทบ', 'ยืนยันโดย'], ...changes.map((c) => [...c, ''])], { size: XS, zebra: true }),
+    ] },
+  ]);
+}
+
+// =====================================================================================================
+// DOC-04 Software Design / Sitemap
+// =====================================================================================================
+async function doc04() {
+  const file = '04_SoftwareDesign_Sitemap_v1.0.docx';
+  const REQ = { intro: '–', home: 'REQ-HOME-01, REQ-MENU-01', about: 'REQ-MENU-02', activities: 'REQ-MENU-02', lastyear: 'REQ-MENU-02', links: 'REQ-MENU-02', newsletter: 'REQ-MENU-03', archive: 'REQ-MENU-03', issue: 'REQ-MENU-03', articles: 'REQ-MENU-04', publications: 'REQ-MENU-05', radio: 'REQ-MENU-05', videos: 'REQ-CMS-02', article: 'REQ-SHARE-01, REQ-DL-01', book: 'REQ-DL-01 – 03, REQ-FILE-02', flip: 'REQ-DL-01, NFR-SEC-03', search: 'REQ-SRCH-01', sitemap: 'REQ-MENU-01', english: 'รอยืนยัน', p404: '–', login: 'REQ-AUTH-02, REQ-DL-02', register: 'REQ-AUTH-01', forgot: 'REQ-AUTH-02', profile: 'REQ-AUTH-03', contact: 'REQ-CONT-01', survey: 'REQ-ADM-01',
+    'a-setup': 'REQ-ADM-02', 'a-login': 'REQ-ADM-02', 'a-home': 'REQ-RPT-01', 'a-reports': 'REQ-RPT-01 – 02', 'a-items': 'REQ-CMS-01', 'a-item': 'REQ-CMS-01 – 02, REQ-FILE-01', 'a-pages': 'REQ-CMS-01', 'a-videos': 'REQ-CMS-02', 'a-files': 'REQ-FILE-02', 'a-trash': 'REQ-CMS-01', 'a-members': 'REQ-MEM-01', 'a-messages': 'REQ-ADM-01', 'a-users': 'REQ-ADM-02', 'a-emails': 'REQ-AUTH-01 – 02', 'a-audit': 'NFR-MAINT-01', 'a-account': 'NFR-SEC-02' };
+  const P0 = Object.fromEntries(SCREENS.P.map((x) => [x[0], x]));
+  let ws = 0, wa = 0;
+  const rows = [];
+  SCREENS.SITE_GROUPS.forEach(([, ids]) => ids.forEach((id) => { const x = P0[id]; rows.push([`W${String(++ws).padStart(2, '0')}`, x[2], x[3], x[4], REQ[id] || x[5], x[6]]); }));
+  SCREENS.ADMIN_GROUPS.forEach(([, ids]) => ids.forEach((id) => { const x = P0[id]; rows.push([`A${String(++wa).padStart(2, '0')}`, x[2], x[3], x[4], REQ[id] || x[5], x[6]]); }));
+  const db = [
+    ['users', 'ผู้ใช้ทุกบทบาท (สมาชิก ผู้แก้ไขเนื้อหา ผู้ดูแลระบบสูงสุด) รหัสผ่านเข้ารหัส scrypt สถานะ รอยืนยัน/ใช้งาน/ระงับ'],
+    ['sessions, user_tokens', 'การเข้าสู่ระบบฝั่งเซิร์ฟเวอร์ และลิงก์ใช้ครั้งเดียว (ยืนยันอีเมล 24 ชม. ตั้งรหัสใหม่ 1 ชม.)'],
+    ['sections, categories', 'ส่วนของเว็บ 7 ส่วน และหมวด 16 หมวด ตามผังเว็บไซต์'],
+    ['items, item_revisions', 'เนื้อหาทั้งหมด (บทความ จดหมายข่าว สิ่งพิมพ์ …) สถานะเผยแพร่/ฉบับร่าง และฉบับก่อนหน้าสำหรับกู้คืน'],
+    ['attachments, files, uploads', 'ไฟล์แนบของแต่ละเรื่อง สิทธิ์ "เฉพาะสมาชิก" รายไฟล์ และไฟล์ที่อัปโหลดจากหลังบ้าน'],
+    ['issues', 'จดหมายข่าว 223 ฉบับ (ปก PDF สารบัญ)'],
+    ['downloads', 'ประวัติดาวน์โหลด (ใคร ไฟล์ไหน เมื่อไร) ใช้ทั้งหน้าโปรไฟล์ หลังบ้าน และรายงาน'],
+    ['messages', 'ข้อความจากหน้าติดต่อเรา และแบบประเมินความพึงพอใจ'],
+    ['pages, links, videos', 'หน้าเกี่ยวกับเรา เว็บไซต์แนะนำ และรายการวิดีโอ'],
+    ['emails, audit_log', 'บันทึกอีเมลที่ระบบส่ง และบันทึกการใช้งานของเจ้าหน้าที่ (ใครทำอะไร เมื่อไร)'],
+    ['schema_migrations', 'รุ่นของโครงสร้างฐานข้อมูล (ไม่แก้ migration ที่รันไปแล้ว)'],
+  ];
+  const api = [
+    ['สาธารณะ', 'GET /api/v1/items, /items/:id, /taxonomy, /issues, /links, /videos, /pages/:slug', 'เนื้อหาที่เผยแพร่ ค้นหาและกรองด้วย q, cat, section, year'],
+    ['สมาชิก', 'POST /members, /members/verify, /members/login, /members/password/forgot, /reset · GET/PATCH /members/me, /members/me/downloads', 'REQ-AUTH-01 – 03'],
+    ['ดาวน์โหลด', 'GET /api/v1/download?url=…&item=…', 'ตรวจสิทธิ์ที่เซิร์ฟเวอร์ บันทึกประวัติ ส่งไฟล์ (REQ-DL, NFR-SEC-03)'],
+    ['ติดต่อ', 'POST /api/v1/messages', 'แบบฟอร์มติดต่อและแบบประเมิน พร้อม reCAPTCHA'],
+    ['หลังบ้าน', 'GET/POST/PATCH/DELETE /api/v1/admin/items, /uploads, /files, /members, /messages, /users, /pages, /videos, /trash, /audit, /emails', 'ทุกเส้นทางตรวจสิทธิ์ตามบทบาท และตรวจ Origin ทุกคำขอที่แก้ข้อมูล'],
+    ['รายงาน', 'GET /api/v1/admin/overview, /reports/summary, /reports/export?format=xlsx|csv', 'REQ-RPT-01 – 02'],
+  ];
+  const Y = '✓', N = '–';
+  const roles = [
+    ['อ่านเนื้อหาทุกหน้า', Y, Y, Y, Y], ['สมัครสมาชิก', Y, N, N, N], ['ดาวน์โหลดไฟล์เฉพาะสมาชิก / ประวัติของตัวเอง', N, Y, Y, Y],
+    ['เพิ่ม / แก้ไขเนื้อหา อัปโหลดไฟล์', N, N, Y, Y], ['เผยแพร่เนื้อหา', N, N, 'ตั้งค่าได้', Y], ['ลบเนื้อหา ถังขยะ', N, N, N, Y],
+    ['ตั้งไฟล์เฉพาะสมาชิก', N, N, Y, Y], ['จัดการสมาชิก กล่องข้อความ', N, N, N, Y], ['รายงาน ส่งออก Excel/CSV', N, N, N, Y], ['จัดการผู้ดูแลระบบ บันทึกการใช้งาน อีเมล', N, N, N, Y],
+  ];
+  const flows = [
+    ['ดาวน์โหลดไฟล์เฉพาะสมาชิก (REQ-DL-01 – 03)', ['ผู้เข้าชมกดปุ่มดาวน์โหลดในหน้าเนื้อหา', 'ถ้ายังไม่เข้าสู่ระบบ ระบบแสดงหน้าต่าง "กรุณาเข้าสู่ระบบ" พร้อมปุ่มเข้าสู่ระบบและสมัครสมาชิก', 'เข้าสู่ระบบสำเร็จ ระบบพากลับหน้าเนื้อหาเดิม (redirect)', 'กดดาวน์โหลดอีกครั้ง เซิร์ฟเวอร์ตรวจ session บันทึกประวัติ แล้วส่งไฟล์ชื่อเป็นชื่อเรื่อง', 'ถ้าเปิดที่อยู่ไฟล์ตรง ๆ โดยไม่เข้าสู่ระบบ เซิร์ฟเวอร์ปฏิเสธ (NFR-SEC-03)']],
+    ['สมัครสมาชิก (REQ-AUTH-01)', ['กรอกชื่อ นามสกุล หน่วยงาน อาชีพ อีเมล รหัสผ่าน', 'ระบบสร้างบัญชีสถานะ "รอยืนยัน" และส่งอีเมลที่มีลิงก์ยืนยัน (ใช้ได้ 24 ชั่วโมง ครั้งเดียว)', 'กดลิงก์ บัญชีเปลี่ยนเป็น "ใช้งาน" และเข้าสู่ระบบให้ทันที', 'ก่อนยืนยัน เข้าสู่ระบบไม่ได้ ขอส่งอีเมลซ้ำได้']],
+    ['เพิ่มเนื้อหา (REQ-CMS-01 – 02)', ['เจ้าหน้าที่เข้าหลังบ้าน เลือก "เพิ่มเนื้อหาใหม่" เลือกหมวด', 'พิมพ์เนื้อหาในเครื่องมือแก้ไขข้อความ แทรกรูป วิดีโอ แนบไฟล์', 'บันทึกเป็นฉบับร่าง (ไม่แสดงบนเว็บ) หรือเผยแพร่', 'ทุกการบันทึกเก็บฉบับก่อนหน้าไว้กู้คืน และเขียนบันทึกการใช้งาน']],
+  ];
+  const rtm = [
+    ['REQ-AUTH-01 – 03', 'W17–W20, A15', 'TC-01 – TC-03'], ['REQ-HOME-01, REQ-MENU-01 – 05', 'W01–W12, W24', 'TC-04, TC-05'], ['REQ-DL-01 – 03', 'W13, W14, W17, A09', 'TC-06 – TC-08'],
+    ['REQ-SRCH-01, REQ-SHARE-01, REQ-CONT-01', 'W12, W15, W21', 'TC-09 – TC-11'], ['REQ-CMS-01 – 02, REQ-FILE-01 – 02', 'A05–A10', 'TC-12 – TC-15'], ['REQ-MEM-01, REQ-ADM-01 – 02', 'A11–A13, A01–A02', 'TC-16 – TC-18'],
+    ['REQ-RPT-01 – 02', 'A03–A04', 'TC-19, TC-20'], ['REQ-MIG-01', 'ทุกหน้าที่แสดงข้อมูลเดิม', 'TC-21'], ['NFR-USE-01 – NFR-MAINT-01', 'ทุกหน้าจอ', 'TC-22 – TC-28'],
+  ];
+  await save(file, 'DOC-04', 'การออกแบบระบบและผังเว็บไซต์', [
+    { children: [
+      ...titleBlock('DOC-04', 'การออกแบบระบบและผังเว็บไซต์', 'Software Design / Sitemap', 'โครงสร้างเว็บไซต์ทั้งหมด ลำดับชั้นของเมนู หน้าจอทุกหน้าพร้อมคำอธิบาย สถาปัตยกรรม ฐานข้อมูล สิทธิ์ผู้ใช้ และขั้นตอนการทำงานหลัก ภาพโครงหน้าจอ (Wireframe) ทุกหน้าอยู่ในเอกสารแนบ 04_SoftwareDesign_Wireframe_v1.0'),
+      ...control('DOC-04', 'การออกแบบระบบและผังเว็บไซต์ (Software Design / Sitemap)', file, [['เอกสารแนบ', '04_SoftwareDesign_Wireframe_v1.0 (Word และ PDF 121 หน้า: โครงหน้าจอทุกหน้า แบบคอมและมือถือ องค์ประกอบ 69 ชิ้น ขั้นตอนการทำงาน 12 เรื่อง)']]),
+      H1('1. ผังเว็บไซต์ (Sitemap)', { pageBreakBefore: true }),
+      P('เมนูหลัก 6 เมนูเรียงตาม REQ-MENU-01 เมนูย่อยที่ SRS กำหนด (REQ-MENU-02 ถึง 05) มีครบทุกรายการ และเพิ่มหน้าที่มาจากข้อมูลเว็บไซต์เดิม เช่น กิจกรรม บทความทั่วไป รายการวิทยุ วิดีโอ'),
+      imgP('sitemap.png', 640),
+      caption('ภาพที่ 1 ผังเว็บไซต์และระบบหลังบ้าน'),
+      H1('2. สถาปัตยกรรมระบบ'),
+      imgP('arch.png', 640),
+      caption('ภาพที่ 2 สถาปัตยกรรมระบบ'),
+      ...bullets([
+        'หน้าเว็บเป็นไฟล์ HTML CSS JavaScript ธรรมดา อ่านข้อมูลจาก API /api/v1 (ถ้าไม่มีเซิร์ฟเวอร์ อ่านจากไฟล์ data/*.json สำรอง)',
+        'เซิร์ฟเวอร์ Node.js ตัวเดียว ให้บริการหน้าเว็บ API และหลังบ้าน บนเซิร์ฟเวอร์จริงวางหลังตัวรับหน้า (nginx หรือ IIS) ที่ทำ HTTPS',
+        'ข้อมูลทั้งหมดอยู่ในไฟล์ SQLite ไฟล์เดียว สำรองด้วยคำสั่ง npm run backup · ไฟล์ PDF และรูปอยู่ในโฟลเดอร์ uploads/',
+      ]),
+    ] },
+    { landscape: true, children: [
+      H1('3. รายการหน้าจอและคำอธิบายการทำงาน'),
+      P(r(`หน้าเว็บไซต์ ${ws} หน้า (W01–W${String(ws).padStart(2, '0')}) และระบบหลังบ้าน ${wa} หน้า (A01–A${String(wa).padStart(2, '0')}) · ภาพโครงหน้าจอของแต่ละรหัสอยู่ในเอกสารแนบ Wireframe`, { size: SM, color: GREY }), { after: 100 }),
+      table([800, 2500, 2700, 1700, 2100, 4600], [['รหัส', 'หน้าจอ', 'ที่อยู่', 'ผู้ใช้', 'REQ', 'คำอธิบายการทำงาน'], ...rows], { size: XS, zebra: true }),
+    ] },
+    { children: [
+      H1('4. ฐานข้อมูล'),
+      table([2900, 6846], [['ตาราง', 'เก็บอะไร'], ...db], { zebra: true }),
+      H1('5. ส่วนเชื่อมต่อ (API)'),
+      table([1600, 4746, 3400], [['กลุ่ม', 'เส้นทาง', 'หน้าที่'], ...api], { zebra: true, size: XS }),
+      H1('6. สิทธิ์ผู้ใช้'),
+      table([3746, 1500, 1500, 1500, 1500], [['การใช้งาน', 'บุคคลทั่วไป', 'สมาชิก', 'ผู้แก้ไขเนื้อหา', 'ผู้ดูแลสูงสุด'], ...roles], { zebra: true, cellOpt: (i, j) => (j && i ? { align: AlignmentType.CENTER } : {}) }),
+      P(r('ผู้แก้ไขเนื้อหาเผยแพร่เองได้ตามค่าเริ่มต้น ปิดได้ด้วยค่าตั้ง IPPS_EDITOR_CAN_PUBLISH=0 (รอผู้ว่าจ้างยืนยัน)', { size: 26, color: GREY }), { before: 80 }),
+      H1('7. ขั้นตอนการทำงานหลัก'),
+      ...flows.flatMap(([t, steps]) => [H2(t), ...nums(steps)]),
+      H1('8. ความสอดคล้องกับความต้องการ (RTM)'),
+      table([3600, 3046, 3100], [['ความต้องการ', 'หน้าจอ', 'กรณีทดสอบ (DOC-05)'], ...rtm], { zebra: true }),
+    ] },
+  ]);
+}
+
+// =====================================================================================================
+// DOC-05 UAT & Acceptance Record
+// =====================================================================================================
+async function doc05() {
+  const file = '05_UAT_AcceptanceRecord_v1.0.docx';
+  const res = UAT.results;
+  const count = (k) => res.filter((x) => x.result === k).length;
+  const risks = [
+    ['R-01', 'ยังไม่ได้ต่อเซิร์ฟเวอร์อีเมล (SMTP) สมาชิกจึงยังไม่ได้รับลิงก์ยืนยันและลิงก์ตั้งรหัสผ่านทางอีเมลจริง', 'สูง', 'สูง', 'สูง', 'ผู้ว่าจ้างจัดหาบัญชี SMTP แล้วตั้งค่าตาม DEPLOY.md กดทดสอบในหน้า "อีเมลจากระบบ"', 'ผู้ว่าจ้าง / ผู้พัฒนา'],
+    ['R-02', 'ยังไม่ได้ใส่คีย์ reCAPTCHA หน้าติดต่อเราอาจได้รับข้อความขยะ', 'กลาง', 'ต่ำ', 'กลาง', 'ระหว่างนี้มีช่องดักโปรแกรมอัตโนมัติและจำกัด 5 ข้อความ/10 นาที ใส่คีย์ของสถาบันก่อนเปิดใช้จริง', 'ผู้ว่าจ้าง'],
+    ['R-03', 'เอาแถบคุกกี้ หน้านโยบายความเป็นส่วนตัว และช่องยินยอม PDPA ออก (NFR-SEC-04)', 'กลาง', 'สูง', 'สูง', 'ยืนยันกับผู้ว่าจ้าง ถ้าต้องมี ใส่กลับก่อนเปิดใช้จริง (ระบบเก็บข้อมูลส่วนบุคคลของสมาชิก)', 'พี่เลี้ยง / ผู้ว่าจ้าง'],
+    ['R-04', 'ยังไม่ได้เลือกเซิร์ฟเวอร์จริง Vercel รันระบบหลังบ้านไม่ได้ (ไม่เก็บไฟล์ถาวร)', 'สูง', 'สูง', 'สูง', 'เลือก VPS หรือเซิร์ฟเวอร์ของสถาบันที่มีดิสก์ถาวร ติดตั้งตาม DEPLOY.md', 'ผู้ว่าจ้าง'],
+    ['R-05', 'HTTPS ความเร็ว และการทำงานบนเซิร์ฟเวอร์จริงยังไม่ได้ทดสอบ (TC-23, TC-24)', 'กลาง', 'กลาง', 'กลาง', 'ทดสอบซ้ำทันทีหลังติดตั้ง และบันทึกผลเพิ่มในเอกสารนี้', 'ผู้พัฒนา'],
+    ['R-06', 'ข้อมูลอยู่ในไฟล์ SQLite ไฟล์เดียว ถ้าเครื่องเสียข้อมูลหาย', 'ต่ำ', 'สูง', 'กลาง', 'ตั้ง npm run backup ทุกวัน และเก็บสำเนาไว้นอกเซิร์ฟเวอร์ ทดลองกู้คืนตาม DEPLOY.md ข้อ 8', 'ผู้ดูแลเซิร์ฟเวอร์'],
+    ['R-07', 'ไฟล์เฉพาะสมาชิกต้องเข้าสู่ระบบก่อนอ่านแบบ e-Book ด้วย ผู้ว่าจ้างอาจต้องการให้อ่านได้ทุกคน', 'กลาง', 'ต่ำ', 'ต่ำ', 'แจ้งผู้ว่าจ้าง ตั้งไฟล์ที่ต้องการให้ "เปิดให้ทุกคน" ได้ในหน้าไฟล์ให้ดาวน์โหลด', 'พี่เลี้ยง'],
+    ['R-08', 'เบราว์เซอร์ใน VS Code เล่นภาพ YouTube ไม่ได้ (จอดำ) ถ้าใช้เบราว์เซอร์นี้นำเสนอ', 'กลาง', 'ต่ำ', 'ต่ำ', 'นำเสนอด้วย Chrome หรือ Edge หรืออัปโหลดไฟล์ MP4 ของสถาบัน', 'ผู้พัฒนา'],
+    ['R-09', 'มีหมวดเนื้อหาการเมืองแสดงอยู่ ผู้ว่าจ้างอาจไม่ต้องการ', 'กลาง', 'กลาง', 'กลาง', 'ซ่อนได้ทันทีด้วยสวิตช์ hiddenCats โดยไม่ลบข้อมูล', 'ผู้พัฒนา'],
+    ['R-10', 'โค้ดที่แก้ตั้งแต่ 11 ธ.ค. 2569 ยังไม่ได้บันทึกเข้า Git (14 ไฟล์)', 'สูง', 'กลาง', 'กลาง', 'บันทึกเข้า Git และส่งขึ้น GitHub ส่วนตัวหลังพี่เลี้ยงตรวจ', 'ผู้พัฒนา'],
+    ['R-11', 'ไฟล์เดิมบางไฟล์หาไม่ได้แล้ว (article_april_2009.pdf, sound04.mp3) และ 998 เรื่องใช้ภาพหน้าจอเว็บเดิมแทนรูป', 'ต่ำ', 'ต่ำ', 'ต่ำ', 'ขอไฟล์และภาพจริงจากสถาบัน แล้วอัปโหลดผ่านหลังบ้าน', 'ผู้ว่าจ้าง'],
+    ['R-12', 'ยังไม่มีวันสิ้นสุดโครงการ และยังรอคำตอบผู้ว่าจ้างหลายเรื่อง (DOC-01 ข้อ 3.3)', 'กลาง', 'กลาง', 'กลาง', 'นัดประชุมผู้ว่าจ้าง ใช้รายการใน DOC-01 ข้อ 3.3 เป็นวาระ บันทึกผลใน DOC-03', 'พี่เลี้ยง'],
+  ];
+  const lvlColor = (v) => (v === 'สูง' ? RED : v === 'กลาง' ? AMBER : GREEN);
+  await save(file, 'DOC-05', 'การทดสอบและบันทึกการตรวจรับงาน', [
+    { children: [
+      ...titleBlock('DOC-05', 'การทดสอบและบันทึกการตรวจรับงาน', 'UAT & Acceptance Record', 'ผลการทดสอบทุกความต้องการใน SRS เทียบกับข้อตกลง (DOC-01) ตารางประเมินความเสี่ยง และบันทึกการตรวจรับพร้อมช่องลงนามส่งมอบ'),
+      ...control('DOC-05', 'การทดสอบและบันทึกการตรวจรับงาน (UAT & Acceptance Record)', file, [['หลักฐานการทดสอบ', 'โฟลเดอร์ 05_หลักฐานการทดสอบ: uat-results.json (ผลดิบ) และ uat.mjs (สคริปต์ทดสอบ รันซ้ำได้)']]),
+      H1('1. การทดสอบก่อนส่งตรวจรับ', { pageBreakBefore: true }),
+      kv([
+        ['วันที่ทดสอบ', TODAY],
+        ['ผู้ทดสอบ', [todo('ชื่อ-นามสกุล นักศึกษาฝึกงาน'), r(' (ทดสอบด้วยสคริปต์อัตโนมัติ ตรวจผลด้วยตนเอง)', { size: SM })]],
+        ['สภาพแวดล้อม', 'เซิร์ฟเวอร์ทดสอบ http://localhost:5191 บนเครื่องผู้พัฒนา ใช้สำเนาฐานข้อมูล (ข้อมูลเดิมครบ ไม่มีสมาชิกจริง) · Chrome แบบไม่มีหน้าจอที่ความกว้าง 1440 / 768 / 390 พิกเซล'],
+        ['วิธีทดสอบ', 'ทำตามขั้นตอนเดียวกับผู้ใช้ทุกบทบาท (บุคคลทั่วไป สมาชิก ผู้แก้ไขเนื้อหา ผู้ดูแลระบบสูงสุด) ผ่านหน้าเว็บและ API แล้วเทียบผลกับผลที่คาดหวัง'],
+        ['หลังทดสอบ', 'ลบข้อมูลทดสอบทั้งหมด (คืนฐานข้อมูลทดสอบจากสำเนาที่ทำไว้ก่อนทดสอบ ลบไฟล์ทดสอบที่อัปโหลด) ระบบทดสอบกลับสู่สภาพเดิม'],
+      ]),
+      H2('สรุปผล'),
+      table([2436, 2436, 2437, 2437], [['ผ่าน', 'ผ่านบางส่วน', 'ทดสอบที่นี่ไม่ได้', 'ไม่ผ่าน'], [[r(String(count('pass')), { size: 44, bold: true, color: GREEN })], [r(String(count('partial')), { size: 44, bold: true, color: AMBER })], [r(String(count('na')), { size: 44, bold: true, color: GREY })], [r(String(count('fail')), { size: 44, bold: true, color: RED })]]], { cellOpt: () => ({ align: AlignmentType.CENTER }) }),
+      gap(80),
+      ...bullets([
+        `ทดสอบทั้งหมด ${res.length} กรณี ครอบคลุม FR ทั้ง 25 ข้อ และ NFR ทั้ง 7 ข้อ ตาม RTM ใน SRS`,
+        'ผ่านบางส่วน: TC-11 reCAPTCHA ระบบรองรับแล้วแต่ยังไม่ได้ใส่คีย์ของสถาบัน',
+        'ทดสอบที่นี่ไม่ได้: TC-23 (SRS ยังไม่กำหนดเกณฑ์ความเร็ว) TC-24 (HTTPS ทดสอบได้บนเซิร์ฟเวอร์จริงเท่านั้น) TC-27 (PDPA ถูกเอาออกระหว่างพัฒนา รอยืนยัน)',
+        'การทดสอบนี้เป็นการทดสอบของผู้พัฒนาก่อนส่งตรวจรับ การทดสอบการยอมรับโดยผู้ใช้ (UAT) จริงคือส่วนที่ 3 ซึ่งผู้ว่าจ้างเป็นผู้ทดสอบ',
+      ]),
+    ] },
+    { landscape: true, children: [
+      H1('2. รายการทดสอบและผลการทดสอบ (Test Cases)'),
+      table([950, 1700, 3000, 2700, 4650, 1400], [['รหัส', 'REQ', 'กรณีทดสอบ / ขั้นตอน', 'ผลที่คาดหวัง', 'ผลที่ได้', 'ผล'],
+        ...res.map((x) => [x.id, x.req, [new Paragraph({ children: [r(x.title, { size: XS, bold: true })], spacing: { after: 20 } }), ...x.steps.map((s, i) => new Paragraph({ children: [r(`${i + 1}. ${s}`, { size: XS })], spacing: { after: 0 } }))], x.expected, x.actual, [r(resultTH[x.result], { size: XS, bold: true, color: resultColor[x.result] })]])],
+      { size: XS, zebra: true }),
+    ] },
+    { landscape: true, children: [
+      H1('3. การทดสอบการยอมรับโดยผู้ว่าจ้าง (UAT)'),
+      P(r('ผู้ตรวจรับทดลองใช้งานตามรายการด้านล่างบนระบบทดสอบหรือระบบจริง แล้วทำเครื่องหมายในช่องผล · ระบบทดสอบ: http://localhost:5191/admin/ (บัญชีทดสอบให้ผู้พัฒนาเปิดให้)', { size: SM, color: GREY }), { after: 100 }),
+      table([950, 1700, 6800, 1250, 1250, 2450], [['รหัส', 'REQ', 'สิ่งที่ให้ทดลอง', 'ผ่าน', 'ไม่ผ่าน', 'หมายเหตุ'], ...res.map((x) => [x.id, x.req, x.title, '☐', '☐', ''])], { size: XS, zebra: true, cellOpt: (i, j) => (i && (j === 3 || j === 4) ? { align: AlignmentType.CENTER } : {}) }),
+    ] },
+    { landscape: true, children: [
+      H1('4. ตารางประเมินความเสี่ยง (Risk Assessment)'),
+      P(r('ระดับความเสี่ยง = โอกาสเกิด × ผลกระทบ (สูง / กลาง / ต่ำ)', { size: SM, color: GREY }), { after: 100 }),
+      table([800, 4300, 1000, 1000, 1000, 4500, 1800], [['รหัส', 'ความเสี่ยง / ข้อจำกัด', 'โอกาส', 'ผลกระทบ', 'ระดับ', 'แนวทางป้องกัน / แก้ไข', 'ผู้รับผิดชอบ'],
+        ...risks.map(([a, b, c, dd, e, f, g]) => [a, b, [r(c, { size: XS, color: lvlColor(c), bold: true })], [r(dd, { size: XS, color: lvlColor(dd), bold: true })], [r(e, { size: XS, color: lvlColor(e), bold: true })], f, g])], { size: XS, zebra: true }),
+    ] },
+    { children: [
+      H1('5. บันทึกการตรวจรับและส่งมอบงาน (Acceptance Sign-off)'),
+      kv([['โครงการ', PROJECT], ['ผู้ว่าจ้าง', 'สถาบันนโยบายศึกษา มูลนิธิส่งเสริมนโยบายศึกษา'], ['ผู้พัฒนา', 'บริษัท ดินสอ แอดเวอร์ไทซิ่ง จำกัด'], ['ผลงานที่ส่งมอบ', 'เว็บไซต์และระบบหลังบ้านตาม DOC-01 ข้อ 3.1 · ซอร์สโค้ด · คู่มือติดตั้ง DEPLOY.md · เอกสาร DOC-01 ถึง DOC-05 และเอกสาร Wireframe'], ['วันที่ตรวจรับ', '........ / ........ / ............']]),
+      gap(120),
+      P(r('ผลการตรวจรับ', { bold: true, color: PRI })),
+      P('☐  ยอมรับงาน ระบบทำงานครบถ้วนตรงตามข้อตกลง (DOC-01)'),
+      P('☐  ยอมรับงานโดยมีเงื่อนไข ให้แก้ไขรายการต่อไปนี้ภายในวันที่ ........ / ........ / ............'),
+      P('      ........................................................................................................................................................', { after: 40 }),
+      P('      ........................................................................................................................................................'),
+      P('☐  ไม่ยอมรับงาน เนื่องจาก ........................................................................................................................'),
+      gap(120),
+      sign([{ role: 'ผู้พัฒนา (นักศึกษาฝึกงาน)' }, { role: 'พี่เลี้ยง' }, { role: 'ผู้ตรวจรับงาน (ผู้ว่าจ้าง)' }]),
+    ] },
+  ]);
+}
+
+// =====================================================================================================
+// DOC-00 index, file management and checklist
+// =====================================================================================================
+async function doc00() {
+  const file = '00_DocumentIndex_Checklist_v1.0.docx';
+  const files = [
+    ['00_DocumentIndex_Checklist_v1.0', 'สารบัญเอกสาร การจัดการไฟล์ และเช็กลิสต์ (ฉบับนี้)'],
+    ['01_Agreement_v1.0', 'DOC-01 ข้อตกลงโครงการ'],
+    ['02_ProjectPlan_v1.0', 'DOC-02 แผนการดำเนินงาน'],
+    ['03_MeetingRecord_20261215', 'DOC-03 แบบบันทึกการประชุม และทะเบียนการเปลี่ยนแปลง'],
+    ['04_SoftwareDesign_Sitemap_v1.0', 'DOC-04 การออกแบบระบบและผังเว็บไซต์'],
+    ['04_SoftwareDesign_Wireframe_v1.0', 'DOC-04 เอกสารแนบ: Wireframe และคำอธิบายระบบ 121 หน้า'],
+    ['05_UAT_AcceptanceRecord_v1.0', 'DOC-05 การทดสอบและบันทึกการตรวจรับงาน'],
+    ['05_หลักฐานการทดสอบ/', 'ผลการทดสอบดิบ (uat-results.json) และสคริปต์ทดสอบ (uat.mjs)'],
+  ];
+  const chk = [
+    ['☑', 'จัดทำ Agreement ระบุชื่อโครงการ ขอบเขตงาน (ทำ/ไม่ทำ) ระยะเวลา และผู้รับผิดชอบ', 'นักศึกษาฝึกงาน', 'จัดทำแล้ว · เติมชื่อและวันที่ที่ยังรอข้อมูล แล้วลงนาม'],
+    ['☑', 'จัดทำ Project Plan วางไทม์ไลน์ตั้งแต่เริ่มจนจบฝึกงาน และระบุเทคโนโลยีที่ใช้', 'นักศึกษาฝึกงาน', 'จัดทำแล้ว · เติมวันสิ้นสุดฝึกงาน'],
+    ['◐', 'บันทึก Meeting Record สรุปประเด็นสำคัญทุกครั้งที่มีการประชุมคุยงาน', 'นักศึกษาฝึกงาน', 'มีแบบฟอร์มและทะเบียนการเปลี่ยนแปลงแล้ว · ต้องกรอกตามการประชุมจริงทุกครั้ง'],
+    ['☑', 'จัดทำ Software Design / Sitemap (เน้นเอกสารโครงสร้างและโค้ดเป็นหลัก)', 'นักศึกษาฝึกงาน / พี่เลี้ยง', 'จัดทำแล้ว + เอกสาร Wireframe 121 หน้า · รอพี่เลี้ยงตรวจ'],
+    ['◐', 'ทดสอบ UAT ตรงตามข้อตกลง ประเมินความเสี่ยง และเซ็นส่งมอบ Acceptance Record', 'นักศึกษาฝึกงาน / พี่เลี้ยง', 'ทดสอบก่อนส่งตรวจรับแล้ว (28 กรณี) และประเมินความเสี่ยงแล้ว · รอผู้ว่าจ้างทดสอบ UAT และลงนาม'],
+    ['◐', 'ตั้งชื่อไฟล์ให้เป็นระบบ สำรองข้อมูล และส่งไฟล์ให้พี่ก็อตอัปโหลดขึ้น Google Drive', 'นักศึกษาฝึกงาน / พี่ก็อต', 'ตั้งชื่อและสำรองแล้ว · รอส่งให้พี่ก็อตอัปโหลด'],
+  ];
+  await save(file, 'DOC-00', 'สารบัญเอกสารและเช็กลิสต์', [{ children: [
+    ...titleBlock('DOC-00', 'สารบัญเอกสารและเช็กลิสต์', 'Document Index & Deliverable Checklist', 'รายการเอกสารทั้งหมดตาม ISO/IEC 29110 (คัดย่อ 5 รายการจาก 23 รายการ) วิธีตั้งชื่อและสำรองไฟล์ และเช็กลิสต์ตรวจความครบถ้วนก่อนส่งมอบงานและนำเสนออาจารย์'),
+    H1('1. รายการเอกสาร'),
+    table([4300, 5446], [['ชื่อไฟล์ (มีทั้ง .docx และ .pdf)', 'เนื้อหา'], ...files], { zebra: true }),
+    H1('2. การตั้งชื่อไฟล์ (File Naming Convention)'),
+    ...bullets([
+      [r('รูปแบบ: ', { bold: true }), r('ลำดับเอกสาร_ชื่อเรื่อง_เวอร์ชัน เช่น 01_Agreement_v1.0.docx')],
+      [r('บันทึกการประชุม: ', { bold: true }), r('ใช้วันที่ประชุม (ค.ศ.) แทนเวอร์ชัน เช่น 03_MeetingRecord_20261215.docx')],
+      [r('แก้ไขเอกสาร: ', { bold: true }), r('เพิ่มเลขเวอร์ชัน (v1.0 → v1.1) เขียนในตาราง "ประวัติการแก้ไข" ของเอกสาร และเก็บฉบับเก่าไว้ ไม่เขียนทับ')],
+      [r('ห้ามใช้: ', { bold: true }), r('ชื่อแบบ "final", "ล่าสุดจริง", "แก้2" เพราะตรวจย้อนหลังไม่ได้')],
+    ]),
+    H1('3. การสำรองข้อมูล (Backup)'),
+    P('พื้นที่แชร์ไฟล์ของบริษัทเต็ม และบัญชีหลุดเมื่อใช้หลายเครื่องพร้อมกัน จึงเก็บไฟล์งานไว้ 3 ที่ควบคู่กันเสมอ:', { after: 60 }),
+    table([2800, 4146, 2800], [['ที่เก็บ', 'อะไร', 'ใครดูแล'],
+      ['เครื่องผู้พัฒนา', 'D:\\ฝึกงานดินสอ\\เอกสาร-ISO29110 (ต้นฉบับ) และไฟล์ zip สำรองแยกตามวันที่ในโฟลเดอร์ สำรองเอกสาร', 'นักศึกษาฝึกงาน'],
+      ['คลาวด์ส่วนตัว (Git)', 'ที่เก็บ GitHub ส่วนตัว ipps-project (เอกสาร) และ ipps-website (โค้ด) มีประวัติทุกเวอร์ชัน', 'นักศึกษาฝึกงาน'],
+      ['Google Drive ของทีม', 'ไฟล์ล่าสุดทุกฉบับ ให้ทุกคนในทีมเปิดได้', 'พี่ก็อต (ผู้ดูแลการอัปโหลดเอกสารกลาง)'],
+    ], { zebra: true }),
+    gap(80),
+    ...bullets(['ทุกครั้งที่แก้เอกสาร: บันทึกไฟล์ใหม่ตามชื่อเวอร์ชัน ทำ zip สำรอง บันทึกเข้า Git แล้วส่งไฟล์ให้พี่ก็อตอัปโหลดขึ้น Google Drive', 'ส่งให้พี่ก็อตทั้งไฟล์ .docx (แก้ไขต่อได้) และ .pdf (เปิดดูได้ทุกเครื่อง)']),
+    H1('4. เช็กลิสต์ตรวจความครบถ้วนก่อนส่งมอบงานและนำเสนออาจารย์'),
+    P(r(`สถานะ ณ ${TODAY} · ☑ เสร็จ · ◐ เสร็จบางส่วน (ดูหมายเหตุ) · ☐ ยังไม่เริ่ม`, { size: SM, color: GREY }), { after: 80 }),
+    table([800, 4346, 1900, 2700], [['สถานะ', 'รายการตรวจสอบ', 'ผู้รับผิดชอบหลัก', 'หมายเหตุ'], ...chk], { zebra: true, cellOpt: (i, j) => (i && j === 0 ? { align: AlignmentType.CENTER } : {}) }),
+    H1('5. ข้อมูลที่ต้องเติมก่อนส่ง'),
+    P('ทุกจุดที่เขียนว่า [รอข้อมูล: …] สีส้มในเอกสาร ต้องเติมก่อนลงนาม:', { after: 60 }),
+    ...bullets(['ชื่อ-นามสกุลนักศึกษาฝึกงาน พี่เลี้ยง พี่ก็อต ผู้แทนผู้ว่าจ้าง และอาจารย์ที่ปรึกษา', 'รหัสโครงการ ช่วงฝึกงาน และวันตรวจรับ', 'บันทึกการประชุมจริงทุกครั้ง (DOC-03 ส่วนที่ 1)', 'คำตอบจากผู้ว่าจ้างในเรื่องที่รอยืนยัน (DOC-01 ข้อ 3.3)']),
+  ] }]);
+}
+
+(async () => {
+  await doc00(); await doc01(); await doc02(); await doc03(); await doc04(); await doc05();
+})().catch((e) => { console.error(e); process.exit(1); });
