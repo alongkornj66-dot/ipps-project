@@ -1,12 +1,14 @@
 // Small headless-Chrome helper for checks on the TEST server (5191). import { open } from './cdp.mjs'
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os'; // the Chrome profile goes to the temp folder, not next to the evidence
 import path from 'node:path';
-export const dir = path.dirname(new URL(import.meta.url).pathname).replace(/^\/([A-Z]:)/, '$1');
-export const B = 'http://localhost:5191';
+import { fileURLToPath } from 'node:url';
+export const dir = path.dirname(fileURLToPath(import.meta.url)); // real path, also for Thai folder names
+export const B = process.env.UAT_BASE || 'http://localhost:5191';
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 export async function open({ port = 9364, width = 1440, height = 900, mobile = false } = {}) {
-  const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', '--disable-gpu', '--hide-scrollbars', `--remote-debugging-port=${port}`, `--user-data-dir=${path.join(dir, 'prof' + port)}`, 'about:blank'], { stdio: 'ignore' });
+  const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', '--disable-gpu', '--hide-scrollbars', `--remote-debugging-port=${port}`, `--user-data-dir=${path.join(os.tmpdir(), 'ipps-uat-chrome-' + port)}`, 'about:blank'], { stdio: 'ignore' });
   let list;
   for (let i = 0; i < 50; i++) { try { list = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json(); if (list.find((t) => t.type === 'page')) break; } catch {} await sleep(200); }
   const ws = new WebSocket(list.find((t) => t.type === 'page').webSocketDebuggerUrl);

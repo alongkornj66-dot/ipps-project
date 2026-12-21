@@ -1,15 +1,19 @@
 // UAT run for DOC-05: every SRS requirement checked against the TEST server (port 5191, test database).
 // Writes uat-results.json (one entry per test case: id, req, title, steps, expected, actual, result).
 // result: pass | partial | fail | na (not testable here; the reason is in `actual`).
-// The caller snapshots the test database before and puts it back after, so nothing made here stays.
-// Run: set UAT_DB (test database path), UAT_ADMIN_EMAIL and UAT_ADMIN_PASS (test admin), then: node --disable-warning=ExperimentalWarning uat.mjs
+// Nothing made here may stay: either snapshot the test database before and put it back after, or (simpler) start a
+// second server on a COPY of the test database and point UAT_BASE at it, then delete the copy. Afterwards delete the
+// uploaded test files listed under "uploads" in uat-results.json (they land in the site's uploads/cms folder).
+// Run: set UAT_DB (path of the database the server under test uses), UAT_ADMIN_EMAIL and UAT_ADMIN_PASS (test admin),
+// optionally UAT_BASE (default http://localhost:5191), then: node --disable-warning=ExperimentalWarning uat.mjs
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { open } from './cdp.mjs';
 
-const B = 'http://localhost:5191';
+const B = process.env.UAT_BASE || 'http://localhost:5191'; // UAT_BASE: run against another copy of the test server
 const SITE = 'd:/ฝึกงานดินสอ/fpps-template-vscode/ipps-website';
-const OUT = path.join(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1')), 'uat-results.json');
+const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), 'uat-results.json');
 const stamp = Date.now();
 const results = [];
 const made = { uploads: [] };
@@ -461,7 +465,7 @@ await tc('TC-28', 'NFR-MAINT-01', 'จัดเก็บซอร์สโค้
     const sc = g(site, 'rev-list --count HEAD'), pc = g(proj, 'rev-list --count HEAD');
     const sd = g(site, 'status --porcelain').split('\n').filter(Boolean).length;
     const remote = g(site, 'remote -v').includes('github.com');
-    return ok(remote, `เว็บไซต์: Git ${sc} ครั้ง ที่เก็บส่วนตัวบน GitHub ${remote ? 'มี' : 'ไม่มี'} · ไฟล์ประกอบงาน: Git ${pc} ครั้ง · ไฟล์ที่แก้แล้วแต่ยังไม่บันทึกเข้า Git ${sd} ไฟล์ (งานตั้งแต่ 11 ธ.ค. 2569)`, true);
+    return ok(remote, `เว็บไซต์: Git ${sc} ครั้ง ที่เก็บส่วนตัวบน GitHub ${remote ? 'มี' : 'ไม่มี'} · ไฟล์ประกอบงาน: Git ${pc} ครั้ง · ไฟล์ที่แก้แล้วแต่ยังไม่บันทึกเข้า Git ${sd} ไฟล์`, true);
   });
 
 b.close();
