@@ -32,6 +32,8 @@ const DATA = path.resolve(DIR, '..', 'ข้อมูลสำหรับอั
 const uatFile = [path.resolve(DIR, '..', '05_หลักฐานการทดสอบ', 'uat-results.json'), path.join(DIR, 'uat-results.json')].find((f) => fs.existsSync(f));
 const UAT = JSON.parse(fs.readFileSync(uatFile, 'utf8'));
 const SCREENS = require('./data.json');
+// page count of the Wireframe attachment, read from its PDF (it is made by its own tools in เอกสารระบบ/_เครื่องมือสร้าง-Wireframe)
+let WF_PAGES = 123; try { WF_PAGES = (fs.readFileSync(path.join(DIR, '..', '04_SoftwareDesign_Wireframe_v1.0.pdf')).toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length || WF_PAGES; } catch { /* keep the last known count */ }
 const UAT_DATE = thDate(new Date(UAT.at), { day: 'numeric', month: 'long', year: 'numeric' });
 let SITE_DIRTY = 0;
 try { SITE_DIRTY = require('child_process').execFileSync('git', ['-C', SITE, 'status', '--porcelain'], { encoding: 'utf8' }).split('\n').filter(Boolean).length; } catch { /* no git */ }
@@ -121,7 +123,7 @@ function cellKids(content, o) {
 /** rows: arrays of cells; a cell is a string, an array of runs ([r(..), r(..)]) or a list of paragraphs. */
 const table = (cols, rows, o = {}) => new Table({
   width: { size: cols.reduce((a, b) => a + b, 0), type: WidthType.DXA }, columnWidths: cols, layout: TableLayoutType.FIXED,
-  rows: rows.map((row, i) => new TableRow({ tableHeader: i === 0 && o.head !== false, cantSplit: true,
+  rows: rows.map((row, i) => new TableRow({ tableHeader: i === 0 && o.head !== false, cantSplit: !o.split, // split: long rows may break across pages (registers)
     children: row.map((c, j) => {
       const head = i === 0 && o.head !== false;
       const extra = { ...(o.keep && i < rows.length - 1 ? { keep: true } : {}), ...(o.cellOpt ? o.cellOpt(i, j, c) || {} : {}) };
@@ -604,7 +606,7 @@ async function doc02() {
   const weeks = [
     ['สัปดาห์ที่ 1', '23 – 29 พ.ย. 2569', 'วิเคราะห์', ['อ่านและวิเคราะห์ SRS (25 FR + 7 NFR) จัดโครงหน้าเว็บตามผังเว็บไซต์ใหม่', 'คัดลอกเว็บไซต์เดิมเก็บไว้ในเครื่อง (fpps-template) เพื่อนำข้อมูลมาใช้', 'นำลูกเล่นจากเทมเพลตต้นแบบมาใช้ โดยคงอัตลักษณ์ IPPS (แบนเนอร์ โลโก้ สี)'], 'เสร็จ'],
     ['สัปดาห์ที่ 2', '30 พ.ย. – 6 ธ.ค. 2569', 'ออกแบบ + พัฒนา', ['นำเข้าข้อมูลเดิมครบทุกหมวด 1,803 รายการ (1,559 เรื่อง) จดหมายข่าว 223 ฉบับ', 'กฎรูปภาพ (กรอบเท่ารูปจริง) e-Book 85 เล่ม หน้า Intro หน้าอ่านจัดกลาง ลูกเล่น 7 อย่าง', 'ระบบหลังบ้านช่วงที่ 1–3: API + SQLite เนื้อหา ไฟล์ ผู้ดูแล สมาชิก อีเมล กล่องข้อความ รายงาน Excel', 'คู่มือติดตั้ง DEPLOY.md เก็บโค้ดใน GitHub ส่วนตัว'], 'เสร็จ'],
-    ['สัปดาห์ที่ 3', '7 – 13 ธ.ค. 2569', 'ออกแบบ + เอกสาร', ['เอกสาร Wireframe และคำอธิบายระบบ 121 หน้า ข้อมูลการออกแบบสำหรับ Figma สไลด์นำเสนอ 36 หน้า', 'แถบเครื่องมือบนสุดแบบสัญลักษณ์ ส่วนหัวทุกหน้าแบบสไลด์หน้าแรก เติมข้อมูลที่ขาดจากเว็บเดิม', 'เว็บตัวอย่างบน Vercel ปุ่มลบสมาชิก ปรับระบบหลังบ้านทั้งระบบ'], 'เสร็จ'],
+    ['สัปดาห์ที่ 3', '7 – 13 ธ.ค. 2569', 'ออกแบบ + เอกสาร', ['เอกสาร Wireframe และคำอธิบายระบบ 123 หน้า ข้อมูลการออกแบบสำหรับ Figma สไลด์นำเสนอ 36 หน้า', 'แถบเครื่องมือบนสุดแบบสัญลักษณ์ ส่วนหัวทุกหน้าแบบสไลด์หน้าแรก เติมข้อมูลที่ขาดจากเว็บเดิม', 'เว็บตัวอย่างบน Vercel ปุ่มลบสมาชิก ปรับระบบหลังบ้านทั้งระบบ'], 'เสร็จ'],
     ['สัปดาห์ที่ 4', '14 – 20 ธ.ค. 2569', 'ทดสอบ + เอกสาร', ['จัดทำเอกสาร ISO/IEC 29110 ครบ 5 รายการ', 'ทดสอบก่อนส่งตรวจรับ 28 กรณี (15 ธ.ค. 2569) บันทึกใน DOC-05', `16 ธ.ค. 2569: แก้บั๊ก e-Book และทั้งเว็บ ทดสอบซ้ำ ${UAT.results.length} กรณี ขยาย DOC-01`, 'สรุปเรื่องที่รอยืนยันกับผู้ว่าจ้าง'], 'เสร็จ'],
     ['ระยะถัดไป', [todo('วันที่', 'accept')], 'ส่งมอบ', ['ผู้ว่าจ้างทดสอบ UAT แก้ไขตามผล', 'ติดตั้งเซิร์ฟเวอร์จริง: HTTPS อีเมล (SMTP) reCAPTCHA สำรองข้อมูลอัตโนมัติ', 'สร้างผู้ดูแลระบบคนแรกด้วยรหัสตั้งค่า อบรมเจ้าหน้าที่', 'ลงนามตรวจรับ (DOC-05) และนำเสนออาจารย์ที่ปรึกษา'], 'ยังไม่เริ่ม'],
   ];
@@ -689,7 +691,9 @@ async function doc03() {
     { landscape: true, children: [
       H1('ส่วนที่ 2 ทะเบียนข้อตกลงและการเปลี่ยนแปลงระหว่างพัฒนา'),
       P(r(`รวบรวมจากบันทึกการทำงานและประวัติ Git ตั้งแต่ 25 พ.ย. 2569 · ข้อมูล ณ ${TODAY} · ${changes.length} รายการ · คอลัมน์ "ยืนยันโดย" ให้พี่เลี้ยงหรือผู้ว่าจ้างลงชื่อ`, { size: SM, color: GREY }), { after: 100 }),
-      table([1700, 2800, 5700, 2300, 1900], [['วันที่', 'เรื่อง', 'ข้อตกลง / การเปลี่ยนแปลง', 'REQ ที่กระทบ', 'ยืนยันโดย'], ...changes.map((c) => [...c, ''])], { size: XS, zebra: true }),
+      table([1700, 2800, 5700, 2300, 1900], [['วันที่', 'เรื่อง', 'ข้อตกลง / การเปลี่ยนแปลง', 'REQ ที่กระทบ', 'ยืนยันโดย'], ...changes.map((c) => [...c, ''])], { size: XS, zebra: true, split: true }),
+      // Word always ends a section with a paragraph; keep it 1 pt high so a table that fills the last page does not push it onto an empty page
+      new Paragraph({ children: [], spacing: { before: 0, after: 0, line: 20, lineRule: 'exact' } }),
     ] },
   ]);
 }
@@ -756,7 +760,7 @@ async function doc04() {
   await save(file, 'DOC-04', 'การออกแบบระบบและผังเว็บไซต์', [
     { children: [
       ...titleBlock('DOC-04', 'การออกแบบระบบและผังเว็บไซต์', 'Software Design / Sitemap', 'โครงสร้างเว็บไซต์ทั้งหมด ลำดับชั้นของเมนู หน้าจอทุกหน้าพร้อมคำอธิบาย สถาปัตยกรรม ฐานข้อมูล สิทธิ์ผู้ใช้ และขั้นตอนการทำงานหลัก ภาพโครงหน้าจอ (Wireframe) ทุกหน้าอยู่ในเอกสารแนบ 04_SoftwareDesign_Wireframe_v1.0'),
-      ...control('DOC-04', 'การออกแบบระบบและผังเว็บไซต์ (Software Design / Sitemap)', file, [['เอกสารแนบ', '04_SoftwareDesign_Wireframe_v1.0 (Word และ PDF 121 หน้า: โครงหน้าจอทุกหน้า แบบคอมและมือถือ องค์ประกอบ 69 ชิ้น ขั้นตอนการทำงาน 12 เรื่อง)']]),
+      ...control('DOC-04', 'การออกแบบระบบและผังเว็บไซต์ (Software Design / Sitemap)', file, [['เอกสารแนบ', `04_SoftwareDesign_Wireframe_v1.0 (Word และ PDF ${WF_PAGES} หน้า: โครงหน้าจอทุกหน้า แบบคอมและมือถือ องค์ประกอบ 69 ชิ้น ขั้นตอนการทำงาน 12 เรื่อง · ปรับหน้าจอ W16 อ่าน e-Book เมื่อ 21 ธ.ค. 2569)`]]),
       H1('1. ผังเว็บไซต์ (Sitemap)', { pageBreakBefore: true }),
       P('เมนูหลัก 6 เมนูเรียงตาม REQ-MENU-01 เมนูย่อยที่ SRS กำหนด (REQ-MENU-02 ถึง 05) มีครบทุกรายการ และเพิ่มหน้าที่มาจากข้อมูลเว็บไซต์เดิม เช่น กิจกรรม บทความทั่วไป รายการวิทยุ วิดีโอ'),
       imgP('sitemap.png', 640),
@@ -881,7 +885,7 @@ async function doc00() {
     ['02_ProjectPlan_v1.0', 'DOC-02 แผนการดำเนินงาน'],
     ['03_MeetingRecord_20261215', 'DOC-03 แบบบันทึกการประชุม และทะเบียนการเปลี่ยนแปลง'],
     ['04_SoftwareDesign_Sitemap_v1.0', 'DOC-04 การออกแบบระบบและผังเว็บไซต์'],
-    ['04_SoftwareDesign_Wireframe_v1.0', 'DOC-04 เอกสารแนบ: Wireframe และคำอธิบายระบบ 121 หน้า'],
+    ['04_SoftwareDesign_Wireframe_v1.0', `DOC-04 เอกสารแนบ: Wireframe และคำอธิบายระบบ ${WF_PAGES} หน้า`],
     ['05_UAT_AcceptanceRecord_v1.0', 'DOC-05 การทดสอบและบันทึกการตรวจรับงาน'],
     ['รวมเอกสาร_ISO29110_v1.0.pdf', 'เอกสารทุกฉบับข้างบน (ยกเว้นเอกสารแนบ Wireframe) รวมเป็น PDF ไฟล์เดียว'],
     ['05_หลักฐานการทดสอบ/', 'ผลการทดสอบดิบ (uat-results.json) และสคริปต์ทดสอบ (uat.mjs)'],

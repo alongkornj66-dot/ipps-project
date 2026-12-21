@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPPS Wireframe และคำอธิบายระบบ</title>
+<meta name="claude:search" content="เอกสาร wireframe และคำอธิบายระบบของเว็บไซต์สถาบันนโยบายศึกษา (IPPS) พร้อมระบบสมาชิกและระบบหลังบ้าน ผู้อ่านเลือกหน้าเพื่อดูโครงหน้าแบบคอมและมือถือพร้อมคำอธิบายทีละจุด แล้วอ่านขั้นตอนการทำงานแบบแบ่งช่องตามผู้ทำ ผังระบบ ตารางสิทธิ์ และโครงสร้างข้อมูล หน้าตาคล้ายแผ่นแบบสถาปนิกสีน้ำเงินครามกับกล่องโครงสีเทา">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap">
+<style>
+/* VOICE work: a system document for the agency team and the client, calm and exact
+   IDEA an architect's drawing set: one sheet per screen, numbered callouts, a legend of what each part does
+   PICTURE the live wireframe of the chosen page (desktop or phone) beside its numbered notes; above it the system map
+   COLOUR IPPS indigo #141c48 band, white sheet, mist wireframe ground, sun orange #f7941d for callout numbers, leaf green for "done"
+   TYPE Kanit (the site's own headings) + Sarabun (the site's own text)
+   LAYOUT title band with figures, system map full width; wireframe sheet 3fr + notes 2fr; phone stacks title, sheet, notes */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1226);--ink:light-dark(#1a2133,#e7eaf6);--ink2:light-dark(#4a5370,#aab2cf);--band:light-dark(#141c48,#0b1330);--pri:light-dark(#3a46a3,#8f9ae0);--sun:#f7941d;--leaf:light-dark(#138a3f,#4fd283);--coral:light-dark(#c63a4b,#ff8a97);--line:light-dark(#d5dbea,#2a3255);--soft:light-dark(#f4f6fb,#151b36);--wf:light-dark(#eef0f6,#1b2242);--wl:light-dark(#b9c1d6,#3b4570);--wd:light-dark(#8a94ad,#5f6a95)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Sarabun,"Noto Sans Thai",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Kanit,"Noto Sans Thai",Tahoma,sans-serif;font-weight:600;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px);text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:8px;text-wrap:balance}
+h3{font-size:20px}
+p{margin:0 0 12px}
+a{color:var(--pri)}
+code{font-family:Consolas,monospace;font-size:.9em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:#fff}
+.top p{color:#d6daf2;max-width:68ch;font-size:17px}
+.top h1{color:#fff;margin:6px 0 14px}
+.kick{font-family:Kanit,sans-serif;color:var(--sun);font-size:16px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:0;margin-top:26px;border-top:1px solid #3a46a3}
+.figs div{padding:14px 16px 4px 0}
+.figs b{display:block;font:600 clamp(28px,3.4vw,40px)/1 Kanit,sans-serif;color:#fff}
+.figs span{color:#b8c0e6;font-size:15px}
+.map{background:var(--soft);border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto}
+.map svg{display:block;width:100%;min-width:780px;height:auto;color:var(--ink)}
+.map svg text{font-family:Sarabun,sans-serif;fill:currentColor}
+figure{margin:0}
+figcaption{color:var(--ink2);font-size:15px;margin-top:10px;max-width:80ch}
+nav.toc{position:relative;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .in{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:8px;font-size:15px;white-space:nowrap}
+nav.toc a:hover{background:var(--soft)}
+@media(min-width:900px){nav.toc{position:sticky;top:0}.lh{position:sticky;top:56px}}
+.lead{max-width:72ch;color:var(--ink2)}
+section+section{border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:18px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Kanit,sans-serif;font-weight:500;color:var(--ink2);font-size:14px}
+td.y{color:var(--leaf);font-weight:600;white-space:nowrap}
+td.n{color:var(--ink2);white-space:nowrap}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:14px;margin-top:18px}
+.who div{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.who b{font-family:Kanit,sans-serif;font-weight:500;font-size:18px;display:block}
+.who span{color:var(--ink2);font-size:15px}
+/* sitemap */
+.tree{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:14px;margin-top:18px}
+.tree div{border-top:3px solid var(--pri);padding-top:8px}
+.tree h4{font-size:17px;font-weight:500}
+.tree ul{list-style:none;margin:6px 0 0;padding:0;font-size:15px}
+.tree li{padding:3px 0;border-bottom:1px dashed var(--line)}
+.tree li button{all:unset;cursor:pointer;color:var(--pri)}
+.tree li button:hover,.tree li button:focus-visible{text-decoration:underline}
+.tree .adm{border-top-color:var(--sun)}
+/* wireframe explorer */
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 6px}
+.pick .lab{width:100%;font-family:Kanit,sans-serif;font-size:15px;color:var(--ink2);margin-top:8px}
+.chip{font:15px/1.2 Sarabun,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:9px 14px;min-height:40px;cursor:pointer}
+.chip:hover{border-color:var(--pri)}
+.chip:focus-visible,.seg button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.chip[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff}
+.chip.a[aria-pressed=true]{background:#b85f00;border-color:#b85f00}
+.sheet{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px;margin-top:18px;align-items:start}
+.board{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.bar h3{font-size:19px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:14px Sarabun,sans-serif;border:0;background:var(--bg);color:var(--ink);padding:8px 14px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--band);color:#fff}
+.frame{margin:0 auto;background:var(--bg);border:1px solid var(--wl);border-radius:8px;overflow:hidden;transition:max-width .25s}
+.frame.m{max-width:340px;border-width:6px;border-color:var(--wd);border-radius:22px}
+.fr-adm{display:grid;grid-template-columns:150px minmax(0,1fr)}
+.fr-adm>.c{grid-column:auto!important;border-radius:0;border:0}
+.frame.m .fr-adm{grid-template-columns:minmax(0,1fr)}
+.frame.m .fr-adm>.c.k-side{display:none}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;padding:8px}
+.frame.m .g{grid-template-columns:minmax(0,1fr)}
+.frame.m .g>.c{grid-column:1/-1!important}
+.frame.m .hm{display:none}
+.frame:not(.m) .om{display:none}
+.c{position:relative;background:var(--wf);border:1px dashed var(--wl);border-radius:6px;padding:26px 8px 8px;overflow:hidden;display:flex;flex-direction:column;gap:6px}
+.c.full{border-radius:0;border-width:0 0 1px;padding-inline:12px}
+.tg{position:absolute;left:6px;top:4px;right:6px;font:12.5px/1.3 Sarabun,sans-serif;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--sun);color:#1a1200;font:600 11.5px/1 Kanit,sans-serif;margin-right:5px;vertical-align:1px}
+.nm.s{background:var(--wd);color:#fff}
+.x{flex:1;min-height:20px;border:1px solid var(--wl);border-radius:3px;background:linear-gradient(to top right,transparent calc(50% - .7px),var(--wl) 50%,transparent calc(50% + .7px)),linear-gradient(to bottom right,transparent calc(50% - .7px),var(--wl) 50%,transparent calc(50% + .7px)),var(--bg)}
+.ln{height:7px;border-radius:4px;background:var(--wl)}
+.ln.s{width:60%}.ln.t{width:35%}.ln.h{height:11px;width:70%;background:var(--wd)}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.gr{display:grid;gap:6px;flex:1}
+.mc{display:flex;flex-direction:column;gap:4px;background:var(--bg);border:1px solid var(--wl);border-radius:4px;padding:4px}
+.mc .x{min-height:28px}
+.mr{display:flex;gap:6px;align-items:center;background:var(--bg);border:1px solid var(--wl);border-radius:4px;padding:4px}
+.mr .x{flex:0 0 34px;height:24px;min-height:0}
+.mr .col{flex:1;display:flex;flex-direction:column;gap:3px}
+.pl{height:16px;border-radius:9px;border:1px solid var(--wd);flex:0 0 46px;background:var(--bg)}
+.pl.on{background:var(--wd)}
+.ip{height:22px;border:1px solid var(--wd);border-radius:4px;background:var(--bg)}
+.bt{height:24px;width:90px;border-radius:5px;background:var(--wd)}
+.bt.w{width:100%}.bt.o{background:var(--sun);opacity:.85}
+.st{background:var(--bg);border:1px solid var(--wl);border-radius:4px;padding:6px;display:flex;flex-direction:column;gap:4px}
+.st i{display:block;height:16px;width:55%;background:var(--wd);border-radius:3px}
+.bars{flex:1;display:flex;align-items:flex-end;gap:3px;min-height:40px;border-bottom:1px solid var(--wd)}
+.bars i{flex:1;background:var(--wd);border-radius:2px 2px 0 0;opacity:.75}
+.tb{display:grid;gap:0;background:var(--bg);border:1px solid var(--wl);border-radius:4px}
+.tb div{display:flex;gap:8px;padding:5px;border-bottom:1px solid var(--wl)}
+.tb div:first-child{background:var(--wf)}
+.tb .ln{flex:1}
+.k-hero,.k-banner,.k-top,.k-nav,.k-foot,.k-side,.k-head,.k-dark{background:var(--band);border-color:transparent}
+.k-phero{background:var(--band);border-color:transparent;display:flex;flex-direction:column;gap:8px}
+.k-phero .tg{color:#c7cdee!important}
+.k-phero .ln{background:#4b56a8}.k-phero .ln.h{background:#d6daf2;height:15px;width:58%}
+.k-phero .ph{display:flex;gap:14px;flex:1;align-items:stretch}
+.k-phero .ph-l{flex:1.25;display:grid;gap:7px;align-content:center;padding-top:14px}
+.k-phero .bdg{width:58px;height:13px;border-radius:8px;border:1.5px solid #f7941d}
+.k-phero .btr{display:flex;gap:8px;flex-wrap:wrap}.k-phero .btr .bt{width:78px}.k-phero .btr .bt.w0{background:#fff}
+.k-phero .sb{display:flex;gap:6px}.k-phero .sb .ip{flex:1;background:#fff;border-color:#fff}.k-phero .sb .bt{width:52px}
+.k-phero .ph-r{flex:1;position:relative;min-height:96px}
+.k-phero .ph-r .x{position:absolute;background-color:#1f2870;border:3px solid #fff;border-radius:5px;min-height:0}
+.k-phero .ph-r .pa{right:6%;top:0;width:40%;height:54%;transform:rotate(4deg)}
+.k-phero .ph-r .pb{left:10%;bottom:0;width:40%;height:54%;transform:rotate(-3deg)}
+.k-phero .ph-r .ka{right:12%;top:4%;width:24%;height:90%;transform:rotate(4deg)}
+.k-phero .ph-r .kb{right:42%;top:12%;width:22%;height:82%;transform:rotate(-4deg)}
+.k-phero .ph-r .vd{right:8%;top:18%;width:70%;height:62%;transform:rotate(-2deg)}
+.k-phero .cr{display:flex;gap:6px;align-items:center;height:16px;padding:0 6px;border-radius:3px;background:rgba(0,0,0,.22)}.k-phero .cr .ln{width:34px;height:6px}.k-phero .cr .ln.o{background:#f7941d}
+.frame.m .k-phero .ph-r{display:none}
+.frame.m .k-phero .btr{flex-direction:column}.frame.m .k-phero .btr .bt{width:100%}
+.k-banner{background:linear-gradient(90deg,#1bb754 0 22%,#fff 22% 60%,#2d378c 60%)}
+.k-top{background:#0b1330}
+.k-hero .tg,.k-nav .tg,.k-foot .tg,.k-top .tg,.k-side .tg,.k-head .tg,.k-dark .tg{color:#c7cdee}
+.k-banner .tg{color:#141c48;left:24%}
+.k-hero .ln,.k-nav .ln,.k-foot .ln,.k-top .ln,.k-side .ln,.k-head .ln,.k-dark .ln{background:#4b56a8}
+.k-hero .ln.h,.k-head .ln.h,.k-dark .ln.h{background:#d6daf2}
+.k-hero .x,.k-dark .x{background-color:#1f2870;border-color:#4b56a8}
+.dots{display:flex;gap:5px;justify-content:center}
+.dots i{width:7px;height:7px;border-radius:50%;background:#4b56a8}
+.dots i:first-child{background:var(--sun)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;flex:1}
+.cal i{background:var(--bg);border:1px solid var(--wl);min-height:12px}
+.cal i:nth-child(9),.cal i:nth-child(17){background:var(--sun);opacity:.6}
+.cov{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:6px;align-items:end}
+.cov i{aspect-ratio:.7;border:1px solid var(--wd);background:var(--bg);border-radius:2px 4px 4px 2px;box-shadow:2px 2px 0 var(--wl)}
+.ply{flex:1;display:grid;place-items:center;background:#1f2870;border-radius:4px;min-height:60px}
+.ply:after{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.pin{flex:1;background:radial-gradient(circle at 55% 45%,var(--sun) 0 6px,transparent 7px),repeating-linear-gradient(35deg,var(--bg) 0 14px,var(--wf) 14px 16px);border:1px solid var(--wl);border-radius:4px}
+.ed{flex:1;display:flex;flex-direction:column;gap:5px;background:var(--bg);border:1px solid var(--wd);border-radius:4px;padding:5px}
+.ed .row i{width:14px;height:12px;background:var(--wl);border-radius:2px}
+.nt{background:light-dark(#fff1dc,#2b2110);border-color:var(--sun)}
+.notes{position:sticky;top:76px}
+.meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px;margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.meta dt{color:var(--ink2)}
+.meta dd{margin:0}
+.purpose{font-size:16.5px}
+ol.cn{list-style:none;margin:0;padding:0;counter-reset:none}
+ol.cn li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+ol.cn li .nm{margin:3px 0 0;height:20px;min-width:20px}
+.shared{margin-top:14px;font-size:14.5px;color:var(--ink2)}
+.shared summary{cursor:pointer;font-family:Kanit,sans-serif;font-weight:500;color:var(--ink);padding:6px 0}
+/* flows */
+.fl{margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+.fl:first-of-type{border-top:0}
+.fl header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:baseline}
+.fl header p{grid-column:1/-1;color:var(--ink2);margin:4px 0 10px;max-width:80ch}
+.lanes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 10px;position:relative;isolation:isolate;padding-bottom:10px}
+.lh{font:500 14px Kanit,sans-serif;color:var(--ink2);padding:6px 10px;border-bottom:2px solid var(--line);background:var(--bg);z-index:1}
+.lh.u{border-color:var(--pri)}.lh.w{border-color:#1f6f8b}.lh.s{border-color:var(--sun)}.lh.d{border-color:var(--leaf)}
+.lane-bg{grid-row:1/-1;background:var(--soft);border-radius:0 0 8px 8px;z-index:-1}
+.step{margin:8px 0 0;padding:9px 11px;border-radius:8px;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--pri);font-size:15px;position:relative}
+.step.w{border-left-color:#1f6f8b}.step.s{border-left-color:var(--sun)}.step.d{border-left-color:var(--leaf)}
+.step b.no{font:600 13px Kanit,sans-serif;color:var(--ink2);margin-right:4px}
+.step small{display:block;color:var(--ink2);font-size:14px;margin-top:3px}
+.step button{all:unset;cursor:pointer;color:var(--pri);font-size:14px;text-decoration:underline;margin-top:4px;display:inline-block}
+.step button:focus-visible{outline:2px solid var(--sun)}
+.step .who2{display:none}
+.res{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px;font-size:15px}
+.res div{background:var(--soft);border-radius:8px;padding:10px 14px}
+.res b{font-family:Kanit,sans-serif;font-weight:500;display:block;margin-bottom:2px}
+.fjump{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.fjump a{font-size:14.5px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.tbls{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:16px;margin-top:16px}
+.tbls div{border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.tbls h4{font-size:17px;font-weight:500;margin-bottom:6px}
+.tbls ul{margin:0;padding-left:18px;font-size:15px}
+.open li{margin-bottom:8px}
+footer.end{background:var(--band);color:#c7cdee;font-size:15px}
+@media(max-width:900px){.sheet{grid-template-columns:minmax(0,1fr)}.notes{position:static}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.lanes{grid-template-columns:minmax(0,1fr)}.lh,.lane-bg{display:none}.lanes .step{grid-column:1!important}.step .who2{display:inline-block;font:500 12.5px Kanit,sans-serif;padding:1px 8px;border-radius:9px;background:var(--soft);margin-right:6px}.fl header{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--ink2)}.stack td:first-child{display:block;font-weight:600}.stack td:first-child::before{content:none}}
+@media(prefers-reduced-motion:reduce){.frame{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band top"><div class="in">
+  <div class="kick">เอกสารระบบ · เว็บไซต์ใหม่สถาบันนโยบายศึกษา (IPPS) · ฉบับ 11 ธ.ค. 2569</div>
+  <h1>Wireframe และคำอธิบายระบบเว็บไซต์สถาบันนโยบายศึกษา</h1>
+  <p>ระบบมี 3 ส่วนที่ทำงานบนโปรแกรมเดียว (Node.js): <b>หน้าเว็บสำหรับผู้เข้าชม</b> ที่อ่านเนื้อหาทั้งหมดจากเว็บเดิม www.fpps.or.th, <b>ระบบสมาชิก</b> สำหรับดาวน์โหลดเอกสารและอ่าน e-Book และ <b>ระบบหลังบ้าน</b> ให้เจ้าหน้าที่เพิ่มเนื้อหา ดูแลสมาชิก ตอบข้อความ และออกรายงาน ข้อมูลทั้งหมดอยู่ในฐานข้อมูล SQLite ไฟล์เดียว ทุกคำขอผ่าน API <code>/api/v1</code> ที่ตรวจสิทธิ์ทุกครั้ง</p>
+  <div class="figs">
+    <div><b>26</b><span>หน้าเว็บฝั่งผู้เข้าชม (wireframe ครบทุกหน้า)</span></div>
+    <div><b>16</b><span>หน้าจอระบบหลังบ้าน</span></div>
+    <div><b>1,803</b><span>รายการเนื้อหา (1,559 เรื่องไม่ซ้ำ)</span></div>
+    <div><b>4</b><span>กลุ่มผู้ใช้</span></div>
+    <div><b>18</b><span>ตารางในฐานข้อมูล</span></div>
+  </div>
+</div></header>
+
+<div class="band map"><div class="in">
+<figure>
+<div class="scroll">
+<svg viewBox="0 0 1100 430" role="img" aria-label="ผังระบบ: ผู้เข้าชมและเจ้าหน้าที่เข้าผ่าน HTTPS ที่ตัวรับหน้า ซึ่งส่งทุกคำขอต่อให้โปรแกรม server.mjs โปรแกรมอ่านเขียนฐานข้อมูล SQLite ส่งไฟล์จาก uploads หลังตรวจสิทธิ์ ส่งอีเมลผ่าน SMTP และสำรองข้อมูลไว้ใน backups">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g fill="none" stroke="currentColor" stroke-width="1.4">
+<rect x="20" y="40" width="180" height="120" rx="10"/>
+<rect x="20" y="260" width="180" height="120" rx="10"/>
+<rect x="250" y="150" width="130" height="120" rx="10" stroke-dasharray="5 4"/>
+<rect x="470" y="20" width="290" height="390" rx="12" stroke="#f7941d" stroke-width="2"/>
+<rect x="490" y="62" width="250" height="62" rx="8"/>
+<rect x="490" y="136" width="250" height="62" rx="8"/>
+<rect x="490" y="210" width="250" height="80" rx="8" stroke="#3a46a3" stroke-width="2"/>
+<rect x="490" y="302" width="250" height="92" rx="8"/>
+<rect x="870" y="20" width="215" height="80" rx="10" stroke="#138a3f" stroke-width="2"/>
+<rect x="870" y="120" width="215" height="80" rx="10"/>
+<rect x="870" y="220" width="215" height="80" rx="10"/>
+<rect x="870" y="320" width="215" height="80" rx="10" stroke-dasharray="5 4"/>
+</g>
+<g stroke="currentColor" stroke-width="1.4" fill="none" marker-end="url(#ar)">
+<path d="M200 100 C228 100 222 190 248 190"/>
+<path d="M200 320 C228 320 222 230 248 230"/>
+<path d="M380 210 L468 210"/>
+<path d="M760 60 L868 60"/>
+<path d="M760 160 L868 160"/>
+<path d="M760 260 L868 260"/>
+<path d="M760 360 L868 360"/>
+</g>
+<g font-size="14">
+<text x="110" y="80" text-anchor="middle" font-weight="600" font-size="16">ผู้เข้าชม / สมาชิก</text>
+<text x="110" y="104" text-anchor="middle">อ่าน ค้นหา สมัครสมาชิก</text>
+<text x="110" y="124" text-anchor="middle">ดาวน์โหลด อ่าน e-Book</text>
+<text x="110" y="144" text-anchor="middle">ส่งข้อความ แบบประเมิน</text>
+<text x="110" y="300" text-anchor="middle" font-weight="600" font-size="16">เจ้าหน้าที่</text>
+<text x="110" y="324" text-anchor="middle">ผู้แก้ไขเนื้อหา (editor)</text>
+<text x="110" y="344" text-anchor="middle">ผู้ดูแลระบบสูงสุด (admin)</text>
+<text x="110" y="364" text-anchor="middle">เข้าทาง /admin/</text>
+<text x="315" y="196" text-anchor="middle" font-weight="600">nginx / IIS</text>
+<text x="315" y="218" text-anchor="middle">HTTPS</text>
+<text x="315" y="240" text-anchor="middle">ตัวรับหน้า</text>
+<text x="424" y="184" text-anchor="middle" font-size="13">ส่งต่อ</text>
+<text x="424" y="201" text-anchor="middle" font-size="13">ทุกคำขอ</text>
+<text x="615" y="46" text-anchor="middle" font-weight="600" font-size="16">server.mjs (Node.js 22.13+)</text>
+<text x="615" y="88" text-anchor="middle" font-weight="600">หน้าเว็บ 26 หน้า</text>
+<text x="615" y="110" text-anchor="middle" font-size="13">รวม header/footer ให้ทุกหน้า</text>
+<text x="615" y="162" text-anchor="middle" font-weight="600">ระบบหลังบ้าน /admin/</text>
+<text x="615" y="184" text-anchor="middle" font-size="13">16 หน้าจอ ตามสิทธิ์</text>
+<text x="615" y="238" text-anchor="middle" font-weight="600">API /api/v1</text>
+<text x="615" y="260" text-anchor="middle" font-size="13">เนื้อหา · สมาชิก · ดาวน์โหลด</text>
+<text x="615" y="278" text-anchor="middle" font-size="13">ข้อความ · หลังบ้าน · รายงาน</text>
+<text x="615" y="328" text-anchor="middle" font-weight="600">ด่านตรวจทุกคำขอ</text>
+<text x="615" y="350" text-anchor="middle" font-size="13">session · สิทธิ์ตามบทบาท</text>
+<text x="615" y="370" text-anchor="middle" font-size="13">จำกัดจำนวนครั้ง · ล้างสคริปต์</text>
+<text x="977" y="54" text-anchor="middle" font-weight="600">SQLite ipps.sqlite</text>
+<text x="977" y="76" text-anchor="middle" font-size="13">18 ตาราง ไฟล์เดียว</text>
+<text x="977" y="154" text-anchor="middle" font-weight="600">uploads/</text>
+<text x="977" y="176" text-anchor="middle" font-size="13">รูป PDF และไฟล์ที่อัปโหลด</text>
+<text x="977" y="254" text-anchor="middle" font-weight="600">อีเมล SMTP</text>
+<text x="977" y="276" text-anchor="middle" font-size="13">ยังไม่ตั้ง = เก็บ .eml ไว้</text>
+<text x="977" y="354" text-anchor="middle" font-weight="600">backups/</text>
+<text x="977" y="376" text-anchor="middle" font-size="13">เก็บ 14 ชุดล่าสุด</text>
+<text x="814" y="51" text-anchor="middle" font-size="13">อ่าน/เขียน</text>
+<text x="814" y="151" text-anchor="middle" font-size="12">ตรวจสิทธิ์ก่อนส่ง</text>
+<text x="814" y="251" text-anchor="middle" font-size="13">ส่งอีเมล</text>
+<text x="814" y="351" text-anchor="middle" font-size="13">npm run backup</text>
+</g>
+</svg>
+</div>
+<figcaption>ผังระบบ: ทุกคำขอ รวมถึงไฟล์ใน <code>uploads/</code> ต้องผ่านโปรแกรม server.mjs เพื่อให้ไฟล์ "เฉพาะสมาชิก" ถูกตรวจสิทธิ์ก่อนส่ง (NFR-SEC-03) ถ้าตัวรับหน้าส่งไฟล์เอง คนที่ไม่ได้เข้าสู่ระบบจะโหลดไฟล์ได้</figcaption>
+</figure>
+</div></div>
+
+<nav class="toc" aria-label="ส่วนของเอกสาร"><div class="in">
+<a href="#roles">ผู้ใช้และสิทธิ์</a><a href="#sitemap">ผังเว็บไซต์</a><a href="#wireframes">Wireframe ทุกหน้า</a><a href="#flows">ขั้นตอนการทำงาน</a><a href="#data">ข้อมูลและ API</a><a href="#deploy">ติดตั้งและดูแล</a><a href="#open">เรื่องที่รอยืนยัน</a>
+</div></nav>
+
+<main>
+<section class="band" id="roles"><div class="in">
+<h2>ผู้ใช้ 4 กลุ่ม เห็นและทำได้ไม่เท่ากัน</h2>
+<p class="lead">สิทธิ์ตรวจที่เซิร์ฟเวอร์ทุกครั้ง ไม่ใช่แค่ซ่อนปุ่มบนหน้าจอ ถ้าบัญชีไม่มีสิทธิ์ API จะตอบ "บัญชีนี้ไม่มีสิทธิ์ทำรายการนี้" และเมนูหลังบ้านที่ไม่มีสิทธิ์จะไม่แสดง</p>
+<div class="who">
+<div><b>ผู้เข้าชม</b><span>ไม่ต้องเข้าสู่ระบบ อ่านทุกเรื่อง ค้นหา ดูวิดีโอ ดาวน์โหลดไฟล์ที่ตั้งเป็น "ทุกคน" ส่งข้อความ ทำแบบประเมิน</span></div>
+<div><b>สมาชิก</b><span>สมัครฟรีและยืนยันอีเมล ได้เพิ่ม: ดาวน์โหลดและอ่าน e-Book ไฟล์ "เฉพาะสมาชิก" ดูประวัติดาวน์โหลด แก้โปรไฟล์</span></div>
+<div><b>ผู้แก้ไขเนื้อหา (editor)</b><span>เจ้าหน้าที่ฝ่ายเนื้อหา: เพิ่ม แก้ และเผยแพร่เรื่อง อัปโหลดรูปและไฟล์ ตั้งสิทธิ์ไฟล์</span></div>
+<div><b>ผู้ดูแลระบบสูงสุด (admin)</b><span>ทุกอย่างของ editor และลบ/กู้คืน หน้าเกี่ยวกับเรา วิดีโอ สมาชิก กล่องข้อความ รายงาน บัญชีผู้ดูแล อีเมลระบบ บันทึกการใช้งาน</span></div>
+</div>
+<div class="two">
+<div class="scroll"><table class="stack">
+<thead><tr><th>หน้าเว็บ (ฝั่งผู้เข้าชม)</th><th>ผู้เข้าชม</th><th>สมาชิก</th></tr></thead>
+<tbody>
+<tr><td>อ่านเนื้อหา ค้นหา ดูวิดีโอ ฟังรายการวิทยุ</td><td class="y">ได้</td><td class="y">ได้</td></tr>
+<tr><td>ดาวน์โหลด / อ่าน e-Book ไฟล์ที่ตั้งเป็น "ทุกคน"</td><td class="y">ได้</td><td class="y">ได้</td></tr>
+<tr><td>ดาวน์โหลด / อ่าน e-Book ไฟล์ "เฉพาะสมาชิก"</td><td class="n">ต้องเข้าสู่ระบบ</td><td class="y">ได้</td></tr>
+<tr><td>ส่งข้อความติดต่อ / แบบประเมิน</td><td class="y">ได้</td><td class="y">ได้</td></tr>
+<tr><td>โปรไฟล์ เปลี่ยนรหัสผ่าน ประวัติดาวน์โหลด</td><td class="n">–</td><td class="y">ได้</td></tr>
+</tbody></table></div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>ระบบหลังบ้าน</th><th>editor</th><th>admin</th></tr></thead>
+<tbody>
+<tr><td>ดูภาพรวม เนื้อหาทั้งหมด</td><td class="y">ได้</td><td class="y">ได้</td></tr>
+<tr><td>เพิ่ม/แก้เนื้อหา อัปโหลดรูปและไฟล์</td><td class="y">ได้</td><td class="y">ได้</td></tr>
+<tr><td>เผยแพร่เรื่อง</td><td class="y">ได้ *</td><td class="y">ได้</td></tr>
+<tr><td>ตั้งไฟล์ "เฉพาะสมาชิก / ทุกคน"</td><td class="y">ได้</td><td class="y">ได้</td></tr>
+<tr><td>ลบเรื่อง ถังขยะ กู้คืน</td><td class="n">–</td><td class="y">ได้</td></tr>
+<tr><td>หน้าเกี่ยวกับเรา วิดีโอ</td><td class="n">–</td><td class="y">ได้</td></tr>
+<tr><td>สมาชิก กล่องข้อความ รายงาน</td><td class="n">–</td><td class="y">ได้</td></tr>
+<tr><td>ผู้ดูแลระบบ อีเมลระบบ บันทึกการใช้งาน</td><td class="n">–</td><td class="y">ได้</td></tr>
+<tr><td>บัญชีของฉัน (เปลี่ยนรหัสผ่าน)</td><td class="y">ได้</td><td class="y">ได้</td></tr>
+</tbody></table>
+<p style="font-size:14px;color:var(--ink2);margin-top:8px">* ปิดได้ด้วยค่า <code>IPPS_EDITOR_CAN_PUBLISH=0</code> แล้ว editor จะบันทึกได้แค่ฉบับร่าง รอ admin เผยแพร่ (รอลูกค้ายืนยัน)</p></div>
+</div>
+</div></section>
+
+<section class="band" id="sitemap"><div class="in">
+<h2>ผังเว็บไซต์: เมนูหลัก 6 กลุ่ม และหลังบ้าน 4 กลุ่ม</h2>
+<p class="lead">เมนูตามผังเว็บไซต์ใน SRS (REQ-MENU-01…05) กดชื่อหน้าเพื่อเปิด wireframe ของหน้านั้น ที่อยู่หน้าเว็บสั้นเหมือนเดิม เช่น <code>/about.html</code> แม้ไฟล์จะอยู่ในโฟลเดอร์ที่มีเลขนำหน้า</p>
+<div class="tree" id="tree"></div>
+</div></section>
+
+<section class="band" id="wireframes"><div class="in">
+<h2>Wireframe ทุกหน้า พร้อมคำอธิบายทีละจุด</h2>
+<p class="lead">เลือกหน้า แล้วสลับดูแบบคอม (1440px) หรือมือถือ (390px) ตัวเลขสีส้มบนโครงหน้าตรงกับคำอธิบายด้านขวา กล่องสีเข้มคือแถบสีน้ำเงินครามของเว็บ กล่องที่มีกากบาทคือรูป ขนาดในภาพเป็นสัดส่วนโดยประมาณ ไม่ใช่ขนาดจริง</p>
+<div class="pick" id="pick"></div>
+<div class="sheet">
+  <div class="board">
+    <div class="bar"><h3 id="wf-title">หน้าแรก</h3>
+      <div class="seg" role="group" aria-label="ขนาดจอ"><button type="button" id="v-d" aria-pressed="true">คอม</button><button type="button" id="v-m" aria-pressed="false">มือถือ</button></div>
+    </div>
+    <div class="frame" id="frame"></div>
+  </div>
+  <aside class="notes" id="notes" aria-live="polite"></aside>
+</div>
+</div></section>
+
+<section class="band" id="flows"><div class="in">
+<h2>ขั้นตอนการทำงาน 12 เรื่อง: ใครทำ ระบบทำอะไรต่อ</h2>
+<p class="lead">อ่านจากบนลงล่าง แต่ละขั้นอยู่ในช่องของผู้ที่ทำขั้นนั้น: <b>ผู้ใช้</b> (คนที่กด), <b>หน้าเว็บ</b> (สิ่งที่เบราว์เซอร์ทำ), <b>เซิร์ฟเวอร์</b> (API ที่ตรวจและประมวลผล) และ <b>ข้อมูล / อีเมล</b> (สิ่งที่ถูกบันทึกหรือส่งออก) ขั้นที่มีลิงก์ "ดูหน้าจอ" เปิด wireframe ของขั้นนั้นได้</p>
+<div class="fjump" id="fjump"></div>
+<div id="flowlist"></div>
+</div></section>
+
+<section class="band" id="data"><div class="in">
+<h2>ข้อมูล 18 ตาราง และ API 3 กลุ่ม</h2>
+<p class="lead">ฐานข้อมูลสร้างเองตอนเปิดโปรแกรมครั้งแรก แล้วนำเข้า 1,803 รายการจาก <code>data/*.json</code> การเปลี่ยนโครงสร้างทำด้วยไฟล์ migration ใหม่ที่รันเองครั้งเดียว (ห้ามแก้ไฟล์ที่รันไปแล้ว)</p>
+<div class="tbls">
+<div><h4>เนื้อหา</h4><ul><li><code>sections</code>, <code>categories</code> ส่วนของเว็บและหมวด</li><li><code>items</code> เรื่องทั้งหมด สถานะ เผยแพร่ / ฉบับร่าง</li><li><code>item_revisions</code> ทุกฉบับก่อนบันทึก ย้อนกลับได้</li><li><code>attachments</code> ไฟล์แนบของแต่ละเรื่อง</li><li><code>issues</code> จดหมายข่าวรายฉบับ (223)</li><li><code>pages</code>, <code>links</code>, <code>videos</code></li></ul></div>
+<div><h4>ผู้ใช้</h4><ul><li><code>users</code> สมาชิกและเจ้าหน้าที่ในตารางเดียว แยกด้วย role: member / editor / admin และ status: pending / active / suspended</li><li><code>sessions</code> เก็บเฉพาะค่าแฮชของคุกกี้</li><li><code>user_tokens</code> ลิงก์ยืนยันอีเมลและตั้งรหัสใหม่ (แฮช ใช้ครั้งเดียว)</li></ul></div>
+<div><h4>ไฟล์และการใช้งาน</h4><ul><li><code>files</code> สิทธิ์ของไฟล์ (gated = เฉพาะสมาชิก)</li><li><code>uploads</code> ไฟล์ที่อัปโหลดจากหลังบ้าน</li><li><code>downloads</code> ทุกการดาวน์โหลด (เวลา ผู้ใช้ ไฟล์ เรื่อง)</li></ul></div>
+<div><h4>ข้อความและระบบ</h4><ul><li><code>messages</code> ข้อความติดต่อและแบบประเมิน</li><li><code>emails</code> อีเมลที่ระบบส่ง ส่งแล้ว / ไม่สำเร็จ / เก็บไว้</li><li><code>audit_log</code> ใครทำอะไรเมื่อไร</li></ul></div>
+</div>
+<div class="scroll" style="margin-top:22px"><table class="stack">
+<thead><tr><th>กลุ่ม API</th><th>ใครเรียก</th><th>ตัวอย่างเส้นทาง</th></tr></thead>
+<tbody>
+<tr><td>เนื้อหาสาธารณะ</td><td>ทุกหน้าเว็บ ไม่ต้องเข้าสู่ระบบ</td><td><code>GET /api/v1/items?q=&amp;cat=&amp;section=&amp;year=&amp;page=</code>, <code>/items/:id</code>, <code>/taxonomy</code>, <code>/issues</code>, <code>/videos</code>, <code>/links</code>, <code>/pages/:slug</code></td></tr>
+<tr><td>สมาชิกและดาวน์โหลด</td><td>หน้าสมาชิก ปุ่มดาวน์โหลด ฟอร์มติดต่อ</td><td><code>POST /api/v1/members</code>, <code>/members/login</code>, <code>/members/verify</code>, <code>/members/password/forgot</code>, <code>/password/reset</code>, <code>GET /members/me/downloads</code>, <code>GET /download</code>, <code>POST /messages</code></td></tr>
+<tr><td>หลังบ้าน</td><td>หน้า /admin/ ต้องมี session ผู้ดูแล และสิทธิ์ตรงงาน</td><td><code>/api/v1/admin/items</code>, <code>/items/:id/revisions</code>, <code>/uploads</code>, <code>/files</code>, <code>/trash</code>, <code>/members</code>, <code>/messages</code>, <code>/reports/summary</code>, <code>/reports/export</code>, <code>/users</code>, <code>/emails/test</code>, <code>/audit</code></td></tr>
+</tbody></table></div>
+<p style="margin-top:12px;color:var(--ink2);font-size:15px">ถ้านำเว็บขึ้นแบบไฟล์ล้วน (<code>npm run build</code>) จะไม่มี API หน้าเว็บอ่าน <code>data/*.json</code> แทนเอง แต่จะไม่มีระบบสมาชิกและหลังบ้าน และไฟล์ทุกไฟล์ดาวน์โหลดได้ตรง ๆ</p>
+</div></section>
+
+<section class="band" id="deploy"><div class="in">
+<h2>ติดตั้งและดูแลรักษา</h2>
+<div class="two" style="margin-top:6px">
+<div>
+<h3 style="margin-bottom:8px">สิ่งที่ต้องมี</h3>
+<ul>
+<li>เซิร์ฟเวอร์ Linux หรือ Windows ที่รัน Node.js 22.13 ขึ้นไป แรม 1 GB พื้นที่อย่างน้อย 5 GB ไม่ต้อง <code>npm install</code></li>
+<li>โดเมนและ HTTPS (NFR-SEC-01) ผ่าน nginx หรือ IIS ที่ส่งทุกคำขอต่อให้โปรแกรม รับไฟล์ได้ 150 MB (1 GB ถ้าอัปโหลดวิดีโอ)</li>
+<li>ค่าบังคับ <code>IPPS_SITE_URL</code> และ <code>IPPS_TRUST_PROXY=1</code> เมื่อมีตัวรับหน้า</li>
+<li>บัญชี SMTP สำหรับอีเมลยืนยันและลืมรหัสผ่าน (ใส่ในค่าตั้งของเซิร์ฟเวอร์เท่านั้น)</li>
+</ul>
+</div>
+<div>
+<h3 style="margin-bottom:8px">ความปลอดภัยที่ทำไว้</h3>
+<ul>
+<li>รหัสผ่านเก็บแบบ scrypt (NFR-SEC-02) คุกกี้ HttpOnly และ Secure เมื่อใช้ HTTPS</li>
+<li>ล็อกอินผิดได้ 10 ครั้งต่อ 15 นาที จำกัดการสมัคร ลืมรหัสผ่าน และส่งข้อความ</li>
+<li>หน้าลืมรหัสผ่านตอบเหมือนกันไม่ว่ามีบัญชีหรือไม่</li>
+<li>ตรวจชนิดไฟล์จากเนื้อไฟล์ ล้างสคริปต์ออกจากเนื้อหา รับคำขอแก้ไขจากหน้าของระบบเองเท่านั้น</li>
+<li>ไม่ส่งไฟล์ในโฟลเดอร์ <code>server/</code> ไฟล์ .md และไฟล์ที่ขึ้นต้นด้วยจุดให้ใคร</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="open"><div class="in">
+<h2>เรื่องที่ยังรอลูกค้ายืนยัน</h2>
+<ol class="open">
+<li><b>ผู้แก้ไขเนื้อหาเผยแพร่เองได้ไหม</b> ตอนนี้ได้ ถ้าไม่ให้ ปิดด้วย <code>IPPS_EDITOR_CAN_PUBLISH=0</code></li>
+<li><b>ช่องข้อมูลตอนสมัครสมาชิก</b> ตอนนี้มี ชื่อ นามสกุล อีเมล รหัสผ่าน หน่วยงาน อาชีพ โทรศัพท์ จังหวัด และรับข่าวสารทางอีเมล</li>
+<li><b>นโยบายความเป็นส่วนตัว (PDPA, NFR-SEC-04)</b> หน้านโยบาย แถบคุกกี้ และช่องยินยอมถูกนำออกตามที่ตกลงไว้ ใส่คืนได้ถ้าลูกค้าต้องการ</li>
+<li><b>ไฟล์เฉพาะสมาชิก</b> ไฟล์ที่นำเข้า 187 ไฟล์ตั้งเป็นเฉพาะสมาชิกตามค่าเริ่มต้นของ SRS (REQ-FILE-02) และต้องเข้าสู่ระบบก่อน <i>อ่าน e-Book</i> ด้วย เพราะตัวอ่านต้องโหลดไฟล์ทั้งไฟล์ เปลี่ยนเป็น "ทุกคน" ได้ที่เมนูไฟล์ให้ดาวน์โหลด</li>
+<li><b>บัญชีอีเมล SMTP</b> และ reCAPTCHA (ถ้าจะใช้)</li>
+<li><b>ไฟล์จากสถาบันฯ</b> หนังสือของสถาบัน 7 เล่มที่ยังไม่มีฉบับเต็ม และไฟล์วิดีโอ MP4 ของสถาบัน</li>
+<li><b>ขอบเขตที่ SRS ยังเปิดไว้</b> หน้าภาษาอังกฤษ เว็บบอร์ด กิจกรรม และ e-Library</li>
+</ol>
+</div></section>
+</main>
+
+<footer class="band end"><div class="in">ข้อมูลในเอกสารนี้มาจากโค้ดของเว็บ (README.md, DEPLOY.md, server/) และไฟล์ออกแบบในโฟลเดอร์ ดีไซน์-Figma ณ วันที่ 11 ธันวาคม 2569 ชื่อคนในตัวอย่างหน้าจอเป็นข้อมูลสมมุติ</div></footer>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- wireframe sketches ---------- */
+const L=(n,cls='')=>Array.from({length:n},(_,i)=>`<i class="ln ${cls||(i==n-1?'s':'')}"></i>`).join('');
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const K={
+ top:()=>{const d='<i class="ln" style="width:13px;height:13px;border-radius:50%"></i>',sep='<i style="display:inline-block;width:1px;height:16px;background:#4b56a8;margin:0 6px"></i>';return `<div class="row" style="justify-content:flex-end">${d}${rep(3,()=>d)}${sep}${d}${rep(3,()=>d)}${sep}${rep(3,()=>d)}${sep}<i class="ln" style="width:30px;height:13px"></i>${sep}<i class="ln" style="width:16px;height:16px;border-radius:50%;background:#f7941d"></i></div>`},
+ banner:()=>'',
+ nav:()=>`<div class="row" style="justify-content:space-between"><i class="ln h" style="width:90px;background:#d6daf2"></i><div class="row hm"><i class="ln" style="width:16px;height:16px;border-radius:3px;background:#f7941d"></i>${rep(6,()=>'<i class="ln" style="width:42px"></i>')}</div><i class="ln om" style="width:22px;height:14px"></i></div>`,
+ foot:()=>`<div class="gr" style="grid-template-columns:repeat(auto-fit,minmax(80px,1fr))">${rep(4,()=>`<div style="display:grid;gap:5px">${L(3)}</div>`)}</div>`,
+ hero:()=>`<div class="row" style="flex:1;align-items:stretch"><div style="flex:1;display:grid;gap:7px;align-content:center"><i class="ln h"></i>${L(2)}<i class="bt o"></i></div><i class="x hm" style="flex:1"></i></div><div class="dots">${rep(5,()=>'<i></i>')}</div>`,
+ dark:()=>`<i class="ln h"></i>${L(2)}`,
+ phero:(v=1)=>`<div class="ph"><div class="ph-l"><i class="bdg"></i><i class="ln h"></i>${L(2)}${v==3?'<div class="sb"><i class="ip"></i><i class="bt o"></i></div>':'<div class="btr"><i class="bt o"></i><i class="bt w0"></i></div>'}</div><div class="ph-r">${v==2?'<i class="x kb"></i><i class="x ka"></i>':v==4?'<i class="x vd"></i>':'<i class="x pa"></i><i class="x pb"></i>'}</div></div><div class="cr"><i class="ln"></i><i class="ln"></i><i class="ln o"></i></div>`,
+ head:()=>`<i class="ln t"></i><i class="ln h"></i>`,
+ img:()=>'<i class="x"></i>',
+ txt:(c=4)=>L(c),
+ cards:(c=4)=>`<div class="gr" style="grid-template-columns:repeat(auto-fill,minmax(70px,1fr))">${rep(c,()=>`<div class="mc"><i class="x"></i>${L(2)}</div>`)}</div>`,
+ fit:(c=6)=>`<div class="row" style="align-items:stretch">${rep(c,i=>`<div class="mc" style="flex:${[1.4,.8,1,1.2,.7,1.1][i%6]} 1 60px"><i class="x" style="min-height:${[40,40,40,32,32,32][i%6]}px"></i>${L(2)}</div>`)}</div>`,
+ list:(c=4)=>rep(c,()=>`<div class="mr"><i class="x"></i><div class="col">${L(2)}</div></div>`),
+ tabs:(c=4)=>`<div class="row">${rep(c,i=>`<i class="pl ${i?'':'on'}"></i>`)}</div>`,
+ form:(c=3)=>rep(c,()=>`<i class="ln t"></i><i class="ip"></i>`)+'<i class="bt"></i>',
+ btn:()=>'<i class="bt o"></i>',
+ btns:(c=2)=>`<div class="row">${rep(c,i=>`<i class="bt ${i?'':'o'}"></i>`)}</div>`,
+ stats:(c=4)=>`<div class="gr" style="grid-template-columns:repeat(auto-fit,minmax(60px,1fr))">${rep(c,()=>'<div class="st"><i></i><span class="ln s"></span></div>')}</div>`,
+ chart:(c=14)=>`<div class="bars">${rep(c,i=>`<i style="height:${20+((i*37)%70)}%"></i>`)}</div>`,
+ table:(c=5)=>`<div class="tb">${rep(c+1,()=>`<div>${L(4,'x0')}</div>`)}</div>`.replace(/x0/g,''),
+ menu:(c=5)=>L(c),
+ search:()=>`<div class="row"><i class="ip" style="flex:1"></i><i class="bt" style="width:60px"></i></div>`,
+ filter:()=>`<div class="row"><i class="ip" style="flex:2 1 100px"></i><i class="ip" style="flex:1 1 60px"></i><i class="ip" style="flex:1 1 60px"></i></div>`,
+ pager:()=>`<div class="row" style="justify-content:center">${rep(5,i=>`<i class="pl ${i==1?'on':''}" style="flex:0 0 20px"></i>`)}</div>`,
+ cal:()=>`<i class="ln t"></i><div class="cal">${rep(35,()=>'<i></i>')}</div>`,
+ shelf:(c=7)=>`<div class="cov">${rep(c,()=>'<i></i>')}</div>`,
+ play:()=>'<div class="ply"></div>',
+ map:()=>'<div class="pin"></div>',
+ edit:(c=6)=>`<div class="ed"><div class="row">${rep(9,()=>'<i></i>')}</div>${L(c)}</div>`,
+ side:()=>rep(4,i=>`<i class="ln t" style="background:#7f8bd0;margin-top:${i?10:0}px"></i>${L(i==1?6:2,'')}`),
+ abar:()=>`<div class="row" style="justify-content:space-between"><i class="ln h" style="width:120px"></i><div class="row"><i class="ln" style="width:60px"></i><i class="bt" style="width:50px;height:20px"></i></div></div>`,
+ note:()=>L(2),
+ sw:(c=3)=>rep(c,()=>`<div class="row"><i class="pl on" style="flex:0 0 30px"></i><i class="ln" style="flex:1"></i></div>`),
+ spread:()=>`<div class="row" style="flex:1;align-items:stretch;justify-content:center"><div class="mc" style="flex:0 1 38%">${L(9)}</div><div class="mc hm" style="flex:0 1 38%">${L(9)}</div></div>`,
+};
+const SH_SITE_TOP=[[[12,40,'top','แถบเครื่องมือ (ไอคอนชิดขวา): สี · ขนาดอักษร · แชร์ · ภาษา · ค้นหา','A']],[[12,70,'banner','แบนเนอร์ IPPS','B',0,'hm']],[[12,44,'nav','เมนูหลัก','C']]];
+const SH_SITE_FOOT=[[[12,100,'foot','ส่วนท้าย: ที่อยู่ ติดต่อ ลิงก์','D']]];
+const SH_SHARED={A:'แถบเครื่องมือบนสุด ชิดขวาทั้งแถว ทุกปุ่มเป็นสัญลักษณ์หรือตัวย่อ แบ่งกลุ่มด้วยเส้นคั่น: เปลี่ยนสี (ก ปกติ / ขาวบนดำ / เหลืองบนดำ) · ขนาดตัวอักษร (-ก ก +ก) · แชร์ Facebook, LINE, คัดลอกลิงก์ · ภาษา (TH / EN) · ปุ่มแว่นขยาย กดแล้วช่องค้นหาเปิดลงมา พิมพ์ 2 ตัวอักษรขึ้นไปจะเห็น 6 เรื่องแรกทันที กด / จากหน้าไหนก็ได้เพื่อเปิดช่องค้นหา กด Esc หรือคลิกที่อื่นเพื่อปิด บนมือถือแต่ละกลุ่มมีชื่อกำกับ และช่องค้นหาเต็มความกว้าง',B:'แบนเนอร์ภาพเดียวกับเว็บเดิม ลิงก์ 3 จุดด้านซ้าย (IPPS in last year, ติดต่อเรา, ผังเว็บไซต์) กดได้เหมือนเดิม บนมือถือซ่อนและแสดงโลโก้ในแถบเมนูแทน',C:'เมนูหลัก: ไอคอนบ้าน (หน้าแรก) อยู่หน้าสุดของแถวเดียวกัน ตามด้วย 6 กลุ่มตาม SRS มีเมนูย่อยเมื่อชี้ และปุ่มเข้าสู่ระบบ / ชื่อสมาชิก บนมือถือเป็นปุ่ม ≡ เปิดเมนูด้านข้าง',D:'ส่วนท้าย: ที่อยู่ เบอร์โทร อีเมล ลิงก์ด่วน และปุ่มลอยสองปุ่มที่มุมขวาล่าง: แบบประเมิน และกลับขึ้นบน (มีวงแหวนบอกว่าเลื่อนไปแล้วเท่าไร)'};
+const SH_ADMIN={A:'เมนูซ้ายแบ่ง 4 กลุ่ม: สรุปข้อมูล, เนื้อหาเว็บไซต์ (มีรายการส่วนของเว็บพร้อมจำนวนเรื่อง), สมาชิกและข้อความ, ตั้งค่าระบบ แสดงเฉพาะเมนูที่บัญชีมีสิทธิ์ ตัวเลขบนเมนูบอกข้อความใหม่และสมาชิกที่รอยืนยันอีเมล',B:'แถบบน: ชื่อหน้า ชื่อผู้ใช้และบทบาท ปุ่มออกจากระบบ บนมือถือมีปุ่ม ≡ เปิดเมนูซ้าย'};
+
+/* page: [id, group, name, url, who, req, purpose, rows, notes, shell] */
+const P=[
+['intro','site','หน้าเปิด (Intro)','/intro.html','ทุกคน','–','ขึ้นก่อนหน้าแรกครั้งแรกของการเข้าชมแต่ละรอบ แนะนำสถาบันในหน้าเดียว แล้วพาเข้าเว็บ',
+ [[[12,330,'hero','ฉากเต็มจอ วาดจากลายแบนเนอร์ + ตราสถาบันสีขาว',1]],[[12,110,'shelf','สไลด์ที่ 2: ปก e-Book 5 เล่ม',2,5]],[[4,60,'btn','ปุ่ม "เข้าสู่เว็บไซต์"',3],[8,60,'txt','ลิงก์ข้ามหน้าเปิด',4,1]]],
+ {1:'ฉากเต็มจอสร้างจากลายภาพแบนเนอร์ (ภาพเวกเตอร์ซ้าย-ขวา-สันเขา) และตราสถาบันแบบเวกเตอร์ คมทุกขนาดจอ',2:'สไลด์สองหน้า: ชื่อสถาบัน และปก e-Book 5 เล่ม (เลือกเล่มที่ไม่เกี่ยวกับการเมือง) เลื่อนด้วยปุ่มหรือปัดได้',3:'ปุ่มหลักปุ่มเดียว พาไปหน้าแรก',4:'เปิดหน้าแรกโดยข้ามหน้าเปิดได้ด้วย index.html?nointro'},'bare'],
+['home','site','หน้าแรก','/index.html','ทุกคน','REQ-MENU-01…05','รวมทุกส่วนของเว็บในหน้าเดียว: เรื่องเด่น เรื่องล่าสุด หมวด ปฏิทิน วิดีโอ สิ่งพิมพ์ และข้อมูลสถาบัน',
+ [[[12,190,'hero','สไลด์เรื่องเด่น',1]],[[12,60,'tabs','แถบประชาสัมพันธ์',2,3]],[[12,110,'cards','บริการข้อมูลของสถาบัน',3,4]],[[12,140,'cards','หมวดเนื้อหา',4,6]],[[7,170,'img','เรื่องเด่น',5],[5,170,'list','เรื่องล่าสุด',6,4]],[[4,170,'cal','ปฏิทินการเผยแพร่',7],[4,170,'play','วิดีโอ',8],[4,170,'list','กิจกรรมล่าสุด',9,4]],[[12,170,'fit','เนื้อหาล่าสุด (แท็บประเภท + หมวด)',10,5]],[[12,150,'shelf','สิ่งพิมพ์ (ชั้นหนังสือ)',11,9]],[[5,110,'stats','รู้จักสถาบัน: ตัวเลข',12,3],[7,110,'cards','การ์ดเกี่ยวกับ IPPS / IPPS in last year',13,2]]],
+ {1:'สไลด์ใหญ่ของเรื่องเด่น เลื่อนด้วยปุ่ม จุด หรือปัด รูปเห็นเต็มรูป ไม่ตัด',2:'แถบประชาสัมพันธ์ เช่น สมัครสมาชิกฟรี แบบประเมิน',3:'ทางลัดบริการข้อมูล: e-Book จดหมายข่าว ค้นหา ดาวน์โหลด',4:'การ์ดหมวดเนื้อหา 6 ใบ หัวการ์ดเป็นสีประจำหมวด กดแล้วไปหน้ารายการของหมวดนั้น',5:'เรื่องเด่นหนึ่งเรื่อง รูปใหญ่',6:'เรื่องล่าสุด 4 เรื่องพร้อมวันที่',7:'ปฏิทินการเผยแพร่: วันที่มีเรื่องใหม่ถูกไฮไลต์ กดวันเพื่อดูเรื่องของวันนั้น',8:'วิดีโอล่าสุด กดทั้งกล่องเพื่อเล่น',9:'กิจกรรมล่าสุด 5 เรื่อง กล่องวันที่ด้านซ้าย และลิงก์ดูทั้งหมด',10:'เนื้อหาล่าสุด เลือกแท็บประเภทหรือหมวดได้ การ์ดจัดแถวตามสัดส่วนรูป (รูปในแถวสูงเท่ากัน แถวเต็มพอดี) บนจอเล็กเป็นสไลด์ทีละใบ',11:'ชั้นหนังสือ 3 มิติ แท็บหมวดสิ่งพิมพ์ ปกยกขึ้นเมื่อชี้หรือกด Tab',12:'ตัวเลขสถิติของสถาบัน (จำนวนเรื่อง จดหมายข่าว หนังสือ)',13:'การ์ดไปหน้าเกี่ยวกับ IPPS และ IPPS in last year'}],
+['articles','site','บทความ','/articles.html','ทุกคน','REQ-MENU-03','บทความ 4 หมวด รวม 587 เรื่อง: ปฏิรูปสังคม ปฏิรูปการเมือง ปุจฉา-วิสัชนา และบทความทั่วไป',
+ [[[12,150,'phero','หัวหน้าเพจ: ป้าย · ชื่อหน้า · คำนำ · ปุ่ม · รูป · เส้นทาง',1,1]],[[12,50,'tabs','แท็บหมวด: ทั้งหมด · ปฏิรูปสังคม · ปฏิรูปการเมือง · ปุจฉา-วิสัชนา · บทความทั่วไป',2,5]],[[12,50,'filter','ตัวกรอง: ปี · ค้นหาในหมวด · เรียงลำดับ',3]],[[12,30,'txt','จำนวนผลลัพธ์',4,1]],[[12,190,'fit','บล็อกหมวด: ปฏิรูปสังคม',5,5]],[[12,190,'fit','บล็อกหมวด: ปฏิรูปการเมือง',5,5]],[[12,44,'pager','เลขหน้า (เมื่อเลือกหมวดเดียว)',6]]],
+ {1:'หัวหน้าเพจแบบเดียวกับสไลด์หน้าแรก: ป้ายสีทอง ชื่อหน้าตัวใหญ่ (Kanit) คำนำ ป้าย "บทความ" ชื่อหน้า "บทความ" ปุ่ม "อ่านบทความ" (สีทอง เลื่อนลงไปที่เนื้อหา) และ "ค้นหาบทความ" รูปด้านขวาคือรูปของเรื่องล่าสุดในหมวดที่เลือก เปลี่ยนตามแท็บ แถบล่างของหัวเพจเป็นเส้นทาง (หน้าแรก › …) บนมือถือไม่มีรูป และปุ่มเต็มความกว้าง',2:'แท็บหมวดพร้อมจำนวนเรื่อง: ปฏิรูปสังคม (15) ปฏิรูปการเมือง (343) ปุจฉา-วิสัชนา (145) บทความทั่วไป (84)',3:'เลือกปี (พ.ศ.) หรือพิมพ์ค้นหา ผลจะรวมจากทุกหมวดในหน้านี้ และปุ่มล้างตัวกรอง',4:'บอกจำนวนเรื่องที่ตรงเงื่อนไข',5:'แท็บ "ทั้งหมด" แสดงเป็นบล็อกทีละหมวด แต่ละบล็อกมีการ์ดล่าสุดและลิงก์ดูทั้งหมดของหมวด การ์ด: รูป วันที่ ชื่อเรื่อง เรื่องย่อ กรอบรูปเท่ากับรูปพอดี ไม่ตัด ไม่ยืด รูปในแถวเดียวกันสูงเท่ากัน กดได้ทั้งใบ',6:'เลือกหมวดเดียวแล้วแบ่งหน้า ใช้ API /api/v1/items?cat=&year=&q=&page='}],
+['newsletter','site','จดหมายข่าว','/newsletter.html','ทุกคน','REQ-MENU-02','เรื่องจากจดหมายข่าว 2 หมวด: จากสถาบันนโยบายศึกษา (223) และติดตามประชาธิปไตย (222)',
+ [[[12,150,'phero','หัวหน้าเพจ: ป้าย · ชื่อหน้า · คำนำ · ปุ่ม · รูป · เส้นทาง',1,2]],[[9,50,'tabs','แท็บ: ทั้งหมด · จากสถาบันนโยบายศึกษา · ติดตามประชาธิปไตย',2,3],[3,50,'btn','ฉบับย้อนหลัง',3]],[[12,50,'filter','ตัวกรอง: ปี · ค้นหา',4]],[[12,30,'txt','จำนวนผลลัพธ์',5,1]],[[12,300,'list','รายการเรื่องแบบวารสาร',6,5]],[[12,44,'pager','เลขหน้า',7]]],
+ {1:'หัวหน้าเพจแบบเดียวกับสไลด์หน้าแรก: ป้ายสีทอง ชื่อหน้าตัวใหญ่ (Kanit) คำนำ ชื่อหน้า "จดหมายข่าว" ปุ่ม "อ่านจดหมายข่าว" (สีทอง เลื่อนลงไปที่เนื้อหา) และ "ฉบับย้อนหลัง" รูปด้านขวาคือปกจดหมายข่าว 2 ฉบับล่าสุด ตั้งเป็นเล่ม (เมื่อเลือกหมวด ใช้รูปของเรื่องในหมวดนั้น) แถบล่างของหัวเพจเป็นเส้นทาง (หน้าแรก › …) บนมือถือไม่มีรูป และปุ่มเต็มความกว้าง',2:'แท็บหมวด "ทั้งหมด" แสดงเป็นบล็อกทีละหมวด',3:'ปุ่มไปหน้าฉบับย้อนหลัง (223 ฉบับ แยกตามปี)',4:'เลือกปีหรือค้นหา',5:'จำนวนเรื่องที่ตรงเงื่อนไข',6:'แถวเรื่องแบบวารสาร: รูปหน้าจดหมายข่าวที่ลงเรื่องนั้น (สูง 190px) ชื่อเรื่อง วันที่ ฉบับ และเรื่องย่อ',7:'แบ่งหน้า'}],
+['publications','site','สิ่งพิมพ์และสื่อการศึกษา','/publications.html','ทุกคน','REQ-MENU-04','หนังสือของสถาบัน (92) สื่อการศึกษา (6) และแนะนำสื่อความรู้ (125) พร้อม e-Book',
+ [[[12,150,'phero','หัวหน้าเพจ: ป้าย · ชื่อหน้า · คำนำ · ปุ่ม · รูป · เส้นทาง',1,2]],[[12,50,'tabs','แท็บ: ทั้งหมด · สิ่งพิมพ์ของสถาบัน · สื่อการศึกษา · แนะนำสื่อความรู้',2,4]],[[12,50,'filter','ตัวกรอง: ปี · ค้นหา',3]],[[12,30,'txt','จำนวนผลลัพธ์',4,1]],[[12,170,'shelf','ปกหนังสือ',5,9]],[[12,170,'fit','การ์ดสื่อ',6,5]],[[12,44,'pager','เลขหน้า',7]]],
+ {1:'หัวหน้าเพจแบบเดียวกับสไลด์หน้าแรก: ป้ายสีทอง ชื่อหน้าตัวใหญ่ (Kanit) คำนำ ชื่อหน้า "สิ่งพิมพ์" ปุ่ม "ดูสิ่งพิมพ์" (สีทอง เลื่อนลงไปที่เนื้อหา) และ "วิดีโอ" รูปด้านขวาคือปกหนังสือ 2 เล่มล่าสุดของหมวดที่เลือก ตั้งเป็นเล่ม แถบล่างของหัวเพจเป็นเส้นทาง (หน้าแรก › …) บนมือถือไม่มีรูป และปุ่มเต็มความกว้าง',2:'แท็บหมวดสิ่งพิมพ์',3:'เลือกปีที่พิมพ์ (พ.ศ.) หรือค้นหาชื่อหนังสือ ผู้เขียน',4:'จำนวนผลลัพธ์',5:'หนังสือแสดงปกเต็มเล่ม ปกจากหน้าแรกของ PDF (85 เล่มมีฉบับเต็ม)',6:'สื่อที่ไม่ใช่หนังสือ (สัมมนา เว็บไซต์ เกม) แสดงเป็นการ์ด',7:'แบ่งหน้า'}],
+['radio','site','รายการวิทยุ','/radio.html','ทุกคน','REQ-MENU-04','รายการวิทยุของโครงการศึกษานโยบายสาธารณะ 60 ตอน',
+ [[[12,150,'phero','หัวหน้าเพจ: ป้าย · ชื่อหน้า · คำนำ · ปุ่ม · รูป · เส้นทาง',1,1]],[[12,50,'filter','ตัวกรอง: ปี · ค้นหา',2]],[[12,30,'txt','จำนวนผลลัพธ์',3,1]],[[12,300,'list','รายการตอน',4,5]],[[12,44,'pager','เลขหน้า',5]]],
+ {1:'หัวหน้าเพจแบบเดียวกับสไลด์หน้าแรก: ป้ายสีทอง ชื่อหน้าตัวใหญ่ (Kanit) คำนำ ชื่อหน้า "รายการวิทยุ" ปุ่ม "ดูรายการวิทยุ" (สีทอง เลื่อนลงไปที่เนื้อหา) และ "สิ่งพิมพ์" รูปด้านขวามาจากตอนล่าสุด แถบล่างของหัวเพจเป็นเส้นทาง (หน้าแรก › …) บนมือถือไม่มีรูป และปุ่มเต็มความกว้าง',2:'เลือกปีหรือค้นหาชื่อตอน',3:'จำนวนตอน',4:'แต่ละตอน: รูป ชื่อตอน วันที่ออกอากาศ ผู้ร่วมรายการ กดเพื่ออ่านรายละเอียด (หัวข้อ : ข้อมูล)',5:'แบ่งหน้า'}],
+['activities','site','กิจกรรม','/activities.html','ทุกคน','REQ-MENU-01','กิจกรรมของสถาบัน 155 เรื่อง เรียงตามวันที่',
+ [[[12,150,'phero','หัวหน้าเพจ: ป้าย · ชื่อหน้า · คำนำ · ปุ่ม · รูป · เส้นทาง',1,1]],[[12,50,'filter','ตัวกรอง: ปี · ค้นหา',2]],[[12,30,'txt','จำนวนผลลัพธ์',3,1]],[[12,320,'list','รายการกิจกรรม (กล่องวันที่)',4,5]],[[12,44,'pager','เลขหน้า',5]]],
+ {1:'หัวหน้าเพจแบบเดียวกับสไลด์หน้าแรก: ป้ายสีทอง ชื่อหน้าตัวใหญ่ (Kanit) คำนำ ชื่อหน้า "กิจกรรม" ปุ่ม "ดูกิจกรรม" (สีทอง เลื่อนลงไปที่เนื้อหา) และ "เกี่ยวกับ IPPS" รูปด้านขวาคือภาพกิจกรรมล่าสุด 2 ภาพ แถบล่างของหัวเพจเป็นเส้นทาง (หน้าแรก › …) บนมือถือไม่มีรูป และปุ่มเต็มความกว้าง',2:'เลือกปีหรือค้นหา',3:'จำนวนกิจกรรม',4:'แต่ละแถว: กล่องวันที่สีน้ำเงิน (วัน เดือน ปี) ชื่อกิจกรรม และเรื่องย่อ กดเพื่ออ่าน',5:'แบ่งหน้า 12 หน้า'}],
+['lastyear','site','IPPS in last year','/ipps-last-year.html','ทุกคน','REQ-MENU-01','ผลงานของสถาบันแต่ละปี 10 ปี เป็นเส้นเวลา',
+ [[[12,150,'phero','หัวหน้าเพจ: ป้าย · ชื่อหน้า · คำนำ · ปุ่ม · รูป · เส้นทาง',1,1]],[[12,60,'txt','คำนำ',2,2]],[[1,330,'txt','',0,1,'hm'],[11,330,'list','เส้นเวลา: การ์ดรายปี',3,4]],[[12,100,'cards','ทางเข้าหมวดอื่นในกลุ่มเกี่ยวกับ IPPS',4,3]]],
+ {1:'หัวหน้าเพจแบบเดียวกับสไลด์หน้าแรก: ป้ายสีทอง ชื่อหน้าตัวใหญ่ (Kanit) คำนำ ชื่อหน้า "IPPS in last year" ปุ่ม "อ่านสรุปผลงาน" (สีทอง เลื่อนลงไปที่เนื้อหา) และ "กิจกรรม" รูปกิจกรรมของสถาบัน 2 รูป (แต่ละหน้าได้คู่ไม่ซ้ำกัน) เอียงในกรอบขาว รูปแรกเบลอเป็นพื้นหลัง แถบล่างของหัวเพจเป็นเส้นทาง (หน้าแรก › …) บนมือถือไม่มีรูป และปุ่มเต็มความกว้าง',2:'คำอธิบายสั้น',3:'เส้นเวลาแนวตั้ง แต่ละปีมีป้ายปี (ค.ศ. และ พ.ศ.) รูป สรุปผลงานภาษาอังกฤษ และปุ่มอ่านต่อ',4:'ทางเข้าเกี่ยวกับสถาบัน เว็บไซต์แนะนำ และกิจกรรม'}],
+['links','site','เว็บไซต์แนะนำ','/links.html','ทุกคน','REQ-MENU-01','เว็บไซต์ของหน่วยงานที่เกี่ยวข้อง 17 แห่ง',
+ [[[12,150,'phero','หัวหน้าเพจ: ป้าย · ชื่อหน้า · คำนำ · ปุ่ม · รูป · เส้นทาง',1,1]],[[4,80,'list','การ์ดเว็บไซต์',2,1],[4,80,'list','การ์ดเว็บไซต์',2,1],[4,80,'list','การ์ดเว็บไซต์',2,1]],[[4,80,'list','',0,1],[4,80,'list','',0,1],[4,80,'list','',0,1]],[[12,100,'cards','ทางเข้าหมวดอื่นในกลุ่มเกี่ยวกับ IPPS',3,3]]],
+ {1:'หัวหน้าเพจแบบเดียวกับสไลด์หน้าแรก: ป้ายสีทอง ชื่อหน้าตัวใหญ่ (Kanit) คำนำ ชื่อหน้า "เว็บไซต์แนะนำ" ปุ่ม "ดูเว็บไซต์แนะนำ" (สีทอง เลื่อนลงไปที่เนื้อหา) และ "ติดต่อเรา" รูปกิจกรรมของสถาบัน 2 รูป (แต่ละหน้าได้คู่ไม่ซ้ำกัน) เอียงในกรอบขาว รูปแรกเบลอเป็นพื้นหลัง แถบล่างของหัวเพจเป็นเส้นทาง (หน้าแรก › …) บนมือถือไม่มีรูป และปุ่มเต็มความกว้าง',2:'การ์ดเว็บไซต์: อักษรย่อ ชื่อหน่วยงาน โดเมน และไอคอนเปิดหน้าต่างใหม่ เปิดเว็บไซต์ภายนอกในแท็บใหม่ แก้รายการได้จากข้อมูล links',3:'ทางเข้าหน้าอื่นในกลุ่มเกี่ยวกับ IPPS'}],
+['archive','site','จดหมายข่าวฉบับย้อนหลัง','/newsletter-archive.html','ทุกคน','REQ-MENU-02','รวมจดหมายข่าว 223 ฉบับ แยกตามปี และฉบับที่อ่านเป็น e-Book ได้',
+ [[[12,150,'phero','หัวหน้าเพจ: ป้าย · ชื่อหน้า · คำนำ · ปุ่ม · รูป · เส้นทาง',1,2]],[[12,140,'shelf','อ่านแบบ e-Book (23 ฉบับ)',2,10]],[[12,50,'tabs','ปุ่มเลือกปี',3,8]],[[12,240,'table','ตารางฉบับรายเดือน',4,6]]],
+ {1:'หัวหน้าเพจแบบเดียวกับสไลด์หน้าแรก: ป้ายสีทอง ชื่อหน้าตัวใหญ่ (Kanit) คำนำ ชื่อหน้า "ฉบับย้อนหลัง" ปุ่ม "ดูทุกฉบับ" (สีทอง เลื่อนลงไปที่เนื้อหา) และ "จดหมายข่าว" รูปด้านขวาคือปกฉบับล่าสุดและฉบับเมื่อปีก่อน ตั้งเป็นเล่ม แถบล่างของหัวเพจเป็นเส้นทาง (หน้าแรก › …) บนมือถือไม่มีรูป และปุ่มเต็มความกว้าง',2:'ชั้นปกจดหมายข่าวที่มี PDF กดเพื่ออ่านแบบพลิกหน้า (ถ้าไฟล์ตั้งเป็นเฉพาะสมาชิก ต้องเข้าสู่ระบบก่อน)',3:'ปุ่มเลือกปี พ.ศ. 2545 ถึงปีล่าสุด',4:'ตารางทุกฉบับของปีที่เลือก: ปก ฉบับเดือน จำนวนเรื่อง ปุ่มอ่าน กดชื่อฉบับเพื่อเปิดหน้ารายฉบับ'}],
+['issue','site','จดหมายข่าวรายฉบับ','/issue.html?id=…','ทุกคน','REQ-MENU-02','หน้าเดียวของฉบับหนึ่ง: ปก ข้อมูลฉบับ และทุกเรื่องในฉบับนั้น',
+ [[[12,150,'phero','หัวหน้าเพจ: ป้าย · ชื่อหน้า · คำนำ · ปุ่ม · รูป · เส้นทาง',1,2]],[[4,200,'img','ปกฉบับ',2],[8,200,'txt','ข้อมูลฉบับ + ปุ่มอ่าน e-Book / ดาวน์โหลด',3,5]],[[12,230,'list','เรื่องในฉบับนี้',4,5]],[[12,110,'txt','กล่องข่าวประชาสัมพันธ์ / รัฐธรรมนูญในฝัน (บางฉบับ)',5,4]],[[12,60,'btns','ฉบับก่อนหน้า / ถัดไป',6,2]]],
+ {1:'หัวหน้าเพจแบบเดียวกับสไลด์หน้าแรก: ป้ายสีทอง ชื่อหน้าตัวใหญ่ (Kanit) คำนำ ป้ายชื่อจดหมายข่าว ชื่อฉบับ เช่น "ฉบับเดือนธันวาคม 2563" ปุ่ม "อ่านฉบับนี้" (สีทอง เลื่อนลงไปที่เนื้อหา) และ "ฉบับย้อนหลัง" รูปด้านขวาคือปกของฉบับนี้ ตั้งเป็นเล่ม แถบล่างของหัวเพจเป็นเส้นทาง (หน้าแรก › …) บนมือถือไม่มีรูป และปุ่มเต็มความกว้าง',2:'ปก: ปกเดิม หน้าแรกของ PDF หรือหน้าแรกบนเว็บเดิม (ครบ 223 ฉบับ)',3:'ปีที่ ฉบับที่ วันที่ และปุ่มอ่าน e-Book / ดาวน์โหลด (ตรวจสิทธิ์ไฟล์)',4:'ทุกเรื่องในฉบับ รูปเล็กคือหน้าที่ลงเรื่องนั้นใน PDF',5:'ฉบับปี 2550–2551 บางฉบับมีกล่อง "ข่าวประชาสัมพันธ์" หรือ "รัฐธรรมนูญในฝัน" ครบตามเว็บเดิม: หัวข้อ รายการ และตารางกำหนดการสัมมนา',6:'ไปฉบับก่อนหน้าหรือถัดไป'}],
+['article','site','หน้าอ่านเรื่อง (บทความ)','/content.html?id=…','ทุกคน','REQ-MENU-03','อ่านเนื้อหาเต็มบนแผ่นกระดาษกลางหน้า ตัวจัดข้อความ prose.js จัดหัวข้อ ผลโพล และรูปตอนแสดงผล',
+ [[[12,150,'phero','หัวหน้าเพจ: ป้าย · ชื่อหน้า · คำนำ · ปุ่ม · รูป · เส้นทาง',1,1]],[[2,0,'img','',0,0,'hm'],[8,90,'dark','ชื่อเรื่อง วันที่ หมวด ผู้เขียน',2],[2,0,'img','',0,0,'hm']],[[2,0,'img','',0,0,'hm'],[8,36,'tabs','แถบแชร์ + คัดลอกลิงก์',3,4],[2,0,'img','',0,0,'hm']],[[2,0,'img','',0,0,'hm'],[8,90,'menu','หัวข้อในเรื่องนี้',4,4],[2,0,'img','',0,0,'hm']],[[2,0,'img','',0,0,'hm'],[8,260,'txt','เนื้อหา (กว้างไม่เกิน 720px)',5,12],[2,0,'img','',0,0,'hm']],[[2,0,'img','',0,0,'hm'],[8,50,'btns','เรื่องก่อนหน้า / ถัดไป',6,2],[2,0,'img','',0,0,'hm']],[[4,120,'list','ล่าสุดในหมวดนี้',7,3],[4,120,'menu','หมวดบทความ',8,5],[4,120,'dark','สมัครสมาชิกฟรี',9]],[[12,150,'fit','เรื่องที่เกี่ยวข้อง',10,5]]],
+ {1:'หัวหน้าเพจแบบเดียวกับสไลด์หน้าแรก: ป้ายสีทอง ชื่อหน้าตัวใหญ่ (Kanit) คำนำ ป้ายหมวดของเรื่อง ชื่อส่วนของเว็บ (เช่น "บทความ") ปุ่ม "อ่านเรื่องนี้" (สีทอง เลื่อนลงไปที่เนื้อหา) และ "ทั้งหมดในส่วนนั้น" รูปด้านขวาคือรูปของเรื่อง ถ้าเรื่องไม่มีรูปใช้รูปกิจกรรมของสถาบัน 2 รูป (แต่ละหน้าได้คู่ไม่ซ้ำกัน) เอียงในกรอบขาว รูปแรกเบลอเป็นพื้นหลัง แถบสีบางด้านบนบอกว่าอ่านถึงไหน แถบล่างของหัวเพจเป็นเส้นทาง (หน้าแรก › …) บนมือถือไม่มีรูป และปุ่มเต็มความกว้าง',2:'ชื่อเรื่อง วันที่ หมวด ผู้เขียน อยู่กึ่งกลาง ใช้ฟอนต์ Kanit',3:'ปุ่มแชร์ Facebook / X / LINE และคัดลอกลิงก์',4:'หัวข้อในเรื่องนี้ กดแล้วเลื่อนไปที่หัวข้อ บนมือถือถ้ามีเกิน 7 หัวข้อจะพับไว้',5:'แผ่นกระดาษกลางหน้า ย่อหน้าชิดซ้าย (ภาษาไทยจัดเต็มสองข้างแล้วช่องว่างใหญ่) ผลโพลที่ครบชุดแสดงเป็นแถบเทียบ 100% หัวข้อมีปุ่มคัดลอกลิงก์ของหัวข้อ',6:'เรื่องก่อนหน้า / ถัดไปในหมวดเดียวกัน',7:'กล่องข้างย้ายมาใต้แผ่นกระดาษ กว้างเท่าแผ่น: เรื่องล่าสุดในหมวด',8:'รายการหมวดของกลุ่มนั้น',9:'ชวนสมัครสมาชิกฟรี',10:'เรื่องที่เกี่ยวข้อง จัดแถวตามรูปแบบเดียวกับหน้ารายการ'}],
+['book','site','หน้าอ่านเรื่อง (หนังสือ มีไฟล์แนบ)','/content.html?id=book…','ทุกคน / สมาชิกสำหรับไฟล์','REQ-DL-01, REQ-FILE-02','เหมือนหน้าอ่านบทความ เพิ่มกล่องเอกสารแนบสำหรับอ่าน e-Book และดาวน์โหลด',
+ [[[12,150,'phero','หัวหน้าเพจ: ป้าย · ชื่อหน้า · คำนำ · ปุ่ม · รูป · เส้นทาง',1,2]],[[3,200,'img','ปกหนังสือ',2],[9,200,'txt','ชื่อหนังสือ + รายละเอียด (ผู้เขียน ปีที่พิมพ์ จำนวนหน้า)',3,7]],[[12,120,'list','กล่องเอกสารแนบ',4,2]],[[12,180,'txt','เนื้อหา / คำนำ',5,8]],[[12,150,'fit','เรื่องที่เกี่ยวข้อง',6,5]]],
+ {1:'หัวหน้าเพจแบบเดียวกับสไลด์หน้าแรก: ป้ายสีทอง ชื่อหน้าตัวใหญ่ (Kanit) คำนำ ป้ายหมวดสิ่งพิมพ์ ชื่อส่วน "สิ่งพิมพ์" ปุ่ม "อ่านเรื่องนี้" (สีทอง เลื่อนลงไปที่เนื้อหา) และ "สิ่งพิมพ์ทั้งหมด" รูปด้านขวาคือปกหนังสือเล่มนี้ ตั้งเป็นเล่ม แถบล่างของหัวเพจเป็นเส้นทาง (หน้าแรก › …) บนมือถือไม่มีรูป และปุ่มเต็มความกว้าง',2:'ปกจากหน้าแรกของ PDF (กว้าง 640px) คมกว่าปกเดิม',3:'รายละเอียดหนังสือแบบ "หัวข้อ : ข้อมูล"',4:'เอกสารแนบ: ชื่อไฟล์ ขนาด ป้าย "เฉพาะสมาชิก" ปุ่ม "อ่าน e-Book" และ "ดาวน์โหลด" ถ้าไม่ได้เข้าสู่ระบบ ปุ่มจะเปิดหน้าต่างเข้าสู่ระบบ/สมัคร ถ้าเป็นเอกสารแนะนำ (ไม่มีฉบับเต็ม) เขียนชัดว่า "ไม่ใช่เนื้อหาทั้งเล่ม"',5:'คำบรรยายของหนังสือ',6:'หนังสือเล่มอื่นที่เกี่ยวข้อง'}],
+['flip','site','อ่าน e-Book แบบพลิกหน้า','/flipbook.html?file=…','ตามสิทธิ์ไฟล์','REQ-DL-01','ตัวอ่าน PDF เต็มจอแบบหนังสือ เปิดจากหน้าหนังสือหรือจดหมายข่าว',
+ [[[12,50,'tabs','แถบเครื่องมือ: กลับ · ดาวน์โหลด · ก่อน/ถัดไป · ซูม · ค้นหา · ภาพย่อ · เต็มจอ · เดี่ยว/คู่ · เลขหน้า',1,9]],[[9,330,'spread','พื้นที่อ่าน: สองหน้าคู่ (มือถือหน้าเดียว)',2],[3,330,'list','ค้นหา + ภาพย่อ',3,6]]],
+ {1:'แถบเครื่องมือ: กลับ ชื่อเรื่อง ดาวน์โหลด หน้าก่อน/ถัดไป ซูม ค้นหาในเล่ม ภาพย่อ เต็มจอ สลับหน้าเดี่ยว/คู่ และเลขหน้า (บน iPhone ไม่มีปุ่มเต็มจอ)',2:'พลิกหน้าด้วยการคลิกหรือลากขอบ ปัด หรือปุ่มลูกศร บนคอมแสดงสองหน้าคู่ (สลับเป็นหน้าเดี่ยวได้) จอแคบแสดงทีละหน้า ซูมได้ถึง 2.5 เท่า',3:'แผงด้านข้าง: ค้นหาข้อความในเล่ม (ได้เลขหน้าที่พบ) และภาพย่อทุกหน้า กดแล้วไปหน้านั้น ไฟล์เฉพาะสมาชิกต้องเข้าสู่ระบบก่อน'},'bare'],
+['search','site','ผลการค้นหา','/search.html?q=…','ทุกคน','REQ-SRCH','ค้นจากทุกส่วนของเว็บ กรองหมวดและปี',
+ [[[12,170,'phero','หัวหน้าเพจ: ป้าย · ชื่อหน้า · คำนำ · ปุ่ม · รูป · เส้นทาง',1,3]],[[12,50,'filter','ตัวกรอง: ส่วนของเว็บ หมวด ปี',2]],[[12,30,'txt','พบ … เรื่อง',3,1]],[[12,280,'list','ผลค้นหา',4,6]],[[12,44,'pager','เลขหน้า',5]]],
+ {1:'หัวหน้าเพจแบบเดียวกับสไลด์หน้าแรก: ป้ายสีทอง ชื่อหน้าตัวใหญ่ (Kanit) คำนำ ชื่อหน้า "ค้นหาเนื้อหา" คำนำ และช่องค้นหาใหญ่พร้อมปุ่ม "ค้นหา" (มีคำที่ค้นอยู่แล้ว) รูปกิจกรรมของสถาบัน 2 รูป (แต่ละหน้าได้คู่ไม่ซ้ำกัน) เอียงในกรอบขาว รูปแรกเบลอเป็นพื้นหลัง แถบล่างของหัวเพจเป็นเส้นทาง (หน้าแรก › …) บนมือถือไม่มีรูป และปุ่มเต็มความกว้าง',2:'กรองตามส่วนของเว็บ หมวด และปี',3:'จำนวนผลลัพธ์',4:'แต่ละผล: รูป ชื่อเรื่อง หมวด วันที่ และข้อความรอบคำที่ตรงกัน คำที่ค้นถูกไฮไลต์',5:'แบ่งหน้า'}],
+['login','site','เข้าสู่ระบบสมาชิก','/login.html','ผู้เข้าชม','REQ-AUTH-02','กล่องเข้าสู่ระบบกลางหน้า',
+ [[[12,150,'phero','หัวหน้าเพจ: ป้าย · ชื่อหน้า · คำนำ · ปุ่ม · รูป · เส้นทาง',1,1]],[[3,0,'img','',0,0,'hm'],[6,300,'form','กล่องเข้าสู่ระบบ',2,2],[3,0,'img','',0,0,'hm']],[[3,0,'img','',0,0,'hm'],[6,60,'txt','ลิงก์: ลืมรหัสผ่าน · สมัครสมาชิก',3,2],[3,0,'img','',0,0,'hm']]],
+ {1:'หัวหน้าเพจแบบเดียวกับสไลด์หน้าแรก: ป้ายสีทอง ชื่อหน้าตัวใหญ่ (Kanit) คำนำ ป้าย "สมาชิก IPPS" ชื่อหน้า "เข้าสู่ระบบสมาชิก" ปุ่ม "เข้าสู่ระบบ" (สีทอง เลื่อนลงไปที่เนื้อหา) และ "สมัครสมาชิกฟรี" รูปกิจกรรมของสถาบัน 2 รูป (แต่ละหน้าได้คู่ไม่ซ้ำกัน) เอียงในกรอบขาว รูปแรกเบลอเป็นพื้นหลัง แถบล่างของหัวเพจเป็นเส้นทาง (หน้าแรก › …) บนมือถือไม่มีรูป และปุ่มเต็มความกว้าง',2:'อีเมล รหัสผ่าน (ปุ่มแสดงรหัส) ช่อง "จดจำการเข้าสู่ระบบ" = 30 วัน ถ้าไม่ติ๊กจะออกเมื่อปิดเบราว์เซอร์ ผิดได้ 10 ครั้งต่อ 15 นาที เข้าสำเร็จแล้วกลับหน้าที่ดูอยู่',3:'ลิงก์ไปลืมรหัสผ่านและสมัครสมาชิก'}],
+['register','site','สมัครสมาชิก','/register.html','ผู้เข้าชม','REQ-AUTH-01','ฟอร์มสมัครฟรี ยืนยันตัวตนด้วยอีเมล',
+ [[[12,150,'phero','หัวหน้าเพจ: ป้าย · ชื่อหน้า · คำนำ · ปุ่ม · รูป · เส้นทาง',1,1]],[[2,0,'img','',0,0,'hm'],[8,90,'txt','ข้อความนำ: สิทธิ์ของสมาชิก',2,3],[2,0,'img','',0,0,'hm']],[[2,0,'img','',0,0,'hm'],[4,260,'form','ข้อมูลบัญชี',3,4],[4,260,'form','ข้อมูลเพิ่มเติม',4,4],[2,0,'img','',0,0,'hm']],[[2,0,'img','',0,0,'hm'],[8,70,'note','กล่องแจ้ง: ส่งอีเมลยืนยันแล้ว',5],[2,0,'img','',0,0,'hm']]],
+ {1:'หัวหน้าเพจแบบเดียวกับสไลด์หน้าแรก: ป้ายสีทอง ชื่อหน้าตัวใหญ่ (Kanit) คำนำ ชื่อหน้า "สมัครสมาชิก" ปุ่ม "กรอกใบสมัคร" (สีทอง เลื่อนลงไปที่เนื้อหา) และ "เป็นสมาชิกแล้ว เข้าสู่ระบบ" รูปกิจกรรมของสถาบัน 2 รูป (แต่ละหน้าได้คู่ไม่ซ้ำกัน) เอียงในกรอบขาว รูปแรกเบลอเป็นพื้นหลัง แถบล่างของหัวเพจเป็นเส้นทาง (หน้าแรก › …) บนมือถือไม่มีรูป และปุ่มเต็มความกว้าง',2:'บอกว่าสมาชิกได้อะไร: ดาวน์โหลดและอ่าน e-Book ไฟล์เฉพาะสมาชิก',3:'ชื่อ นามสกุล อีเมล รหัสผ่าน + ยืนยัน (แถบบอกความแข็งแรงรหัส ตรวจกับเซิร์ฟเวอร์)',4:'หน่วยงาน อาชีพ โทรศัพท์ จังหวัด และติ๊ก "รับข่าวสารทางอีเมล" (ช่องข้อมูลรอลูกค้ายืนยัน)',5:'หลังกดสมัคร: แจ้งให้เปิดอีเมล ลิงก์ใช้ได้ 24 ชั่วโมงครั้งเดียว มีปุ่มส่งอีเมลอีกครั้ง'}],
+['forgot','site','ลืมรหัสผ่าน','/forgot-password.html','ผู้เข้าชม','REQ-AUTH-02','ขอลิงก์ตั้งรหัสผ่านใหม่ทางอีเมล',
+ [[[12,150,'phero','หัวหน้าเพจ: ป้าย · ชื่อหน้า · คำนำ · ปุ่ม · รูป · เส้นทาง',1,1]],[[3,0,'img','',0,0,'hm'],[6,200,'form','กรอกอีเมล',2,1],[3,0,'img','',0,0,'hm']],[[3,0,'img','',0,0,'hm'],[6,70,'note','กล่องแจ้งผล',3],[3,0,'img','',0,0,'hm']],[[3,0,'img','',0,0,'hm'],[6,200,'form','ตั้งรหัสผ่านใหม่ (เปิดจากลิงก์ในอีเมล)',4,2],[3,0,'img','',0,0,'hm']]],
+ {1:'หัวหน้าเพจแบบเดียวกับสไลด์หน้าแรก: ป้ายสีทอง ชื่อหน้าตัวใหญ่ (Kanit) คำนำ ชื่อหน้า "ลืมรหัสผ่าน" ปุ่ม "ตั้งรหัสผ่านใหม่" (สีทอง เลื่อนลงไปที่เนื้อหา) และ "เข้าสู่ระบบ" รูปกิจกรรมของสถาบัน 2 รูป (แต่ละหน้าได้คู่ไม่ซ้ำกัน) เอียงในกรอบขาว รูปแรกเบลอเป็นพื้นหลัง แถบล่างของหัวเพจเป็นเส้นทาง (หน้าแรก › …) บนมือถือไม่มีรูป และปุ่มเต็มความกว้าง',2:'กรอกอีเมลที่ใช้สมัคร',3:'ตอบข้อความเดียวกันเสมอ ไม่ว่าอีเมลนั้นมีบัญชีหรือไม่ (กันการเดาอีเมล)',4:'หน้าเดียวกันเมื่อเปิดจากลิงก์ (ใช้ได้ 1 ชั่วโมง): ตั้งรหัสใหม่ แล้วทุกอุปกรณ์ออกจากระบบ'}],
+['profile','site','ข้อมูลสมาชิก (โปรไฟล์)','/profile.html','สมาชิก','REQ-AUTH-03','ข้อมูลส่วนตัว เปลี่ยนรหัสผ่าน และประวัติดาวน์โหลด',
+ [[[12,150,'phero','หัวหน้าเพจ: ป้าย · ชื่อหน้า · คำนำ · ปุ่ม · รูป · เส้นทาง',1,1]],[[3,260,'menu','เมนูสมาชิก',2,4],[9,260,'form','ข้อมูลส่วนตัว',3,5]],[[3,0,'img','',0,0,'hm'],[9,180,'table','ประวัติดาวน์โหลด',4,4]]],
+ {1:'หัวหน้าเพจแบบเดียวกับสไลด์หน้าแรก: ป้ายสีทอง ชื่อหน้าตัวใหญ่ (Kanit) คำนำ ชื่อหน้าทักทายด้วยชื่อสมาชิก ปุ่ม "ดูข้อมูลของฉัน" (สีทอง เลื่อนลงไปที่เนื้อหา) และ "สิ่งพิมพ์" รูปกิจกรรมของสถาบัน 2 รูป (แต่ละหน้าได้คู่ไม่ซ้ำกัน) เอียงในกรอบขาว รูปแรกเบลอเป็นพื้นหลัง แถบล่างของหัวเพจเป็นเส้นทาง (หน้าแรก › …) บนมือถือไม่มีรูป และปุ่มเต็มความกว้าง',2:'เมนู: ข้อมูลส่วนตัว เปลี่ยนรหัสผ่าน ประวัติดาวน์โหลด ออกจากระบบ',3:'แก้ชื่อ หน่วยงาน อาชีพ โทรศัพท์ จังหวัด การรับข่าวสาร (อีเมลแก้ไม่ได้)',4:'ทุกไฟล์ที่ดาวน์โหลดหรืออ่าน: วันที่ ชื่อเรื่อง กดเพื่อเปิดอีกครั้ง เปลี่ยนรหัสผ่านแล้วอุปกรณ์อื่นออกจากระบบ'}],
+['contact','site','ติดต่อเรา','/contact.html','ทุกคน','REQ-CONT-01','ที่อยู่ แผนที่ และฟอร์มส่งข้อความถึงสถาบัน',
+ [[[12,150,'phero','หัวหน้าเพจ: ป้าย · ชื่อหน้า · คำนำ · ปุ่ม · รูป · เส้นทาง',1,1]],[[4,200,'list','การ์ดติดต่อ',2,3],[8,200,'map','แผนที่',3]],[[12,280,'form','ฟอร์มส่งข้อความ',4,5]]],
+ {1:'หัวหน้าเพจแบบเดียวกับสไลด์หน้าแรก: ป้ายสีทอง ชื่อหน้าตัวใหญ่ (Kanit) คำนำ ชื่อหน้า "ติดต่อเรา" คำนำคือที่อยู่สถาบัน ปุ่ม "ส่งข้อความถึงเรา" (สีทอง เลื่อนลงไปที่เนื้อหา) และ "ประเมินความพึงพอใจ" รูปกิจกรรมของสถาบัน 2 รูป (แต่ละหน้าได้คู่ไม่ซ้ำกัน) เอียงในกรอบขาว รูปแรกเบลอเป็นพื้นหลัง แถบล่างของหัวเพจเป็นเส้นทาง (หน้าแรก › …) บนมือถือไม่มีรูป และปุ่มเต็มความกว้าง',2:'ที่อยู่ โทรศัพท์ อีเมล เวลาทำการ',3:'แผนที่ตั้งสถาบัน',4:'ชื่อ อีเมล โทรศัพท์ เรื่อง ข้อความ มีช่องซ่อนกันโปรแกรมส่งขยะ จำกัดจำนวนครั้ง และ reCAPTCHA เมื่อใส่คีย์ ส่งแล้วเข้ากล่องข้อความหลังบ้าน'}],
+['survey','site','แบบประเมินความพึงพอใจ','/survey.html','ทุกคน','REQ-ADM-01','ให้คะแนนเว็บไซต์ 1–5 ทีละด้าน',
+ [[[12,150,'phero','หัวหน้าเพจ: ป้าย · ชื่อหน้า · คำนำ · ปุ่ม · รูป · เส้นทาง',1,1]],[[12,300,'form','คำถามให้คะแนน 1–5',2,5]],[[12,100,'txt','ข้อเสนอแนะ + ปุ่มส่ง',3,3]]],
+ {1:'หัวหน้าเพจแบบเดียวกับสไลด์หน้าแรก: ป้ายสีทอง ชื่อหน้าตัวใหญ่ (Kanit) คำนำ ชื่อหน้า "ประเมินความพึงพอใจ" เปิดได้จากปุ่มลอยทุกหน้า ปุ่ม "เริ่มทำแบบประเมิน" (สีทอง เลื่อนลงไปที่เนื้อหา) และ "ติดต่อเรา" รูปกิจกรรมของสถาบัน 2 รูป (แต่ละหน้าได้คู่ไม่ซ้ำกัน) เอียงในกรอบขาว รูปแรกเบลอเป็นพื้นหลัง แถบล่างของหัวเพจเป็นเส้นทาง (หน้าแรก › …) บนมือถือไม่มีรูป และปุ่มเต็มความกว้าง',2:'คำถามแต่ละด้าน เช่น ความสะดวกในการค้นหาข้อมูล เลือกคะแนน 1–5',3:'ช่องข้อเสนอแนะ ส่งแล้วไปที่กล่องข้อความหลังบ้าน แท็บแบบประเมิน (มีคะแนนเฉลี่ย)'}],
+['about','site','เกี่ยวกับสถาบัน','/about.html','ทุกคน','REQ-MENU-01','ประวัติและพันธกิจของสถาบัน บนแผ่นกระดาษกลางหน้า',
+ [[[12,150,'phero','หัวหน้าเพจ: ป้าย · ชื่อหน้า · คำนำ · ปุ่ม · รูป · เส้นทาง',1,1]],[[2,0,'img','',0,0,'hm'],[8,280,'txt','เนื้อหาเกี่ยวกับสถาบัน',2,12],[2,0,'img','',0,0,'hm']],[[12,120,'cards','ทางเข้าหมวด: IPPS in last year · เว็บไซต์แนะนำ · กิจกรรม',3,3]],[[12,90,'list','กล่องลิงก์แนะนำ',4,2]]],
+ {1:'หัวหน้าเพจแบบเดียวกับสไลด์หน้าแรก: ป้ายสีทอง ชื่อหน้าตัวใหญ่ (Kanit) คำนำ ชื่อหน้า "สถาบันนโยบายศึกษา" ปุ่ม "อ่านเกี่ยวกับสถาบัน" (สีทอง เลื่อนลงไปที่เนื้อหา) และ "สมัครสมาชิก" รูปกิจกรรมของสถาบัน 2 รูป (แต่ละหน้าได้คู่ไม่ซ้ำกัน) เอียงในกรอบขาว รูปแรกเบลอเป็นพื้นหลัง แถบล่างของหัวเพจเป็นเส้นทาง (หน้าแรก › …) บนมือถือไม่มีรูป และปุ่มเต็มความกว้าง',2:'ข้อความแก้ได้ที่หลังบ้าน เมนู "หน้าเกี่ยวกับเรา" (ภาษาไทยและอังกฤษ)',3:'ทางเข้าหน้าอื่นในกลุ่มเกี่ยวกับ IPPS',4:'ลิงก์แนะนำ'}],
+['videos','site','วิดีโอ','/videos.html','ทุกคน','REQ-CMS-02','วิดีโอเพื่อการศึกษาจาก YouTube หรือไฟล์ MP4 ของสถาบัน',
+ [[[12,150,'phero','หัวหน้าเพจ: ป้าย · ชื่อหน้า · คำนำ · ปุ่ม · รูป · เส้นทาง',1,4]],[[6,200,'play','การ์ดวิดีโอ 16:9',2],[6,200,'play','การ์ดวิดีโอ 16:9',2]],[[12,60,'note','หน้าต่างเล่นวิดีโอ + "ดูบน YouTube"',3]]],
+ {1:'หัวหน้าเพจแบบเดียวกับสไลด์หน้าแรก: ป้ายสีทอง ชื่อหน้าตัวใหญ่ (Kanit) คำนำ ชื่อหน้า "วิดีโอเพื่อการศึกษา" ปุ่ม "ชมวิดีโอ" (สีทอง เลื่อนลงไปที่เนื้อหา) และ "สิ่งพิมพ์" รูปด้านขวาคือภาพของวิดีโอล่าสุด (16:9) แถบล่างของหัวเพจเป็นเส้นทาง (หน้าแรก › …) บนมือถือไม่มีรูป และปุ่มเต็มความกว้าง',2:'การ์ดวิดีโอ กดทั้งใบเพื่อเล่น ชื่อและวันที่อยู่นอกรูป',3:'เล่นในหน้าต่างลอย มีลิงก์ "ดูบน YouTube" เสมอ ถ้าตัวเล่นไม่ตอบใน 8 วินาทีจะขึ้นคำแนะนำ (ไฟล์ MP4 ที่อัปโหลดเองเล่นได้ทุกเบราว์เซอร์)'}],
+['english','site','ภาษาอังกฤษ (English)','/english.html','ทุกคน','REQ-MENU (EN)','หน้า About IPPS และหมวดภาษาอังกฤษ 4 หมวด',
+ [[[12,150,'phero','หัวหน้าเพจ: ป้าย · ชื่อหน้า · คำนำ · ปุ่ม · รูป · เส้นทาง',1,1]],[[2,0,'img','',0,0,'hm'],[8,180,'txt','About IPPS',2,8],[2,0,'img','',0,0,'hm']],[[12,50,'tabs','Publications · Educational Media · Democracy Monitoring · Radio',3,4]],[[12,220,'fit','การ์ดเรื่อง',4,7]]],
+ {1:'หัวหน้าเพจแบบเดียวกับสไลด์หน้าแรก: ป้ายสีทอง ชื่อหน้าตัวใหญ่ (Kanit) คำนำ หัวเพจภาษาอังกฤษ "Institute of Public Policy Studies" ปุ่ม "Browse" และ "ภาษาไทย" รูปกิจกรรมของสถาบัน 2 รูป (แต่ละหน้าได้คู่ไม่ซ้ำกัน) เอียงในกรอบขาว รูปแรกเบลอเป็นพื้นหลัง แถบล่างของหัวเพจเป็นเส้นทาง (หน้าแรก › …) บนมือถือไม่มีรูป และปุ่มเต็มความกว้าง',2:'About IPPS บนแผ่นกระดาษ แก้ได้ในหลังบ้าน',3:'แท็บหมวดภาษาอังกฤษ: 32 / 6 / 223 / 56 เรื่อง',4:'การ์ดเรื่องแบบเดียวกับหน้ารายการ'}],
+['sitemap','site','ผังเว็บไซต์','/sitemap.html','ทุกคน','REQ-MENU','ทุกหน้าของเว็บเป็นต้นไม้ตามเมนู',
+ [[[12,150,'phero','หัวหน้าเพจ: ป้าย · ชื่อหน้า · คำนำ · ปุ่ม · รูป · เส้นทาง',1,1]],[[3,220,'menu','หน้าแรก / เกี่ยวกับ',2,6],[3,220,'menu','จดหมายข่าว / บทความ',2,7],[3,220,'menu','สิ่งพิมพ์',2,6],[3,220,'menu','English / สมาชิก / ติดต่อ',2,6]]],
+ {1:'หัวหน้าเพจแบบเดียวกับสไลด์หน้าแรก: ป้ายสีทอง ชื่อหน้าตัวใหญ่ (Kanit) คำนำ ชื่อหน้า "ผังเว็บไซต์" ปุ่ม "ดูผังเว็บไซต์" (สีทอง เลื่อนลงไปที่เนื้อหา) และ "ค้นหา" รูปกิจกรรมของสถาบัน 2 รูป (แต่ละหน้าได้คู่ไม่ซ้ำกัน) เอียงในกรอบขาว รูปแรกเบลอเป็นพื้นหลัง แถบล่างของหัวเพจเป็นเส้นทาง (หน้าแรก › …) บนมือถือไม่มีรูป และปุ่มเต็มความกว้าง',2:'ลิงก์ทุกหน้าและทุกหมวด เรียงตามเมนูหลัก'}],
+['p404','site','หน้าไม่พบ (404)','(ที่อยู่ที่ไม่มีอยู่จริง)','ทุกคน','–','บอกว่าไม่พบหน้า และพาไปต่อ',
+ [[[12,150,'phero','หัวหน้าเพจ: ป้าย · ชื่อหน้า · คำนำ · ปุ่ม · รูป · เส้นทาง',1,1]],[[3,0,'img','',0,0,'hm'],[6,170,'txt','ข้อความ + ช่องค้นหา',2,3],[3,0,'img','',0,0,'hm']],[[3,0,'img','',0,0,'hm'],[6,60,'btns','ไปหน้าแรก / ผังเว็บไซต์',3,2],[3,0,'img','',0,0,'hm']]],
+ {1:'หัวหน้าเพจแบบเดียวกับสไลด์หน้าแรก: ป้ายสีทอง ชื่อหน้าตัวใหญ่ (Kanit) คำนำ ชื่อหน้า "ไม่พบหน้าที่ต้องการ" ปุ่ม "กลับหน้าแรก" (สีทอง) และ "ค้นหา" รูปกิจกรรมของสถาบัน 2 รูป (แต่ละหน้าได้คู่ไม่ซ้ำกัน) เอียงในกรอบขาว รูปแรกเบลอเป็นพื้นหลัง แถบล่างของหัวเพจเป็นเส้นทาง (หน้าแรก › …) บนมือถือไม่มีรูป และปุ่มเต็มความกว้าง',2:'อธิบายสั้น ๆ และช่องค้นหา',3:'ปุ่มกลับหน้าแรกและผังเว็บไซต์ ลิงก์เดิมที่ใช้ชื่อโฟลเดอร์จะถูกพาไปที่อยู่สั้นให้เอง (301) ก่อนถึงหน้านี้'}],
+
+['a-setup','admin','ตั้งค่าผู้ดูแลคนแรก','/admin/setup.html','คนที่เข้าเครื่องเซิร์ฟเวอร์ได้','REQ-ADM-02','ขึ้นเฉพาะตอนยังไม่มีผู้ดูแลระบบ ใช้รหัสตั้งค่าจากเซิร์ฟเวอร์',
+ [[[3,0,'img','',0,0,'hm'],[6,330,'form','สร้างบัญชีผู้ดูแลระบบสูงสุด',1,5],[3,0,'img','',0,0,'hm']]],
+ {1:'รหัสตั้งค่า (เช่น ABCD-EF23 จากหน้าต่างที่รันโปรแกรม หรือไฟล์ server/data/setup-code.txt) ชื่อ นามสกุล อีเมล รหัสผ่าน รหัสใช้ได้ครั้งเดียว ไฟล์ถูกลบเอง และเปลี่ยนใหม่ทุกครั้งที่เปิดโปรแกรมขณะยังไม่มีผู้ดูแล'},'bare'],
+['a-login','admin','เข้าสู่ระบบหลังบ้าน','/admin/login.html','เจ้าหน้าที่','REQ-ADM-02','เข้าสู่ระบบด้วยบัญชีเจ้าหน้าที่ (คนละส่วนกับสมาชิก)',
+ [[[3,0,'img','',0,0,'hm'],[6,240,'form','อีเมล + รหัสผ่าน',1,2],[3,0,'img','',0,0,'hm']]],
+ {1:'บัญชี role editor หรือ admin เท่านั้น สมาชิกเข้าไม่ได้ ผิดได้ 10 ครั้งต่อ 15 นาที บัญชีที่ถูกระงับเข้าไม่ได้'},'bare'],
+['a-home','admin','ภาพรวม','/admin/','editor, admin','–','หน้าแรกของหลังบ้าน: ตัวเลขรวมและงานล่าสุด',
+ [[[12,90,'stats','กล่องตัวเลข',1,4]],[[7,220,'table','จำนวนเรื่องแยกตามส่วนของเว็บ',2,6],[5,220,'list','แก้ไขล่าสุด',3,5]]],
+ {1:'เรื่องที่เผยแพร่ ฉบับร่าง ไฟล์ดาวน์โหลด ข้อความใหม่',2:'จำนวนเรื่องในแต่ละส่วน (จดหมายข่าว บทความ สิ่งพิมพ์ ฯลฯ) กดเพื่อเปิดรายการ',3:'เรื่องที่เพิ่งแก้ ใครแก้ เมื่อไร กดเพื่อแก้ต่อ'}],
+['a-reports','admin','รายงาน','/admin/reports.html','admin','REQ-RPT-01, 02','ตัวเลขการใช้งานตามช่วงเวลา และส่งออก Excel / CSV',
+ [[[12,50,'tabs','ช่วงเวลา: 7 วัน · 30 วัน · 90 วัน · 12 เดือน · ทั้งหมด · กำหนดเอง',1,6]],[[12,90,'stats','สมาชิกทั้งหมด · สมาชิกใหม่ · ดาวน์โหลด (เทียบช่วงก่อน)',2,3]],[[6,180,'chart','กราฟดาวน์โหลด',3],[6,180,'chart','กราฟสมาชิกใหม่',3]],[[6,200,'table','เอกสารยอดนิยม 10 อันดับ',4,6],[6,200,'list','ตามประเภทไฟล์ · สมาชิกตามอาชีพ',5,4]],[[6,120,'stats','ข้อความและคะแนนแบบประเมิน',6,3],[6,120,'btns','ส่งออกรายงาน (Excel / CSV)',7,3]]],
+ {1:'เลือกช่วงสำเร็จรูปหรือกำหนดวันเอง นับวันตามเวลาประเทศไทย',2:'ตัวเลขหลักพร้อมการเปลี่ยนแปลงเทียบช่วงก่อนหน้า',3:'กราฟรายวันหรือรายเดือนตามความยาวช่วง ชี้หรือกดลูกศรเพื่ออ่านค่า และดูเป็นตารางได้',4:'เอกสารที่ถูกดาวน์โหลดมากที่สุด',5:'ดาวน์โหลดตามประเภทไฟล์ และสมาชิกตามอาชีพ',6:'จำนวนข้อความติดต่อ และคะแนนเฉลี่ยแบบประเมิน',7:'Excel (.xlsx) รายงานรวมหลายแผ่น สรุปรายวัน ไฟล์ยอดนิยม ประวัติดาวน์โหลด สมาชิก ข้อความ แบบประเมิน หรือ CSV หัวตารางค้างไว้ มีตัวกรอง ภาษาไทยไม่เพี้ยน ทุกการส่งออกถูกบันทึก'}],
+['a-items','admin','เนื้อหาทั้งหมด','/admin/items.html','editor, admin','REQ-CMS-01','ค้นหาและเลือกเรื่องที่จะแก้ไข',
+ [[[9,50,'filter','ค้นหา · ส่วนของเว็บ · หมวด',1],[3,50,'btn','+ เพิ่มเนื้อหาใหม่',2]],[[12,46,'tabs','สถานะ: ทั้งหมด · เผยแพร่ · ฉบับร่าง',3,3]],[[12,280,'table','ตารางเรื่อง',4,8]],[[12,44,'pager','แบ่งหน้า',5]]],
+ {1:'ค้นจากชื่อเรื่อง กรองตามส่วนของเว็บและหมวด (เปิดจากเมนูซ้ายได้ตรงส่วน)',2:'เปิดหน้าแก้ไขแบบเรื่องใหม่',3:'แท็บสถานะ',4:'ชื่อเรื่อง หมวด สถานะ แก้ไขล่าสุด (ใคร เมื่อไร) เรียงตามแก้ไขล่าสุด กดชื่อเพื่อแก้',5:'แบ่งหน้า'}],
+['a-item','admin','แก้ไข / เพิ่มเนื้อหา','/admin/item.html?id=…','editor, admin','REQ-CMS-01, 02, REQ-FILE-01','ตัวแก้ไขเรื่องเดียว: ข้อมูล เนื้อหา รูป ไฟล์แนบ และการเผยแพร่',
+ [[[8,50,'txt','ชื่อเรื่อง',1,1],[4,180,'form','การเผยแพร่',6,1]],[[8,120,'form','หมวด · วันที่ · ผู้เขียน · เรื่องย่อ',2,3],[4,120,'img','รูปประจำเรื่อง',7]],[[8,260,'edit','ตัวแก้ไขข้อความ (Jodit)',3,10],[4,260,'sw','สวิตช์ + ประวัติการแก้ไข',8,4]],[[8,150,'list','ไฟล์แนบ',4,3],[4,150,'note','คำเตือนเมื่อมีคนอื่นบันทึกก่อน',5]]],
+ {1:'ชื่อเรื่อง (บังคับ)',2:'หมวด วันที่เผยแพร่ ผู้เขียน เรื่องย่อ',3:'ตัวแก้ไขข้อความภาษาไทย: หัวข้อ รายการ ตาราง ลิงก์ รูป วิดีโอ YouTube วางจาก Word ได้ รูปที่วางหรือลากใส่อัปโหลดตอนบันทึก',4:'แนบ PDF, DOCX, PPTX, XLSX ไม่เกิน 150 MB ลากเรียงลำดับ ตั้ง "เฉพาะสมาชิก" ได้ทีละไฟล์ (สิทธิ์เป็นของไฟล์ ไฟล์เดียวกันในหลายเรื่องเปลี่ยนพร้อมกัน)',5:'ถ้าสองคนแก้เรื่องเดียวกัน คนที่บันทึกทีหลังได้คำเตือน ไม่บันทึกทับ',6:'สถานะ ฉบับร่าง / เผยแพร่ ปุ่มบันทึกร่าง (Ctrl+S) ดูตัวอย่าง เผยแพร่ ซ่อน และลบ (เฉพาะ admin ไปถังขยะ)',7:'อัปโหลดรูปประจำเรื่อง ระบบอ่านสัดส่วนรูปเอง กรอบบนเว็บจึงพอดีรูป',8:'สวิตช์ "แก้ไขทุกหมวดพร้อมกัน" สำหรับเรื่องที่อยู่สองหมวด และประวัติการแก้ไข ย้อนกลับฉบับเก่าได้'}],
+['a-pages','admin','หน้าเกี่ยวกับเรา','/admin/pages.html','admin','REQ-CMS-01','แก้ข้อความหน้าเกี่ยวกับ IPPS ภาษาไทยและอังกฤษ',
+ [[[12,46,'tabs','เลือกหน้า: เกี่ยวกับ IPPS · About IPPS',1,2]],[[12,50,'txt','ชื่อหน้า',2,1]],[[12,280,'edit','ตัวแก้ไขข้อความ',3,10]]],
+ {1:'สลับหน้าไทย / อังกฤษ',2:'ชื่อหน้า',3:'ตัวแก้ไขเดียวกับเนื้อหา บันทึกแล้วขึ้นเว็บทันที'}],
+['a-videos','admin','วิดีโอ','/admin/videos.html','admin','REQ-CMS-02','จัดการวิดีโอบนหน้าเว็บ',
+ [[[12,60,'note','หมายเหตุ: ไฟล์ MP4 ของสถาบันเล่นได้ทุกเบราว์เซอร์',1]],[[7,260,'list','วิดีโอบนเว็บ (ลากเรียงลำดับ)',2,5],[5,260,'form','เพิ่มวิดีโอ',3,3]]],
+ {1:'คำแนะนำเรื่องชนิดไฟล์',2:'รายการวิดีโอ ลากเพื่อเรียง แก้ไข ลบ',3:'เพิ่มจากลิงก์ YouTube หรืออัปโหลด MP4 (H.264) ใส่ชื่อและวันที่'}],
+['a-files','admin','ไฟล์ให้ดาวน์โหลด','/admin/files.html','editor, admin','REQ-FILE-02','ทุกไฟล์ของเว็บ ยอดดาวน์โหลด และสิทธิ์ของแต่ละไฟล์',
+ [[[12,60,'note','หมายเหตุ: ไฟล์เฉพาะสมาชิกต้องเข้าสู่ระบบก่อนอ่าน e-Book ด้วย',1]],[[12,50,'filter','ค้นหา · ประเภท · สิทธิ์',2]],[[12,50,'btns','แถบทำหลายรายการ: ตั้งเฉพาะสมาชิก / ทุกคน',3,2]],[[12,260,'table','ตารางไฟล์',4,7]]],
+ {1:'อธิบายว่าสิทธิ์ใช้กับทั้งการดาวน์โหลดและการอ่าน e-Book',2:'ค้นหาไฟล์ กรองประเภทและสิทธิ์',3:'เลือกหลายไฟล์แล้วเปลี่ยนสิทธิ์พร้อมกัน',4:'ชื่อไฟล์ เรื่องที่ใช้ไฟล์นี้ ขนาด จำนวนดาวน์โหลด สวิตช์ เฉพาะสมาชิก / ทุกคน'}],
+['a-trash','admin','ถังขยะ','/admin/trash.html','admin','–','เรื่องที่ถูกลบ กู้คืนได้',
+ [[[12,280,'table','เรื่องที่ลบ: ชื่อ · ลบโดย · เมื่อ · ปุ่มกู้คืน',1,6]]],
+ {1:'กู้คืนแล้วเรื่องกลับมาพร้อมไฟล์แนบและสถานะเดิม'}],
+['a-members','admin','สมาชิก','/admin/members.html','admin','REQ-MEM-01','รายชื่อสมาชิก ดูข้อมูลรายคน และจัดการบัญชี',
+ [[[12,50,'filter','ค้นหา · สถานะ (รอยืนยัน / ใช้งาน / ระงับ)',1]],[[7,300,'table','รายชื่อสมาชิก',2,8],[5,300,'list','ข้อมูลสมาชิกที่เลือก',3,4]]],
+ {1:'ค้นจากชื่อ อีเมล หน่วยงาน กรองตามสถานะ',2:'ชื่อ อีเมล หน่วยงาน อาชีพ วันที่สมัคร สถานะ',3:'ข้อมูลเต็ม ประวัติดาวน์โหลด ปุ่ม ระงับ / เปิดใช้งาน ยืนยันอีเมลให้ ส่งอีเมลยืนยันอีกครั้ง ลบ (ข้อมูลส่วนตัวหายถาวร แต่ยอดดาวน์โหลดยังนับในรายงานแบบไม่มีชื่อ)'}],
+['a-messages','admin','กล่องข้อความ','/admin/messages.html','admin','REQ-ADM-01','ข้อความจากหน้าติดต่อเรา และผลแบบประเมิน',
+ [[[12,46,'tabs','ข้อความติดต่อ · แบบประเมิน',1,2]],[[5,300,'list','รายการข้อความ (ใหม่ตัวหนา)',2,6],[7,300,'txt','อ่านข้อความ + ปุ่ม ตอบทางอีเมล · จัดการแล้ว · ลบ',3,8]]],
+ {1:'สองแท็บ แท็บแบบประเมินมีคะแนนเฉลี่ยแต่ละด้าน',2:'ข้อความใหม่เด่นกว่า ตัวเลขบนเมนูบอกจำนวนข้อความใหม่',3:'เปิดอ่าน ตอบทางอีเมล ทำเครื่องหมายจัดการแล้ว ลบ'}],
+['a-users','admin','ผู้ดูแลระบบ','/admin/users.html','admin','REQ-ADM-02','บัญชีเจ้าหน้าที่และบทบาท',
+ [[[8,260,'table','บัญชีเจ้าหน้าที่',1,5],[4,260,'form','เพิ่มบัญชี',2,4]]],
+ {1:'ชื่อ อีเมล บทบาท สถานะ เข้าล่าสุด เปลี่ยนบทบาท ระงับ / เปิดใช้งาน ตั้งรหัสผ่านใหม่',2:'ชื่อ อีเมล บทบาท (ผู้แก้ไขเนื้อหา / ผู้ดูแลระบบสูงสุด) รหัสผ่านเริ่มต้น'}],
+['a-emails','admin','อีเมลจากระบบ','/admin/emails.html','admin','–','ตรวจการตั้งค่า SMTP และอีเมลที่ระบบส่ง',
+ [[[6,130,'stats','สถานะเซิร์ฟเวอร์อีเมล',1,2],[6,130,'form','ส่งอีเมลทดสอบ',2,1]],[[12,240,'table','อีเมลที่ระบบส่ง',3,6]]],
+ {1:'ตั้งค่า SMTP แล้วหรือยัง (ตั้งในค่าของเซิร์ฟเวอร์ ไม่มีช่องกรอกรหัสในหน้าเว็บ)',2:'ส่งอีเมลทดสอบ ต้องขึ้นว่า "ส่งแล้ว"',3:'ผู้รับ เรื่อง เวลา สถานะ: ส่งแล้ว / ไม่สำเร็จ / เก็บไว้ในเครื่อง (.eml)'}],
+['a-audit','admin','บันทึกการใช้งาน','/admin/audit.html','admin','–','ใครทำอะไรเมื่อไรในหลังบ้าน',
+ [[[12,50,'filter','กรอง: ผู้ใช้ · การกระทำ · ช่วงวันที่',1]],[[12,280,'table','บันทึก',2,8]]],
+ {1:'กรองตามคน การกระทำ และวัน',2:'เวลา ผู้ใช้ การกระทำ (บันทึก เผยแพร่ ลบ กู้คืน เปลี่ยนสิทธิ์ไฟล์ ส่งออกรายงาน ฯลฯ) และเรื่องที่เกี่ยวข้อง'}],
+['a-account','admin','บัญชีของฉัน','/admin/account.html','editor, admin','–','ข้อมูลบัญชีตัวเองและเปลี่ยนรหัสผ่าน',
+ [[[6,200,'list','ข้อมูลบัญชี',1,3],[6,200,'form','เปลี่ยนรหัสผ่าน',2,3]]],
+ {1:'ชื่อ อีเมล บทบาท',2:'รหัสเดิม รหัสใหม่ ยืนยัน'}],
+];
+const PG=Object.fromEntries(P.map(p=>[p[0],p]));
+const SITE_GROUPS=[['หน้าแรก',['intro','home']],['เกี่ยวกับ IPPS',['about','activities','lastyear','links']],['จดหมายข่าว บทความ สิ่งพิมพ์',['newsletter','articles','publications','radio','videos']],['จดหมายข่าว',['archive','issue']],['อ่านเรื่องและ e-Book',['article','book','flip']],['ค้นหาและอื่น ๆ',['search','sitemap','english','p404']],['สมาชิก',['login','register','forgot','profile']],['ติดต่อ',['contact','survey']]];
+const ADMIN_GROUPS=[['เข้าสู่ระบบ',['a-setup','a-login']],['สรุปข้อมูล',['a-home','a-reports']],['เนื้อหาเว็บไซต์',['a-items','a-item','a-pages','a-videos','a-files','a-trash']],['สมาชิกและข้อความ',['a-members','a-messages']],['ตั้งค่าระบบ',['a-users','a-emails','a-audit','a-account']]];
+
+let cur='home',mob=false;
+const cell=([w,h,k,t,n,c,f])=>{
+  if(!t&&!h)return `<div class="hm" style="grid-column:span ${w}"></div>`;
+  const nm=n?`<span class="nm ${/[A-Z]/.test(n)?'s':''}">${esc(n)}</span>`:'';
+  return `<div class="c k-${k} ${f||''} ${w==12&&['top','banner','nav','foot'].includes(k)?'full':''}" style="grid-column:span ${w};min-height:${h}px">${t?`<b class="tg">${nm}${esc(t)}</b>`:''}${(K[k]||K.txt)(c||undefined)}</div>`;
+};
+const rows=rs=>rs.map(r=>r.map(cell).join('')).join('');
+function drawFrame(){
+  const p=PG[cur],shell=p[9]||(p[1]=='admin'?'admin':'site');
+  let html;
+  if(p[1]=='admin'&&shell!='bare'){
+    html=`<div class="fr-adm">${cell([12,0,'side','เมนูหลังบ้าน','A'])}<div><div class="g" style="padding-bottom:0">${cell([12,40,'abar','แถบบน: '+p[2],'B'])}</div><div class="g">${rows(p[7])}</div></div></div>`;
+  }else if(shell=='bare'){
+    html=`<div class="g">${rows(p[7])}</div>`;
+  }else{
+    html=`<div class="g" style="gap:0;padding:0">${rows(SH_SITE_TOP)}</div><div class="g">${rows(p[7])}</div><div class="g" style="gap:0;padding:0">${rows(SH_SITE_FOOT)}</div>`;
+  }
+  const f=$('#frame');f.className='frame'+(mob?' m':'');f.innerHTML=html;
+  const side=f.querySelector('.k-side');if(side)side.style.minHeight='100%';
+}
+function drawNotes(){
+  const p=PG[cur],shell=p[9]||(p[1]=='admin'?'admin':'site');
+  const ns=Object.entries(p[8]).map(([n,t])=>`<li><span class="nm">${esc(n)}</span><span>${esc(t)}</span></li>`).join('');
+  const sh=shell=='bare'?null:(p[1]=='admin'?SH_ADMIN:SH_SHARED);
+  $('#notes').innerHTML=`<dl class="meta"><dt>ที่อยู่</dt><dd><code>${esc(p[3])}</code></dd><dt>ใครเข้าได้</dt><dd>${esc(p[4])}</dd><dt>ข้อกำหนด</dt><dd>${esc(p[5])}</dd></dl><p class="purpose">${esc(p[6])}</p><ol class="cn">${ns}</ol>${sh?`<details class="shared"><summary>ส่วนที่${p[1]=='admin'?'ทุกหน้าหลังบ้าน':'ทุกหน้าเว็บ'}มีเหมือนกัน (${Object.keys(sh).join(' ')})</summary><ol class="cn">${Object.entries(sh).map(([n,t])=>`<li><span class="nm s">${n}</span><span>${esc(t)}</span></li>`).join('')}</ol></details>`:''}`;
+  $('#wf-title').textContent=p[2];
+}
+function show(id,scroll){
+  if(!PG[id])return;cur=id;
+  document.querySelectorAll('#pick .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id==id));
+  drawFrame();drawNotes();
+  if(scroll)document.getElementById('wireframes').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
+const chips=(groups,a)=>groups.map(([g,ids])=>ids.map(id=>`<button type="button" class="chip ${a?'a':''}" data-id="${id}" aria-pressed="false" title="${esc(g)}">${esc(PG[id][2])}</button>`).join('')).join('');
+$('#pick').innerHTML=`<span class="lab">หน้าเว็บ (ผู้เข้าชมและสมาชิก)</span>${chips(SITE_GROUPS)}<span class="lab">ระบบหลังบ้าน (/admin/)</span>${chips(ADMIN_GROUPS,1)}`;
+$('#pick').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)show(b.dataset.id)});
+const setView=m=>{mob=m;$('#v-d').setAttribute('aria-pressed',!m);$('#v-m').setAttribute('aria-pressed',m);drawFrame()};
+$('#v-d').addEventListener('click',()=>setView(false));
+$('#v-m').addEventListener('click',()=>setView(true));
+
+/* sitemap tree */
+const TREE=[
+ ['หน้าแรก',[['หน้าเปิด','intro'],['หน้าแรก','home']]],
+ ['เกี่ยวกับ IPPS',[['เกี่ยวกับสถาบัน','about'],['IPPS in last year','lastyear'],['เว็บไซต์แนะนำ','links'],['กิจกรรม','activities']]],
+ ['จดหมายข่าว',[['จากสถาบันนโยบายศึกษา (223)','newsletter'],['ติดตามประชาธิปไตย (222)','newsletter'],['ฉบับย้อนหลัง (223 ฉบับ)','archive'],['รายฉบับ','issue']]],
+ ['บทความ',[['ปฏิรูปสังคม (15)','articles'],['ปฏิรูปการเมือง (343)','articles'],['ปุจฉา-วิสัชนา (145)','articles'],['บทความทั่วไป (84)','articles'],['หน้าอ่านเรื่อง','article']]],
+ ['สิ่งพิมพ์',[['สิ่งพิมพ์ของสถาบัน (92)','publications'],['สื่อการศึกษา (6)','publications'],['แนะนำสื่อความรู้ (125)','publications'],['วิดีโอ','videos'],['รายการวิทยุ (60)','radio'],['หน้าหนังสือ + e-Book','book']]],
+ ['อื่น ๆ',[['English','english'],['ค้นหา','search'],['ผังเว็บไซต์','sitemap'],['ติดต่อเรา','contact'],['แบบประเมิน','survey'],['สมาชิก: เข้าสู่ระบบ / สมัคร / โปรไฟล์','login'],['หน้าไม่พบ','p404']]],
+];
+$('#tree').innerHTML=TREE.map(([h,ls])=>`<div><h4>${esc(h)}</h4><ul>${ls.map(([t,id])=>`<li><button type="button" data-id="${id}">${esc(t)}</button></li>`).join('')}</ul></div>`).join('')+ADMIN_GROUPS.slice(1).map(([g,ids])=>`<div class="adm"><h4>หลังบ้าน: ${esc(g)}</h4><ul>${ids.map(id=>`<li><button type="button" data-id="${id}">${esc(PG[id][2])}</button></li>`).join('')}</ul></div>`).join('');
+$('#tree').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)show(b.dataset.id,true)});
+
+/* ---------- flows: lane u=ผู้ใช้ w=หน้าเว็บ s=เซิร์ฟเวอร์ d=ข้อมูล/อีเมล ---------- */
+const LN={u:'ผู้ใช้',w:'หน้าเว็บ',s:'เซิร์ฟเวอร์',d:'ข้อมูล / อีเมล'};
+const F=[
+['f-read','1. ผู้เข้าชมเปิดเว็บและอ่านเรื่อง','ผู้เข้าชม','เส้นทางหลักของคนทั่วไป ไม่ต้องเข้าสู่ระบบ',[
+ ['u','เปิดเว็บไซต์ครั้งแรกในรอบการเข้าชมนั้น','','intro'],
+ ['w','แสดงหน้าเปิด (Intro) แล้วผู้ใช้กด "เข้าสู่เว็บไซต์"','ครั้งต่อไปในรอบเดียวกันจะเข้าหน้าแรกตรง'],
+ ['s','ส่งหน้าแรกพร้อม header/footer ที่รวมให้แล้ว','server.mjs หาไฟล์ในโฟลเดอร์ที่มีเลขนำหน้าให้เอง ที่อยู่หน้าจึงสั้นเหมือนเดิม','home'],
+ ['s','หน้าแรกเรียก GET /api/v1/items และ /taxonomy','API ส่งเฉพาะเรื่องที่สถานะ "เผยแพร่" และไม่อยู่ในหมวดที่ตั้งซ่อน'],
+ ['d','อ่านจากตาราง items, categories, issues'],
+ ['w','วาดการ์ดและจัดแถวตามสัดส่วนรูป','รูปเห็นเต็ม ไม่ตัด ไม่ยืด รูปเล็กไม่ถูกขยายเกิน 2 เท่า'],
+ ['u','เลือกเมนู หมวด ปี หรือพิมพ์ค้นหา','','articles'],
+ ['s','GET /api/v1/items?cat=&year=&q=&page= ตอบทีละหน้า'],
+ ['u','กดการ์ดเพื่ออ่านเรื่อง','','article'],
+ ['s','GET /api/v1/items/:id ส่งเนื้อหาเต็ม ไฟล์แนบ และเรื่องที่เกี่ยวข้อง'],
+ ['w','prose.js จัดหน้า: หัวข้อในเรื่อง ผลโพล รูป ซ่อมแท็กเดิมที่ไม่ปิด','จัดตอนแสดงผลเท่านั้น ไม่แก้ข้อมูลในฐานข้อมูล'],
+ ['u','แชร์ คัดลอกลิงก์หัวข้อ หรืออ่านเรื่องที่เกี่ยวข้องต่อ'],
+],{ok:'อ่านได้ทุกเรื่องโดยไม่ต้องสมัคร',ex:'ถ้าไม่มีเซิร์ฟเวอร์ (เว็บแบบไฟล์ล้วน) หน้าเว็บอ่าน data/*.json แทนเอง'}],
+['f-reg','2. สมัครสมาชิกและยืนยันอีเมล','ผู้เข้าชม → สมาชิก','REQ-AUTH-01, REQ-DL-02',[
+ ['u','กด "สมัครสมาชิก" จากเมนู กล่องข้างหน้าอ่าน หรือหน้าต่างที่ขึ้นตอนกดดาวน์โหลด','','register'],
+ ['w','กรอกฟอร์ม ระหว่างพิมพ์รหัสผ่าน หน้าเว็บถามความแข็งแรงรหัส','POST /api/v1/members/password/check'],
+ ['s','POST /api/v1/members: ตรวจข้อมูล อีเมลซ้ำ และจำนวนครั้งที่สมัครจากเครื่องนี้','รหัสผ่านเข้ารหัสแบบ scrypt ก่อนเก็บ'],
+ ['d','สร้างแถวใน users (role member, สถานะ "รอยืนยัน") และลิงก์ยืนยันใน user_tokens','เก็บเฉพาะค่าแฮชของลิงก์ อายุ 24 ชั่วโมง ใช้ครั้งเดียว'],
+ ['d','ส่งอีเมลยืนยันผ่าน SMTP','ถ้ายังไม่ตั้ง SMTP เก็บเป็นไฟล์ .eml ใน server/data/outbox แทน'],
+ ['w','แจ้ง "ส่งอีเมลยืนยันแล้ว" พร้อมปุ่มส่งอีกครั้ง'],
+ ['u','เปิดอีเมลแล้วกดลิงก์'],
+ ['s','POST /api/v1/members/verify ตรวจลิงก์ อายุ และว่ายังไม่เคยใช้'],
+ ['d','สถานะบัญชีเป็น "ใช้งาน" บันทึก verified_at ลบลิงก์'],
+ ['w','เข้าสู่ระบบให้ทันที แล้วพากลับหน้าที่ดูอยู่ก่อนสมัคร'],
+],{ok:'เป็นสมาชิก ดาวน์โหลดและอ่าน e-Book ไฟล์เฉพาะสมาชิกได้',ex:'ลิงก์หมดอายุ → กดส่งใหม่ (/members/verify/resend) · admin กด "ยืนยันอีเมลให้" ได้ในหลังบ้าน'}],
+['f-dl','3. ดาวน์โหลดหรืออ่าน e-Book ไฟล์เฉพาะสมาชิก','ผู้เข้าชม / สมาชิก','REQ-DL-01, REQ-DL-03, NFR-SEC-03',[
+ ['u','กด "ดาวน์โหลด" หรือ "อ่าน e-Book" ในกล่องเอกสารแนบ','','book'],
+ ['w','ถ้าไฟล์เป็น "เฉพาะสมาชิก" และยังไม่ได้เข้าสู่ระบบ: ขึ้นหน้าต่างเข้าสู่ระบบ / สมัคร','ถ้าไฟล์เป็น "ทุกคน" ข้ามไปขั้นถัดไปเลย'],
+ ['u','เข้าสู่ระบบ','POST /api/v1/members/login · "จดจำ" = 30 วัน','login'],
+ ['s','GET /api/v1/download?url=… ตรวจ session และสิทธิ์ของไฟล์ในตาราง files'],
+ ['d','บันทึกการดาวน์โหลดใน downloads: เวลา สมาชิก ไฟล์ เรื่อง','นับในรายงานและประวัติของสมาชิก'],
+ ['s','ส่งไฟล์ ใช้ชื่อเรื่องภาษาไทยเป็นชื่อไฟล์ที่ได้'],
+ ['w','เปิดตัวอ่านแบบพลิกหน้า หรือบันทึกไฟล์ลงเครื่อง','','flip'],
+],{ok:'ได้ไฟล์ และเห็นในประวัติดาวน์โหลดของโปรไฟล์',ex:'เปิดลิงก์ /uploads/… ของไฟล์เฉพาะสมาชิกตรง ๆ โดยไม่เข้าสู่ระบบ → ได้หน้า "ไฟล์นี้สำหรับสมาชิก" ไม่ได้ไฟล์'}],
+['f-forgot','4. ลืมรหัสผ่าน','สมาชิก','REQ-AUTH-02',[
+ ['u','กด "ลืมรหัสผ่าน" แล้วกรอกอีเมล','','forgot'],
+ ['s','POST /api/v1/members/password/forgot ตอบข้อความเดียวกันเสมอ','ไม่บอกว่าอีเมลนี้มีบัญชีหรือไม่ และจำกัดจำนวนครั้ง'],
+ ['d','ถ้ามีบัญชี: สร้างลิงก์ (แฮช อายุ 1 ชั่วโมง) และส่งอีเมล'],
+ ['u','กดลิงก์ในอีเมล ตั้งรหัสผ่านใหม่'],
+ ['s','POST /api/v1/members/password/reset ตรวจลิงก์ เข้ารหัสรหัสใหม่'],
+ ['d','เปลี่ยน pass_hash และลบ session ทุกอุปกรณ์ของบัญชีนี้'],
+ ['w','พาไปเข้าสู่ระบบด้วยรหัสใหม่'],
+],{ok:'บัญชีใช้รหัสใหม่ อุปกรณ์อื่นออกจากระบบหมด',ex:'ลิงก์เกิน 1 ชั่วโมงหรือใช้แล้ว → ขอลิงก์ใหม่'}],
+['f-msg','5. ติดต่อเราและแบบประเมิน','ผู้เข้าชม → admin','REQ-CONT-01, REQ-ADM-01',[
+ ['u','กรอกฟอร์มติดต่อเรา หรือให้คะแนนแบบประเมิน','','contact'],
+ ['w','ตรวจช่องบังคับ ช่องซ่อนกันโปรแกรมส่งขยะ และ reCAPTCHA (ถ้าใส่คีย์)'],
+ ['s','POST /api/v1/messages จำกัดจำนวนครั้งต่อเครื่อง'],
+ ['d','เก็บใน messages (ชนิด contact หรือ survey)','ถ้าตั้ง IPPS_NOTIFY_EMAIL ส่งอีเมลแจ้งเจ้าหน้าที่ด้วย'],
+ ['w','ตัวเลขข้อความใหม่ขึ้นที่เมนู "กล่องข้อความ" ในหลังบ้าน'],
+ ['u','admin เปิดอ่าน ตอบทางอีเมล แล้วทำเครื่องหมาย "จัดการแล้ว"','','a-messages'],
+],{ok:'ข้อความถึงสถาบัน และผลประเมินรวมเป็นคะแนนเฉลี่ยในรายงาน',ex:'ส่งถี่เกินไป → ระบบปฏิเสธชั่วคราว'}],
+['f-setup','6. ติดตั้งและตั้งผู้ดูแลคนแรก','ทีมติดตั้ง','REQ-MIG-01, REQ-ADM-02',[
+ ['u','วางโค้ดบนเซิร์ฟเวอร์ ตั้งค่า IPPS_SITE_URL, IPPS_TRUST_PROXY, SMTP แล้วเปิดบริการ','ไม่ต้อง npm install ใช้ Node.js 22.13 ขึ้นไป'],
+ ['s','ครั้งแรก: สร้าง ipps.sqlite รัน migration และนำเข้า 1,803 เรื่องจาก data/*.json'],
+ ['s','ยังไม่มีผู้ดูแล: พิมพ์รหัสตั้งค่าในบันทึกของบริการ','และเขียนไว้ใน server/data/setup-code.txt'],
+ ['u','เปิด https://โดเมน/admin/ ใส่รหัสตั้งค่า สร้างบัญชีผู้ดูแลระบบสูงสุด','','a-setup'],
+ ['d','สร้าง users (role admin) ลบไฟล์รหัสตั้งค่า','รหัสใช้ได้ครั้งเดียว'],
+ ['u','เมนูอีเมลจากระบบ → ส่งอีเมลทดสอบ ต้องขึ้น "ส่งแล้ว"','','a-emails'],
+ ['u','เพิ่มบัญชีเจ้าหน้าที่คนอื่นที่เมนูผู้ดูแลระบบ','','a-users'],
+],{ok:'เว็บพร้อมใช้ มีผู้ดูแลระบบ อีเมลส่งได้',ex:'ตรวจตามรายการใน DEPLOY.md ข้อ 9 เช่น เปิด /server/data/ipps.sqlite ต้องได้ 404'}],
+['f-edit','7. เจ้าหน้าที่เพิ่มหรือแก้เรื่อง','editor / admin','REQ-CMS-01, 02, REQ-FILE-01',[
+ ['u','เข้าสู่ระบบหลังบ้าน','POST /api/v1/admin/auth/login','a-login'],
+ ['u','เมนู "เพิ่มเนื้อหาใหม่" หรือเลือกเรื่องจาก "เนื้อหาทั้งหมด"','','a-items'],
+ ['u','กรอกชื่อเรื่อง หมวด วันที่ ผู้เขียน เรื่องย่อ เขียนเนื้อหา ใส่รูปประจำเรื่อง','วางจาก Word ได้','a-item'],
+ ['u','แนบไฟล์ PDF / DOCX / PPTX / XLSX และตั้ง "เฉพาะสมาชิก" ถ้าต้องการ'],
+ ['s','POST /api/v1/admin/uploads ตรวจชนิดจากเนื้อไฟล์ ขนาดไม่เกิน 150 MB อ่านสัดส่วนรูป'],
+ ['d','เก็บไฟล์ใน uploads/cms/ปี/เดือน/ และตาราง uploads'],
+ ['u','กด "บันทึกร่าง" (Ctrl+S) แล้ว "ดูตัวอย่าง"'],
+ ['s','ล้างสคริปต์ออกจากเนื้อหา ตรวจว่ามีคนอื่นบันทึกเรื่องนี้ก่อนหรือไม่','ถ้ามี → เตือน ไม่บันทึกทับ'],
+ ['d','บันทึก items เก็บฉบับก่อนหน้าใน item_revisions และบันทึกใน audit_log'],
+ ['u','กด "เผยแพร่"','editor ทำได้ เว้นแต่ตั้ง IPPS_EDITOR_CAN_PUBLISH=0'],
+ ['w','เรื่องขึ้นหน้าเว็บทันที ในหมวด หน้าแรก การค้นหา','','article'],
+],{ok:'เรื่องใหม่อยู่บนเว็บ ทุกการบันทึกย้อนกลับได้',ex:'"ซ่อน" = เปลี่ยนกลับเป็นฉบับร่าง · เรื่องที่อยู่สองหมวด เปิดสวิตช์ "แก้ไขทุกหมวดพร้อมกัน"'}],
+['f-trash','8. ลบ กู้คืน และย้อนฉบับ','admin','REQ-CMS-01',[
+ ['u','admin กด "ลบ" ในหน้าแก้ไข','editor ไม่เห็นปุ่มนี้'],
+ ['d','เรื่องย้ายไปถังขยะ พร้อมไฟล์แนบและสถานะเดิม บันทึกใน audit_log'],
+ ['u','เมนูถังขยะ → "กู้คืน"','','a-trash'],
+ ['s','POST /api/v1/admin/trash/:id/restore'],
+ ['u','หรือ: เปิด "ประวัติการแก้ไข" ในหน้าแก้ไข เลือกฉบับเก่า → ย้อนกลับ','','a-item'],
+ ['s','POST /admin/items/:id/revisions/:rev/restore','ฉบับปัจจุบันถูกเก็บเป็นประวัติก่อนย้อน'],
+],{ok:'ลบผิดหรือแก้ผิด กลับคืนได้เสมอ',ex:'–'}],
+['f-files','9. ตั้งสิทธิ์ไฟล์ให้ดาวน์โหลด','editor / admin','REQ-FILE-02',[
+ ['u','เมนู "ไฟล์ให้ดาวน์โหลด" ค้นหาหรือกรองไฟล์','','a-files'],
+ ['u','ติ๊กหลายไฟล์ → "เฉพาะสมาชิก" หรือ "ทุกคน"'],
+ ['s','ตรวจสิทธิ์ files.write แล้วบันทึก'],
+ ['d','เปลี่ยน files.gated ของไฟล์นั้น บันทึกผู้เปลี่ยนและเวลา','สิทธิ์เป็นของไฟล์: ทุกเรื่องที่แนบไฟล์เดียวกันเปลี่ยนตาม'],
+ ['w','ปุ่มในกล่องเอกสารแนบบนเว็บเปลี่ยนป้ายทันที'],
+],{ok:'ควบคุมได้ว่าไฟล์ไหนต้องเป็นสมาชิกก่อน',ex:'ค่าเริ่มต้นของไฟล์ที่นำเข้า 187 ไฟล์ = เฉพาะสมาชิก'}],
+['f-mem','10. ดูแลสมาชิก','admin','REQ-MEM-01',[
+ ['u','เมนู "สมาชิก" ค้นหาด้วยชื่อ อีเมล หน่วยงาน หรือกรองสถานะ','ตัวเลขบนเมนู = รอยืนยันอีเมล','a-members'],
+ ['s','GET /api/v1/admin/members, /members/:id'],
+ ['u','ดูข้อมูลและประวัติดาวน์โหลดรายคน'],
+ ['u','เลือก: ระงับ / เปิดใช้งาน · ยืนยันอีเมลให้ · ส่งอีเมลยืนยันอีกครั้ง · ลบ'],
+ ['d','ระงับ: ออกจากระบบทุกเครื่อง · ลบ: ข้อมูลส่วนตัวหายถาวร','ยอดดาวน์โหลดยังนับในรายงานแบบไม่มีชื่อ'],
+],{ok:'รายชื่อสมาชิกเป็นปัจจุบัน',ex:'–'}],
+['f-rpt','11. ดูรายงานและส่งออก Excel','admin','REQ-RPT-01, 02',[
+ ['u','เมนู "รายงาน" เลือกช่วงเวลา หรือกำหนดวันเอง','','a-reports'],
+ ['s','GET /api/v1/admin/reports/summary นับวันตามเวลาประเทศไทย เทียบช่วงก่อนหน้า'],
+ ['d','รวมจาก downloads, users, messages'],
+ ['w','แสดงตัวเลข กราฟรายวัน/รายเดือน 10 อันดับ แยกประเภทไฟล์และอาชีพ'],
+ ['u','กด "ส่งออก" เลือก Excel หรือ CSV และชุดข้อมูล'],
+ ['s','GET /api/v1/admin/reports/export สร้างไฟล์ .xlsx เอง (ไม่ใช้แพ็กเกจ)','ข้อความที่ขึ้นต้นด้วย = + - @ ถูกเก็บเป็นข้อความ ไม่กลายเป็นสูตร'],
+ ['d','บันทึกการส่งออกใน audit_log'],
+],{ok:'ได้ไฟล์ Excel ภาษาไทยถูกต้อง หัวตารางค้าง มีตัวกรอง',ex:'–'}],
+['f-ops','12. สำรอง กู้คืน และอัปเดตเว็บ','ทีมดูแลเซิร์ฟเวอร์','DEPLOY.md ข้อ 7–10',[
+ ['u','ตั้ง cron หรือ Task Scheduler ให้รัน npm run backup ทุกวัน'],
+ ['s','สำเนาฐานข้อมูลขณะเว็บเปิดอยู่ (VACUUM INTO) และตรวจความสมบูรณ์'],
+ ['d','เก็บที่ server/data/backups/ipps-วันที่-เวลา/ พร้อม uploads/cms เก็บ 14 ชุดล่าสุด','ต้องคัดลอกออกไปเก็บนอกเครื่อง มีข้อมูลส่วนบุคคล'],
+ ['u','อัปเดต: npm run backup → git pull → เริ่มบริการใหม่'],
+ ['s','migration ใหม่รันเองครั้งเดียวตอนเปิด'],
+ ['u','กู้คืน: หยุดบริการ วาง ipps.sqlite และ uploads/cms จากสำเนา แล้วเปิดใหม่'],
+ ['u','ตรวจตามรายการหลังติดตั้ง (หน้าเว็บ ไฟล์เฉพาะสมาชิก สมัคร ดาวน์โหลด ข้อความ รายงาน)'],
+],{ok:'ข้อมูลไม่หายเมื่อเครื่องเสียหรืออัปเดต',ex:'ห้ามแก้ไฟล์ migration ที่รันแล้ว ให้เพิ่มไฟล์ใหม่'}],
+];
+const col={u:1,w:2,s:3,d:4};
+$('#fjump').innerHTML=F.map(f=>`<a href="#${f[0]}">${esc(f[1])}</a>`).join('');
+$('#flowlist').innerHTML=F.map(([id,title,actor,req,steps,r])=>`<article class="fl" id="${id}"><header><h3>${esc(title)}</h3><span style="color:var(--ink2);font-size:15px">${esc(actor)} · ${esc(req)}</span></header>
+<div class="lanes">${Object.entries(LN).map(([k,v])=>`<div class="lh ${k}" style="grid-column:${col[k]};grid-row:1">${v}</div>`).join('')}${Object.keys(LN).map(k=>`<div class="lane-bg" style="grid-column:${col[k]}"></div>`).join('')}
+${steps.map(([l,t,s,pg],i)=>`<div class="step ${l}" style="grid-column:${col[l]};grid-row:${i+2}"><span class="who2">${LN[l]}</span><b class="no">${i+1}</b>${esc(t)}${s?`<small>${esc(s)}</small>`:''}${pg?`<button type="button" data-id="${pg}">ดูหน้าจอ: ${esc(PG[pg][2])}</button>`:''}</div>`).join('')}</div>
+<div class="res"><div><b>ผลลัพธ์</b>${esc(r.ok)}</div><div><b>กรณีพิเศษ</b>${esc(r.ex)}</div></div></article>`).join('');
+document.querySelectorAll('.lanes').forEach(l=>{const n=l.querySelectorAll('.step').length;l.querySelectorAll('.lane-bg').forEach(b=>b.style.gridRow=`1 / ${n+2}`)});
+$('#flowlist').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)show(b.dataset.id,true)});
+
+window.__D={P,F,SH_SHARED,SH_ADMIN,TREE,LN,SITE_GROUPS,ADMIN_GROUPS};window.__show=show;window.__setView=setView;show('home');
+}
+</script>
+</body>
+</html>
