@@ -88,6 +88,7 @@ function gitLog(repo, label) {
     return out.trim().split('\n').filter(Boolean).map((l) => { const [d, ...m] = l.split('\t'); return [d, label, m.join('\t')]; });
   } catch { return []; }
 }
+const GIT_MAX = 12; // DOC-02 lists the latest commits only, so the plan keeps its length as work goes on
 const GIT = [...gitLog(SITE, 'เว็บไซต์'), ...gitLog(DOCS_REPO, 'เอกสาร')]
   .sort((a, b) => (a[0] < b[0] ? 1 : a[0] > b[0] ? -1 : 0))
   .map(([d, repo, msg]) => [thDate(new Date(d), { day: 'numeric', month: 'short', year: '2-digit' }), repo, msg]);
@@ -656,8 +657,9 @@ async function doc02() {
       ]),
       note([[r('ความเสี่ยงที่กระทบแผน', { bold: true, size: SM })], 'ยังไม่มีวันสิ้นสุดโครงการและเซิร์ฟเวอร์จริง และยังรอคำตอบจากผู้ว่าจ้างหลายเรื่อง (DOC-01 ข้อ 3.3) รายละเอียดและวิธีรับมืออยู่ในตารางประเมินความเสี่ยง DOC-05 ส่วนที่ 4']),
       H1('6. บันทึกงานจาก Git'),
-      P(r(`ดึงจากประวัติ Git ของที่เก็บโค้ดเว็บไซต์ (ipps-website) และที่เก็บเอกสาร (ipps-project) อัตโนมัติ ล่าสุดอยู่บน · ข้อมูล ณ ${TODAY} · รวม ${GIT.length} ครั้ง`, { size: SM, color: GREY }), { after: 80 }),
-      GIT.length ? table([1500, 1500, 6746], [['วันที่', 'ที่เก็บ', 'สิ่งที่ทำ'], ...GIT], { size: SM, zebra: true }) : P('ยังไม่มีประวัติ Git'),
+      P(r(`ดึงจากประวัติ Git ของที่เก็บโค้ดเว็บไซต์ (ipps-website) และที่เก็บเอกสาร (ipps-project) อัตโนมัติ ล่าสุดอยู่บน · ข้อมูล ณ ${TODAY} · รวม ${GIT.length} ครั้ง${GIT.length > GIT_MAX ? ` แสดง ${GIT_MAX} ครั้งล่าสุด (ประวัติทั้งหมดดูได้ใน GitHub)` : ''}`, { size: SM, color: GREY }), { after: 80 }),
+      GIT.length ? table([1500, 1500, 6746], [['วันที่', 'ที่เก็บ', 'สิ่งที่ทำ'], ...GIT.slice(0, GIT_MAX)], { size: SM, zebra: true }) : P('ยังไม่มีประวัติ Git'),
+      new Paragraph({ children: [], spacing: { before: 0, after: 0, line: 20, lineRule: 'exact' } }), // 1 pt section end, so a full last page does not add an empty one
     ] },
   ]);
 }
