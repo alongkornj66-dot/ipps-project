@@ -212,29 +212,31 @@ once('>11 ธันวาคม 2569<', '>21 ธันวาคม 2569<')
 once('>ข้อมูลในเอกสารนี้ ณ วันที่ 11 ธันวาคม 2569<', '>ข้อมูลในเอกสารนี้ ณ วันที่ 21 ธันวาคม 2569<')
 
 # ---- sitemap picture from Figma at the top of chapter 3 (same file DOC-04 uses) ----
-SITEMAP = 'D:/ฝึกงานดินสอ/เอกสาร-ISO29110/_เครื่องมือสร้างเอกสาร/img/sitemap-figma.png'   # made by ดีไซน์-Figma/Wireframe-Sitemap/_เครื่องมือ/sitemap2x.mjs
-arch_rid = [r for r, m in rid2media.items() if m == 'word/media/image2.png'][0]
-paras = list(re.finditer(r'<w:p [^>]*>(?:(?!</w:p>).)*</w:p>', body, re.S))
-arch_p = [m.group(0) for m in paras if 'r:embed="%s"' % arch_rid in m.group(0)][0]
-intro = [m for m in paras if txt(m.group(0)).startswith('เมนูตามผังเว็บไซต์ใน SRS')]
-assert len(intro) == 1
-label = ('<w:p><w:pPr><w:keepNext/><w:spacing w:before="60" w:after="60"/></w:pPr>'
-         '<w:r><w:rPr><w:color w:val="F7941D"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">■ </w:t></w:r>'
-         '<w:r><w:rPr><w:b/><w:bCs/><w:color w:val="2D378C"/></w:rPr><w:t>ผังเว็บไซต์</w:t></w:r>'
-         '<w:r><w:rPr><w:color w:val="5A6380"/></w:rPr><w:t xml:space="preserve">  ภาพเดียวกับในไฟล์ Figma · รหัส W/A ในกล่องตรงกับหน้าจอในบทที่ 4 และ 5</w:t></w:r></w:p>')
-k = len(rid2media) + len(extra_rels) + 1
-nrid = 'rIdWf%d' % k; target = 'media/imagewf%d.png' % k
-extra_rels.append('<Relationship Id="%s" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="%s"/>' % (nrid, target))
-media_new['word/' + target] = open(SITEMAP, 'rb').read()
-p = strip_ids(arch_p).replace('r:embed="%s"' % arch_rid, 'r:embed="%s"' % nrid)
-p = re.sub(r'<wp:docPr id="\d+" name="[^"]*"', '<wp:docPr id="%d" name="Picture %d" descr="ผังเว็บไซต์ (Sitemap) จากไฟล์ Figma"' % (next_doc_id, next_doc_id), p)
-p = re.sub(r'<pic:cNvPr id="\d+" name="[^"]*"', '<pic:cNvPr id="0" name="sitemap-figma.png"', p)
-next_doc_id += 1
-sw, sh = png_size(SITEMAP); cx, cy = fit(sw, sh, DESK_W, 600)
-p = set_extent(p, nrid, cx * EMU, cy * EMU)
-e = intro[0].end()
-body = body[:e] + label + p + body[e:]
-log.append('sitemap %dx%d after chapter 3 intro' % (cx, cy))
+ADD_SITEMAP = False   # user 21 Dec 2569: the sitemap stays in DOC-04 only, not in the Wireframe document
+if ADD_SITEMAP:
+    SITEMAP = 'D:/ฝึกงานดินสอ/เอกสาร-ISO29110/_เครื่องมือสร้างเอกสาร/img/sitemap-figma.png'   # made by ดีไซน์-Figma/Wireframe-Sitemap/_เครื่องมือ/sitemap2x.mjs
+    arch_rid = [r for r, m in rid2media.items() if m == 'word/media/image2.png'][0]
+    paras = list(re.finditer(r'<w:p [^>]*>(?:(?!</w:p>).)*</w:p>', body, re.S))
+    arch_p = [m.group(0) for m in paras if 'r:embed="%s"' % arch_rid in m.group(0)][0]
+    intro = [m for m in paras if txt(m.group(0)).startswith('เมนูตามผังเว็บไซต์ใน SRS')]
+    assert len(intro) == 1
+    label = ('<w:p><w:pPr><w:keepNext/><w:spacing w:before="60" w:after="60"/></w:pPr>'
+             '<w:r><w:rPr><w:color w:val="F7941D"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">■ </w:t></w:r>'
+             '<w:r><w:rPr><w:b/><w:bCs/><w:color w:val="2D378C"/></w:rPr><w:t>ผังเว็บไซต์</w:t></w:r>'
+             '<w:r><w:rPr><w:color w:val="5A6380"/></w:rPr><w:t xml:space="preserve">  ภาพเดียวกับในไฟล์ Figma · รหัส W/A ในกล่องตรงกับหน้าจอในบทที่ 4 และ 5</w:t></w:r></w:p>')
+    k = len(rid2media) + len(extra_rels) + 1
+    nrid = 'rIdWf%d' % k; target = 'media/imagewf%d.png' % k
+    extra_rels.append('<Relationship Id="%s" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="%s"/>' % (nrid, target))
+    media_new['word/' + target] = open(SITEMAP, 'rb').read()
+    p = strip_ids(arch_p).replace('r:embed="%s"' % arch_rid, 'r:embed="%s"' % nrid)
+    p = re.sub(r'<wp:docPr id="\d+" name="[^"]*"', '<wp:docPr id="%d" name="Picture %d" descr="ผังเว็บไซต์ (Sitemap) จากไฟล์ Figma"' % (next_doc_id, next_doc_id), p)
+    p = re.sub(r'<pic:cNvPr id="\d+" name="[^"]*"', '<pic:cNvPr id="0" name="sitemap-figma.png"', p)
+    next_doc_id += 1
+    sw, sh = png_size(SITEMAP); cx, cy = fit(sw, sh, DESK_W, 600)
+    p = set_extent(p, nrid, cx * EMU, cy * EMU)
+    e = intro[0].end()
+    body = body[:e] + label + p + body[e:]
+    log.append('sitemap %dx%d after chapter 3 intro' % (cx, cy))
 
 x = x[:b0] + body + x[b1:]
 rels = rels.replace('</Relationships>', ''.join(extra_rels) + '</Relationships>')
